@@ -1,6 +1,6 @@
 # Meu Painel — Escopo e Arquitetura do Projeto (v1.0.0)
 
-> **Status:** Fase 1, Fase 2 e Fase 3 Concluídas (todos os 8 plugins administrativos implementados); iniciando rodada de revisão/polimento e Fase 4 (Empacotamento `.deb`).
+> **Status:** Fase 1, Fase 2 e Fase 3 Concluídas (todos os 4 cards nativos e 8 plugins administrativos implementados). Fase 4 em andamento (Revisão funcional/visual em curso: `webservers` revisado com suporte a Lighttpd, configurações gerais, VHosts e desinstalação com senha `sudo`).
 > **Premissa Absoluta:** Código Limpo e Modularidade Extrema. Zero HTML ou CSS gerado dentro do JavaScript. Cada card possui seu próprio HTML, CSS, JS e Manifesto isolados.
 > **Requisito de Execução:** O binário **deve** ser executado como `root` (ou com regras de sudoers específicas) para gerenciar infraestrutura, discos, serviços e identidades.
 
@@ -96,9 +96,10 @@
   - [x] `firewall` (status e regras de entrada/saída via `ufw` / `firewalld`)
   - [x] `usuarios` (CRUD de usuários/grupos Linux, permissões `sudo`, senha e bloqueio)
   - [x] `bancos` (MariaDB e PostgreSQL: status, criar banco, usuário e permissões)
-  - [x] `webservers` (Nginx, Apache2 e OpenLiteSpeed: start/stop/restart e status)
-  - [x] `maquinas` (descoberta na rede local via `arp-scan`)
-  - [x] `shares` (compartilhamentos Samba e NFS)
-- [ ] **Fase 4: Revisão/Polimento e Empacotamento `.deb`**
-  - [ ] Rodada de revisão e ajustes visuais/funcionais nos cards nativos e plugins
-  - [ ] Geração de pacote `.deb` via `nfpm` com serviço `systemd` e dependências opcionais mapeadas
+  - [x] `webservers` (Nginx, Apache2, Lighttpd e OpenLiteSpeed: start/stop/restart, porta, index, VHosts e desinstalação com senha `sudo`)
+  - [x] `maquinas` (descoberta na rede local via `arp-scan` e teste de ping rápido)
+  - [x] `shares` (compartilhamentos Samba e NFS + cadastro de senha SMB)
+- [ ] **Fase 4: Revisão Funcional/Visual e Empacotamento (EM ANDAMENTO)**
+  - [ ] Revisão funcional card por card (`webservers` [OK], pendentes: `bancos`, `usuarios`, `firewall`, `shares`, `maquinas`, `rede`, `discos`, `logs`, `sistema`, `memoria`, `cpu`)
+  - [ ] Revisão visual card por card
+  - [ ] Geração de pacote `.deb` via `nfpm` com serviço `systemd` e dependências opcionais mapeadas.

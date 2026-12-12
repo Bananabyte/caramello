@@ -1,7 +1,7 @@
 # Estrutura de Arquivos — Meu Painel v1.0.0
 
 Mapa oficial da arquitetura orientada a componentes verticais, núcleo seguro e plugins instaláveis.
-Legenda: `[OK]` = Concluído | `[PENDENTE]` = A implementar.
+Legenda: `[OK]` = Concluído | `[REVISADO]` = Funcional revisado e validado | `[PENDENTE]` = A implementar.
 
 ```text
 meu-painel/
@@ -64,7 +64,7 @@ meu-painel/
     └── cards/
         ├── discos/                 # [OK] manifest.json, discos.html, discos.css, discos.js + scripts/*.sh
         ├── bancos/                 # [OK] manifest.json, bancos.html, bancos.css, bancos.js + scripts/*.sh
-        ├── webservers/             # [OK] manifest.json, webservers.html, webservers.css, webservers.js + scripts/*.sh
+        ├── webservers/             # [REVISADO] Nginx, Apache2, Lighttpd, OLS + Config Geral, VHosts e Desinstalar (sudo)
         ├── rede/                   # [OK] manifest.json, rede.html, rede.css, rede.js + scripts/*.sh
         ├── maquinas/               # [OK] manifest.json, maquinas.html, maquinas.css, maquinas.js + scripts/*.sh
         ├── firewall/               # [OK] manifest.json, firewall.html, firewall.css, firewall.js + scripts/*.sh
