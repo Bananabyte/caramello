@@ -1,10 +1,14 @@
+# Pastas locais de backup e lixeira
+OLD/
+.Trash-*
+
 # Arquivos sensíveis e certificados
 config.json
 *.pem
 
-# Binários compilados em Go
+# Binários compilados
 meu-painel
 painel
 
-# Arquivos do sistema/lixeira
-.Trash-*
+# Plugins instalados em tempo de execução
+plugins/cards/*
