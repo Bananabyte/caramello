@@ -30,7 +30,7 @@ meu-painel/
 │   ├── audit.go                    # [OK] Log de auditoria para ações administrativas críticas
 │   │
 │   └── ui/                         # Esqueleto Global Mínimo (embutido via //go:embed)
-│       ├── index.html              # [OK] Shell principal, grids dinâmicos e Modais de Layout/Plugins
+│       ├── index.html              # [OK] Shell principal, grids dinâmicos e Modais de Layout/Plugins/Perfil
 │       ├── login.html              # [OK] Tela de autenticação isolada
 │       ├── login.css               # [OK] Estilos exclusivos da tela de login
 │       ├── login.js                # [OK] Lógica de autenticação e armazenamento do CSRF token
@@ -54,7 +54,7 @@ meu-painel/
 │
 ├── home/                           # CARDS NATIVOS EMBUTIDOS (Core do Painel)
 │   └── cards/
-│       ├── cpu/                    # [PENDENTE] manifest.json, cpu.go, cpu.html, cpu.css, cpu.js
+│       ├── cpu/                    # [OK] manifest.json, cpu.go, cpu.html, cpu.css, cpu.js
 │       ├── memoria/                # [PENDENTE] manifest.json, memoria.go, memoria.html, memoria.css, memoria.js
 │       ├── sistema/                # [PENDENTE] manifest.json, sistema.go, sistema.html, sistema.css, sistema.js
 │       └── logs/                   # [PENDENTE] manifest.json, logs.go, logs.html, logs.css, logs.js

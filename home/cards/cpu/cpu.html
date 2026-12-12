@@ -1,0 +1,49 @@
+<article class="card card-cpu">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-microchip"></i>
+      <span>Processador (CPU)</span>
+    </div>
+    <span class="badge badge-success cpu-badge-uso">0.0%</span>
+  </header>
+
+  <div class="card-body">
+    <p class="cpu-modelo texto-muted">Carregando informações do processador...</p>
+
+    <progress class="cpu-progresso" value="0" max="100" aria-label="Uso de CPU"></progress>
+
+    <div class="cpu-resumo-grid">
+      <div class="cpu-stat-box">
+        <span class="cpu-stat-label">Clock / Arquitetura</span>
+        <strong class="cpu-stat-valor cpu-val-hw">-</strong>
+      </div>
+      <div class="cpu-stat-box">
+        <span class="cpu-stat-label">Load (1m / 5m / 15m)</span>
+        <strong class="cpu-stat-valor cpu-val-load">-</strong>
+      </div>
+    </div>
+
+    <div class="cpu-processos-secao">
+      <h4 class="cpu-subtitulo">Top Processos (% Total)</h4>
+      <table class="cpu-tabela">
+        <thead>
+          <tr>
+            <th>Processo</th>
+            <th class="cpu-col-dir">PID</th>
+            <th class="cpu-col-dir">CPU</th>
+          </tr>
+        </thead>
+        <tbody class="cpu-lista-processos"></tbody>
+      </table>
+      <p class="cpu-sem-processos texto-muted oculto">Nenhum processo com consumo relevante.</p>
+    </div>
+  </div>
+
+  <template class="tpl-cpu-processo">
+    <tr>
+      <td class="proc-nome"></td>
+      <td class="proc-pid texto-muted cpu-col-dir"></td>
+      <td class="proc-cpu cpu-col-dir"></td>
+    </tr>
+  </template>
+</article>

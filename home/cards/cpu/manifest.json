@@ -1,0 +1,9 @@
+{
+  "id": "cpu",
+  "nome": "Processador (CPU)",
+  "descricao": "Uso em tempo real, núcleos lógicos, load average e processos que mais consomem CPU.",
+  "icone": "fa-solid fa-microchip",
+  "grupo": "metricas",
+  "ativo_padrao": true,
+  "ordem_padrao": 10
+}

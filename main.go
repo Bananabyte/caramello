@@ -8,6 +8,7 @@ import (
 	"os"
 
 	"meu-painel/config"
+	"meu-painel/home/cards/cpu"
 	"meu-painel/system"
 	"meu-painel/system/ui/terminal"
 )
@@ -42,9 +43,10 @@ func main() {
 		fmt.Println("==================================================================")
 	}
 
-	// 3. Registrar rotas dos módulos nativos (Terminal Web e futuros cards Core)
+	// 3. Registrar rotas dos módulos nativos (Terminal Web e cards Core)
 	rotasNativos := func(mux *http.ServeMux) {
 		terminal.RegistrarRotas(mux)
+		cpu.RegistrarRotas(mux)
 	}
 
 	// 4. Iniciar servidor HTTPS com todas as camadas de proteção

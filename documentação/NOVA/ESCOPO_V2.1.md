@@ -1,6 +1,6 @@
 # Meu Painel — Escopo e Arquitetura do Projeto (v1.0.0)
 
-> **Status:** Fase 1 Concluída e Validada (HTTPS, Auth, Ponte de Sistema, Shell UI, Sidebar e Terminal Web) — Iniciando Fase 2 (Cards Nativos Core).
+> **Status:** Fase 1 Concluída | Fase 2 em Andamento (`cpu` concluído e validado; próximos: `memoria`, `sistema`, `logs`).
 > **Premissa Absoluta:** Código Limpo e Modularidade Extrema. Zero HTML ou CSS gerado dentro do JavaScript. Cada card possui seu próprio HTML, CSS, JS e Manifesto isolados.
 > **Requisito de Execução:** O binário **deve** ser executado como `root` (ou com regras de sudoers específicas) para gerenciar infraestrutura, discos, serviços e identidades.
 
@@ -16,7 +16,7 @@
 - **Dashboard Customizável**: o usuário escolhe quais cards exibir e em qual ordem na tela principal (salvo em `config.json`).
 - **Sistema de Plugins Plug-and-Play**: reconhecimento automático de cards pelo `manifest.json` e instalador de plugins `.zip` via interface web sem precisar recompilar Go.
 - **Segurança Estado da Arte**: HTTPS nativo, autenticação bcrypt/PAM, tokens CSRF, CSP estrita, proteção contra Command Injection e Zip Slip desde o dia 1.
-- **Código Limpo**: injeção zero de HTML/CSS no JS. Uso exclusivo de `<template>` e classes CSS.
+- **Código Limpo**: injeção zero de HTML/CSS no JS. Uso exclusivo de `<template>`, `<progress>` nativo e classes CSS.
 
 ---
 
@@ -25,8 +25,8 @@
 | Camada | Escolha | Papel na Arquitetura |
 |---|---|---|
 | **Backend Núcleo** | Go 1.22+ (`net/http`, `embed`, `crypto`) | Servidor HTTPS, Autenticação, Cache TTL, Ponte de Sistema segura e Gerenciador de Plugins |
-| **Frontend Base** | HTML5 + CSS3 + JS Puro (ES Modules) | Carregador dinâmico de layout, Sidebar retrátil, Terminal Web e Modal de Personalização |
-| **Cards Nativos (Core)** | Go + HTML/CSS/JS isolados | Métricas de alta frequência (CPU, Memória, Logs SSE, Terminal) |
+| **Frontend Base** | HTML5 + CSS3 + JS Puro (ES Modules) | Carregador dinâmico de layout, Sidebar retrátil, Terminal Web e Modais de Perfil/Layout/Plugins |
+| **Cards Nativos (Core)** | Go + HTML/CSS/JS isolados | Métricas de alta frequência (CPU, Memória, Sistema, Logs SSE) |
 | **Cards Plugins (`.zip`)** | `manifest.json` + HTML/CSS/JS + Shell (`.sh`) | Módulos administrativos (Discos, Bancos, WebServers, Firewall, Samba/NFS, Identidades, Rede, Máquinas) |
 | **Ícones** | FontAwesome Free (local, embutido) | Ícones sem dependência de internet/CDN |
 | **Comunicação** | HTTP REST + JSON + SSE | APIs autenticadas e streaming de logs/terminal |
@@ -37,7 +37,7 @@
 
 1. **Transporte Criptografado (HTTPS Nativo):** Geração automática de certificado autoassinado (`cert.pem` e `key.pem` com ECDSA P-256 e permissão `0600`) na primeira execução (`config/tls.go`). Acesso exclusivo via `https://`.
 2. **Autenticação, Sessão e Anti-CSRF (`config/auth.go`):**
-   - Login protegido por hash `bcrypt` (senha inicial de 24 caracteres hex gerada no primeiro boot em `config.json`).
+   - Login protegido por hash `bcrypt` (senha inicial de 24 caracteres hex gerada no primeiro boot em `config.json`, alterável pelo modal **Perfil** na barra superior).
    - Bloqueio progressivo contra força bruta por IP (5 tentativas -> bloqueio de 5 minutos).
    - Cookies `HttpOnly`, `Secure`, `SameSite=Strict` + validação de cabeçalho `X-CSRF-Token` em todas as mutações (`POST`/`PUT`/`DELETE`/`PATCH`).
    - Cabeçalhos de blindagem HTTP (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`).
@@ -55,8 +55,8 @@
 
 ## 4. Contratos da API & Eventos Frontend (Implementados)
 
-### Rotas HTTP (`system/server.go` e `system/ui/terminal/terminal.go`)
-- `GET /` -> `system/ui/index.html`
+### Rotas HTTP (`system/server.go`, `terminal.go` e Cards Nativos)
+- `GET /` -> `system/ui/index.html` (inclui Topbar com Terminal, Personalizar Cards, Plugins, Perfil e Sair)
 - `GET /login` -> `system/ui/login.html`
 - `GET /ui/*` -> Arquivos estáticos de `system/ui/`
 - `GET /cards/{id}/{arquivo...}` -> Arquivos estáticos de `home/cards/{id}/` (nativos via `//go:embed all:home/cards`) ou `plugins/cards/{id}/` (externos), bloqueando `scripts/` e `.go`
@@ -66,6 +66,7 @@
 - `POST /api/bridge/script` (`{ card_id, script, parametros }`) | `GET /api/bridge/arquivo?caminho=...`
 - `GET /api/dependencias?comandos=cmd1,cmd2`
 - `POST /api/terminal/exec` (`{ comando, cwd }`) -> `{ ok, saida, erro, cwd }`
+- `GET /api/cards/cpu` -> `{ uso_percent, info: { modelo, clock, nucleos, threads }, load_1, load_5, load_15, processos: [{ pid, nome, cpu }] }`
 
 ### SDK Global `window.Painel` & Eventos (`system/ui/app.js`)
 - `Painel.fetchAPI(url, opcoes)` — injeta `X-CSRF-Token` automaticamente e redireciona para `/login` em `401`.
@@ -83,13 +84,15 @@
 - [x] **Fase 1: Núcleo Seguro, Layout Dinâmico e UI Base (CONCLUÍDA)**
   - [x] `config/tls.go`, `config/config.go`, `config/auth.go`
   - [x] `system/cache.go`, `system/audit.go`, `system/dependencias.go`, `system/plugins.go`, `system/bridge.go`, `system/server.go`
-  - [x] `system/ui/index.html`, `system/ui/reset.css`, `system/ui/app.js`, `system/ui/login.html`, `system/ui/login.css`, `system/ui/login.js`
+  - [x] `system/ui/index.html` (com Modal de Perfil/Senha), `system/ui/reset.css`, `system/ui/app.js`, `system/ui/login.html`, `system/ui/login.css`, `system/ui/login.js`
   - [x] `system/ui/sidebar/` (`sidebar.html`, `sidebar.css`, `sidebar.js`)
   - [x] `system/ui/terminal/` (`terminal.html`, `terminal.css`, `terminal.js`, `terminal.go`)
   - [x] `main.go`, `go.mod` e `.gitignore`
-- [ ] **Fase 2: Cards Nativos de Monitoramento (Core — PRÓXIMA)**
-  - `cpu` (uso, núcleos, processos) e `memoria` (RAM, swap, processos).
-  - `sistema` (SO, kernel, uptime, temperatura com fallback VM) e `logs` (SSE `journalctl` colapsável).
+- [ ] **Fase 2: Cards Nativos de Monitoramento (Core — EM ANDAMENTO)**
+  - [x] `cpu` (uso normalizado 0-100% via `/proc/stat`, clock/núcleos/threads, load average e top 5 processos fixos com tabela rígida)
+  - [ ] `memoria` (RAM, swap, buffers/cache e top 5 processos fixos)
+  - [ ] `sistema` (SO, kernel, uptime e temperatura com fallback VM)
+  - [ ] `logs` (SSE `journalctl` colapsável)
 - [ ] **Fase 3: Sistema de Plugins `.zip` e Cards Administrativos**
   - Plugins oficiais: `discos`, `bancos`, `webservers`, `rede`, `maquinas`, `firewall`, `shares` e `usuarios`.
 - [ ] **Fase 4: Empacotamento e Distribuição**
