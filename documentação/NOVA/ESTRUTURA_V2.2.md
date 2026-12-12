@@ -64,7 +64,7 @@ meu-painel/
     └── cards/
         ├── discos/                 # [OK] manifest.json, discos.html, discos.css, discos.js + scripts/*.sh
         ├── bancos/                 # [OK] manifest.json, bancos.html, bancos.css, bancos.js + scripts/*.sh
-        ├── webservers/             # [PENDENTE] manifest.json, webservers.html, webservers.css, webservers.js + scripts/*.sh
+        ├── webservers/             # [OK] manifest.json, webservers.html, webservers.css, webservers.js + scripts/*.sh
         ├── rede/                   # [OK] manifest.json, rede.html, rede.css, rede.js + scripts/*.sh
         ├── maquinas/               # [OK] manifest.json, maquinas.html, maquinas.css, maquinas.js + scripts/*.sh
         ├── firewall/               # [OK] manifest.json, firewall.html, firewall.css, firewall.js + scripts/*.sh

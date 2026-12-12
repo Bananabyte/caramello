@@ -1,6 +1,6 @@
 # Meu Painel — Escopo e Arquitetura do Projeto (v1.0.0)
 
-> **Status:** Fase 1 e Fase 2 Concluídas; Fase 3 em andamento (`discos`, `rede`, `maquinas`, `shares`, `firewall`, `usuarios` e `bancos` concluídos — falta apenas 1 plugin: `webservers`).
+> **Status:** Fase 1, Fase 2 e Fase 3 Concluídas (todos os 8 plugins administrativos implementados); iniciando rodada de revisão/polimento e Fase 4 (Empacotamento `.deb`).
 > **Premissa Absoluta:** Código Limpo e Modularidade Extrema. Zero HTML ou CSS gerado dentro do JavaScript. Cada card possui seu próprio HTML, CSS, JS e Manifesto isolados.
 > **Requisito de Execução:** O binário **deve** ser executado como `root` (ou com regras de sudoers específicas) para gerenciar infraestrutura, discos, serviços e identidades.
 
@@ -90,14 +90,15 @@
   - [x] `memoria` (RAM usada/livre, cache/buffers, swap e top 5 processos por RSS)
   - [x] `sistema` (SO, kernel, uptime, temperatura com fallback VM e modal **Gerenciar** para hostname/workgroup/apt)
   - [x] `logs` (streaming SSE `journalctl` colapsável com filtro de prioridade e pausa)
-- [ ] **Fase 3: Sistema de Plugins `.zip` e Cards Administrativos (EM ANDAMENTO)**
+- [x] **Fase 3: Sistema de Plugins `.zip` e Cards Administrativos (CONCLUÍDA)**
   - [x] `discos` (listar discos/partições `lsblk`, uso, montar com `/etc/fstab`, desmontar e formatar com proteção crítica)
   - [x] `rede` (interfaces, IP estático/DHCP, gateway, DNS, VLAN e Bridge via `nmcli`)
   - [x] `firewall` (status e regras de entrada/saída via `ufw` / `firewalld`)
   - [x] `usuarios` (CRUD de usuários/grupos Linux, permissões `sudo`, senha e bloqueio)
   - [x] `bancos` (MariaDB e PostgreSQL: status, criar banco, usuário e permissões)
-  - [ ] `webservers` (Nginx, Apache2 e OpenLiteSpeed: start/stop/restart e status)
+  - [x] `webservers` (Nginx, Apache2 e OpenLiteSpeed: start/stop/restart e status)
   - [x] `maquinas` (descoberta na rede local via `arp-scan`)
   - [x] `shares` (compartilhamentos Samba e NFS)
-- [ ] **Fase 4: Empacotamento e Distribuição**
-  - Geração de pacote `.deb` via `nfpm` com serviço `systemd` e dependências opcionais mapeadas.
+- [ ] **Fase 4: Revisão/Polimento e Empacotamento `.deb`**
+  - [ ] Rodada de revisão e ajustes visuais/funcionais nos cards nativos e plugins
+  - [ ] Geração de pacote `.deb` via `nfpm` com serviço `systemd` e dependências opcionais mapeadas

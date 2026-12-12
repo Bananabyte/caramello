@@ -1,0 +1,78 @@
+.card-webservers .ws-banner-dep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.card-webservers .ws-banner-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-webservers .ws-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.85rem;
+}
+
+.card-webservers .ws-tabela th,
+.card-webservers .ws-tabela td {
+  padding: 0.6rem 0.45rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-webservers .ws-tabela th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card-webservers .ws-tabela .col-servidor {
+  width: 28%;
+}
+
+.card-webservers .ws-tabela .col-portas {
+  width: 30%;
+}
+
+.card-webservers .ws-tabela .col-status {
+  width: 18%;
+}
+
+.card-webservers .ws-tabela .col-acoes {
+  width: 24%;
+  text-align: right;
+  overflow: visible;
+}
+
+.card-webservers .ws-tabela .item-servidor {
+  font-weight: 600;
+}
+
+.card-webservers .ws-tabela .item-portas {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.card-webservers .ws-tabela .col-acoes .btn {
+  padding: 0.25rem 0.45rem;
+  margin-left: 0.2rem;
+}
+
+.card-webservers .ws-feedback {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+}
