@@ -79,7 +79,7 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		return nil, fmt.Errorf("script %q não está declarado no manifest.json do card %q", nomeScript, cardID)
 	}
 
-	caminhoScript := filepath.Join(DiretorioPluginsExternos, cardID, "scripts", nomeScript)
+	caminhoScript, _ := filepath.Abs(filepath.Join(DiretorioPluginsExternos, cardID, "scripts", nomeScript))
 	info, err := os.Stat(caminhoScript)
 	if err != nil || info.IsDir() {
 		return nil, fmt.Errorf("arquivo de script não encontrado em %s", caminhoScript)
