@@ -1,0 +1,191 @@
+<article class="card card-shares">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-folder-tree"></i>
+      <span>Compartilhamentos (Samba / NFS)</span>
+    </div>
+    <div class="sh-header-acoes">
+      <button type="button" class="btn btn-sm sh-btn-usuario-smb oculto" title="Criar ou alterar senha de usuário Samba">
+        <i class="fa-solid fa-user-lock"></i> Usuário SMB
+      </button>
+      <button type="button" class="btn btn-sm btn-primary sh-btn-novo" title="Novo compartilhamento">
+        <i class="fa-solid fa-plus"></i> Novo Share
+      </button>
+      <button type="button" class="btn btn-sm sh-btn-atualizar" title="Atualizar">
+        <i class="fa-solid fa-rotate"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="card-body">
+    <!-- Banner exibido apenas se NENHUM dos dois (Samba ou NFS) estiver instalado -->
+    <div class="sh-banner-dep-total oculto">
+      <p class="texto-erro">Nenhum servidor de arquivos (Samba ou NFS) está instalado neste sistema.</p>
+      <div class="sh-banner-botoes">
+        <button type="button" class="btn btn-sm btn-primary sh-btn-instalar-smb">
+          <i class="fa-solid fa-terminal"></i> Instalar Samba (SMB)
+        </button>
+        <button type="button" class="btn btn-sm btn-primary sh-btn-instalar-nfs">
+          <i class="fa-solid fa-terminal"></i> Instalar NFS Server
+        </button>
+      </div>
+    </div>
+
+    <div class="sh-conteudo">
+      <!-- Barra de status dos serviços e atalho de instalação parcial -->
+      <div class="sh-status-barra">
+        <div class="sh-status-item">
+          <span class="texto-muted">Samba (SMB):</span>
+          <span class="badge sh-badge-smb">Verificando</span>
+          <button type="button" class="btn btn-sm sh-btn-instalar-smb-inline oculto" title="Instalar Samba">
+            <i class="fa-solid fa-download"></i> Instalar
+          </button>
+        </div>
+        <div class="sh-status-item">
+          <span class="texto-muted">NFS Kernel:</span>
+          <span class="badge sh-badge-nfs">Verificando</span>
+          <button type="button" class="btn btn-sm sh-btn-instalar-nfs-inline oculto" title="Instalar NFS">
+            <i class="fa-solid fa-download"></i> Instalar
+          </button>
+        </div>
+      </div>
+
+      <table class="sh-tabela">
+        <thead>
+          <tr>
+            <th class="col-proto">Protocolo</th>
+            <th class="col-nome">Nome / Rede</th>
+            <th class="col-caminho">Diretório</th>
+            <th class="col-perm">Permissão</th>
+            <th class="col-acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="sh-lista"></tbody>
+      </table>
+
+      <p class="sh-vazio texto-muted oculto">Nenhum compartilhamento Samba ou NFS configurado.</p>
+      <p class="sh-feedback oculto"></p>
+    </div>
+  </div>
+
+  <!-- Template de linha da tabela de compartilhamentos -->
+  <template class="tpl-sh-linha">
+    <tr>
+      <td><span class="badge item-proto"></span></td>
+      <td class="item-nome" title=""></td>
+      <td class="item-caminho" title=""></td>
+      <td class="item-perm" title=""></td>
+      <td class="col-acoes">
+        <button type="button" class="btn btn-sm btn-danger item-btn-remover" title="Remover compartilhamento">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Modal 1: Novo Compartilhamento (Samba ou NFS) -->
+  <div class="modal-backdrop sh-modal-novo oculto">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Novo Compartilhamento</h3>
+        <button type="button" class="btn btn-sm sh-fechar-modal-novo" title="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="sh-form-novo">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Protocolo</label>
+            <select class="form-select sh-select-protocolo">
+              <option value="samba">Samba (SMB / Windows &amp; Linux)</option>
+              <option value="nfs">NFS (Linux / Unix)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Caminho do Diretório no Servidor</label>
+            <input type="text" class="form-input sh-input-caminho" placeholder="Ex: /srv/arquivos ou /mnt/dados" required />
+          </div>
+
+          <!-- Campos específicos Samba -->
+          <div class="sh-campos-samba">
+            <div class="form-group">
+              <label class="form-label">Nome do Compartilhamento (Share)</label>
+              <input type="text" class="form-input sh-input-smb-nome" placeholder="Ex: Arquivos" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Acesso / Permissão</label>
+              <select class="form-select sh-select-smb-acesso">
+                <option value="usuario_rw">Autenticado — Leitura e Escrita (RW)</option>
+                <option value="usuario_ro">Autenticado — Somente Leitura (RO)</option>
+                <option value="guest_rw">Público (Convidado) — Leitura e Escrita</option>
+                <option value="guest_ro">Público (Convidado) — Somente Leitura</option>
+              </select>
+            </div>
+
+            <div class="form-group sh-grupo-smb-usuarios">
+              <label class="form-label">Usuários Permitidos (opcional, separados por vírgula)</label>
+              <input type="text" class="form-input sh-input-smb-usuarios" placeholder="Ex: bananabyte,admin" />
+            </div>
+          </div>
+
+          <!-- Campos específicos NFS -->
+          <div class="sh-campos-nfs oculto">
+            <div class="form-group">
+              <label class="form-label">Rede ou Host Permitido (CIDR / IP)</label>
+              <input type="text" class="form-input sh-input-nfs-rede" placeholder="Ex: 192.168.1.0/24 ou *" value="192.168.1.0/24" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Permissão NFS</label>
+              <select class="form-select sh-select-nfs-perm">
+                <option value="rw">Leitura e Escrita (rw,sync,no_subtree_check)</option>
+                <option value="ro">Somente Leitura (ro,sync,no_subtree_check)</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="sh-modal-novo-erro texto-erro oculto"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn sh-fechar-modal-novo">Cancelar</button>
+          <button type="submit" class="btn btn-primary sh-btn-salvar-novo">Criar Compartilhamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Senha de Rede Samba (smbpasswd) -->
+  <div class="modal-backdrop sh-modal-usuario oculto">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Senha de Rede Samba (SMB)</h3>
+        <button type="button" class="btn btn-sm sh-fechar-modal-usuario" title="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="sh-form-usuario">
+        <div class="modal-body">
+          <p class="texto-muted sh-dica-usuario">O usuário precisa existir no Linux. Este comando ativa e define a senha de acesso via rede Samba.</p>
+
+          <div class="form-group">
+            <label class="form-label">Usuário Linux</label>
+            <input type="text" class="form-input sh-input-smb-user" placeholder="Ex: bananabyte" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Senha Samba</label>
+            <input type="password" class="form-input sh-input-smb-senha" placeholder="Mínimo 4 caracteres" required />
+          </div>
+
+          <p class="sh-modal-usuario-erro texto-erro oculto"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn sh-fechar-modal-usuario">Cancelar</button>
+          <button type="submit" class="btn btn-primary sh-btn-salvar-usuario">Salvar Senha SMB</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</article>
