@@ -29,13 +29,13 @@
 }
 
 .card-sistema .sis-chave {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .card-sistema .sis-valor {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   color: var(--text-primary);
   font-family: var(--font-mono);
   text-align: right;
@@ -49,7 +49,7 @@
 }
 
 .card-sistema .sis-subtitulo {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -70,7 +70,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 .card-sistema .sensor-nome {
@@ -83,7 +83,7 @@
 }
 
 .card-sistema .sis-sem-sensores {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   padding: 6px 8px;
   background-color: var(--bg-input);
   border: 1px solid var(--border-color);
@@ -101,7 +101,7 @@
 
 /* Modal Gerenciar */
 .card-sistema .sis-modal-secao-titulo {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-secondary);
