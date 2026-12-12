@@ -1,73 +1,69 @@
-# Estrutura de Arquivos — Meu Painel v1.0.0
-
-Mapa oficial da arquitetura orientada a componentes verticais, núcleo seguro e plugins instaláveis.
-Legenda: `[OK]` = Concluído | `[REVISADO]` = Funcional & Visual validados na Fase 4 | `[PENDENTE]` = A implementar.
+# Estrutura de Diretórios e Arquivos: Meu Painel v1.0.0
 
 ```text
 meu-painel/
+├── main.go                     # Ponto de entrada, inicialização HTTPS e rotas HTTP/WS
+├── go.mod                      # Módulo Go (sem dependências pesadas desnecessárias)
+├── go.sum                      # Checksums das dependências Go
+├── config.json                 # Porta HTTPS, caminhos de certificados e preferências
+├── cert.pem                    # Certificado TLS autoassinado (gerado no 1º boot)
+├── key.pem                     # Chave privada TLS (gerada no 1º boot)
 │
-├── go.mod                          # [OK] Módulo Go (go 1.22, golang.org/x/crypto)
-├── go.sum                          # [OK] Checksums de dependências
-├── main.go                         # [OK] Ponto de entrada: //go:embed, TLS, config, rotas e servidor
-├── .gitignore                      # [OK] Ignora config.json, *.pem, binário compilado e plugins em runtime
+├── config/                     # Configurações, sessão e autenticação
+│   ├── auth.go                 # Login PAM/shadow, rate limit e cookies HttpOnly
+│   └── config.go               # Leitura e persistência de config.json
 │
-├── documentação/                   # Documentação viva do projeto
-│   ├── escopo.md                   # [OK] Escopo, segurança, contratos da API e roadmap
-│   ├── checkpoint.md               # [OK] Regras invioláveis de código limpo
-│   ├── estrutura.md                # [OK] Mapa de arquivos e status atual
-│   └── guia-plugins.md             # [OK] Guia técnico autocontido para criar novos plugins
+├── system/                     # Núcleo de integração com o Sistema Operacional
+│   ├── bridge.go               # Ponte POST /api/system/exec (whitelist + PARAM_*)
+│   ├── cache.go                # Cache em memória de curto prazo para leituras
+│   ├── deps.go                 # Verificador de binários instalados no SO
+│   ├── plugins.go              # Instalador (.zip), ativação, ordenação e manifestos
+│   └── terminal.go             # Terminal interativo PTY via WebSocket
 │
-├── config/                         # Segurança, Autenticação e Estado Persistente
-│   ├── config.go                   # [OK] Lê/grava config.json (ordem dos cards, cards ativos, porta)
-│   ├── auth.go                     # [OK] Login bcrypt, sessões HttpOnly, anti-brute-force, CSRF e CSP
-│   └── tls.go                      # [OK] Geração automática de cert.pem e key.pem (ECDSA P-256)
+├── home/                       # Interface Web Estática (Frontend Vanilla)
+│   ├── index.html              # Estrutura base do dashboard, sidebar e modais
+│   ├── login.html              # Tela de autenticação isolada
+│   ├── reset.css               # Variáveis :root (cores, fontes, raios) e reset global
+│   ├── style.css               # Layout responsivo, grids, cards, badges e modais
+│   ├── login.css               # Estilos exclusivos da tela de login
+│   ├── app.js                  # Orquestrador do painel, carregamento de cards e API
+│   ├── sidebar.js              # Controle do menu lateral e navegação
+│   ├── terminal.js             # Cliente WebSocket do Terminal Web integrado
+│   └── login.js                # Lógica de autenticação da tela de login
 │
-├── system/                         # Núcleo do Sistema, Ponte Segura e UI Base
-│   ├── server.go                   # [OK] Servidor HTTPS, rotas da API e estáticos de UI/Cards
-│   ├── bridge.go                   # [OK] Ponte de Sistema: execução segura de scripts (.sh/.py) e leitura allowlist
-│   ├── plugins.go                  # [OK] Auto-descoberta de manifest.json e instalador seguro de .zip (Anti-Zip Slip)
-│   ├── cache.go                    # [OK] Cache em memória com TTL configurável
-│   ├── dependencias.go             # [OK] Checa binários instalados (arp-scan, nmcli, ufw, mysql, etc.)
-│   ├── audit.go                    # [OK] Log de auditoria para ações administrativas críticas
-│   │
-│   └── ui/                         # Esqueleto Global Mínimo (embutido via //go:embed)
-│       ├── index.html              # [OK] Shell principal, grids dinâmicos e Modais de Layout/Plugins/Perfil
-│       ├── login.html              # [OK] Tela de autenticação isolada
-│       ├── login.css               # [OK] Estilos exclusivos da tela de login
-│       ├── login.js                # [OK] Lógica de autenticação e armazenamento do CSRF token
-│       ├── reset.css               # [OK] Variáveis (:root), reset, grids, modais base e scrollbar
-│       ├── app.js                  # [OK] Maestro: carrega layout salvo, injeta HTML/CSS/JS dos cards e SDK Painel.*
-│       │
-│       ├── sidebar/                # Componente isolado do menu lateral
-│       │   ├── sidebar.html        # [OK]
-│       │   ├── sidebar.css         # [OK]
-│       │   └── sidebar.js          # [OK] Exporta iniciarSidebar()
-│       │
-│       ├── terminal/               # Componente isolado do Terminal Web
-│       │   ├── terminal.html       # [OK]
-│       │   ├── terminal.css        # [OK] Inclui .terminal-sucesso e .terminal-erro
-│       │   ├── terminal.js         # [OK] Exporta iniciarTerminal()
-│       │   └── terminal.go         # [OK] Handler backend POST /api/terminal/exec (timeout 15m)
-│       │
-│       └── fontawesome/            # FontAwesome Free (local, sem CDN)
-│           ├── css/all.min.css     # [OK]
-│           └── webfonts/           # [OK]
-│
-├── home/                           # CARDS NATIVOS EMBUTIDOS (Core do Painel)
+├── plugins/                    # Módulos de Cards (Nativos e Instaláveis)
+│   ├── estado.json             # Estado ativo/inativo e ordem personalizada dos cards
 │   └── cards/
-│       ├── cpu/                    # [OK] manifest.json, cpu.go, cpu.html, cpu.css, cpu.js
-│       ├── memoria/                # [OK] manifest.json, memoria.go, memoria.html, memoria.css, memoria.js
-│       ├── sistema/                # [OK] manifest.json, sistema.go, sistema.html, sistema.css, sistema.js
-│       └── logs/                   # [OK] manifest.json, logs.go, logs.html, logs.css, logs.js
+│       ├── cpu/                # [OK] Card Nativo — Monitoramento de CPU
+│       ├── memoria/            # [OK] Card Nativo — Memória RAM e Swap
+│       ├── sistema/            # [OK] Card Nativo — Informações do Sistema e Energia
+│       ├── logs/               # [OK] Card Nativo — Logs do Systemd (journalctl)
+│       ├── discos/             # [OK] Plugin — Discos, Partições, Formatação e fstab
+│       ├── rede/               # [OK] Plugin — Interfaces, IP, Gateway, DNS, VLAN/Bridge
+│       ├── firewall/           # [OK] Plugin — Regras e Status UFW / Firewalld
+│       ├── usuarios/           # [OK - REVISADO] Plugin — Usuários, Grupos Linux, Sudo e Senhas
+│       ├── bancos/             # [OK - REVISADO] Plugin — MariaDB, PostgreSQL e Redis
+│       ├── webservers/         # [OK - REVISADO] Plugin — Nginx, Apache2, Lighttpd e OpenLiteSpeed
+│       ├── maquinas/           # [OK] Plugin — Descoberta de Máquinas na Rede (arp-scan)
+│       └── shares/             # [OK] Plugin — Compartilhamentos Samba e NFS
 │
-└── plugins/                        # PLUGINS EXTENSÍVEIS (Sem Go — instaláveis via .zip ou pré-embarcados)
-    └── cards/
-        ├── discos/                 # [OK] manifest.json, discos.html, discos.css, discos.js + scripts/*.sh
-        ├── bancos/                 # [REVISADO] MariaDB, PostgreSQL e Redis + Charset/Collation + Usuários/Origem/Permissões
-        ├── webservers/             # [REVISADO] Nginx, Apache2, Lighttpd e OpenLiteSpeed + Configs + VHosts + Desinstalar
-        ├── rede/                   # [OK] manifest.json, rede.html, rede.css, rede.js + scripts/*.sh
-        ├── maquinas/               # [OK] manifest.json, maquinas.html, maquinas.css, maquinas.js + scripts/*.sh
-        ├── firewall/               # [OK] manifest.json, firewall.html, firewall.css, firewall.js + scripts/*.sh
-        ├── shares/                 # [OK] manifest.json, shares.html, shares.css, shares.js + scripts/*.sh
-        └── usuarios/               # [OK] manifest.json, usuarios.html, usuarios.css, usuarios.js + scripts/*.sh
+└── documentação/               # Documentação oficial do projeto
+    ├── escopo.md               # Escopo funcional, arquitetura e roadmap por fases
+    ├── estrutura.md            # Árvore de diretórios e status dos módulos
+    ├── checkpoint.md           # Regras arquiteturais invioláveis e padrões de código
+    └── guia-plugins.md         # Especificação técnica para criação de plugins
+```
+
+## Anatomia Padrão de um Card / Plugin
+Todo diretório dentro de `plugins/cards/<id>/` segue obrigatoriamente esta estrutura autocontida:
+
+```text
+plugins/cards/<id>/
+├── manifest.json               # Metadados, grupo, dependências e whitelist de scripts
+├── <id>.html                   # Marcação do <article class="card card-<id>"> e <template>
+├── <id>.css                    # Estilos 100% escopados em .card-<id> usando var(--*)
+├── <id>.js                     # Módulo ES exportando iniciarCard(elementoCard, Painel)
+└── scripts/                    # Scripts executáveis (chmod 755) via Ponte de Sistema
+    ├── listar.sh               # Coleta de dados em JSON
+    └── <acao>.sh               # Ações administrativas recebendo PARAM_*
 ```
