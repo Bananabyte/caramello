@@ -11,4 +11,4 @@ meu-painel
 painel
 
 # Plugins instalados em tempo de execução
-plugins/cards/*
+# # plugins/cards/*
