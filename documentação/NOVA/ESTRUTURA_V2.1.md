@@ -46,7 +46,7 @@ meu-painel/
 │       │   ├── terminal.html       # [OK]
 │       │   ├── terminal.css        # [OK] Inclui .terminal-sucesso e .terminal-erro
 │       │   ├── terminal.js         # [OK] Exporta iniciarTerminal()
-│       │   └── terminal.go         # [OK] Handler backend POST /api/terminal/exec
+│       │   └── terminal.go         # [OK] Handler backend POST /api/terminal/exec (timeout 15m)
 │       │
 │       └── fontawesome/            # FontAwesome Free (local, sem CDN)
 │           ├── css/all.min.css     # [OK]
@@ -55,9 +55,9 @@ meu-painel/
 ├── home/                           # CARDS NATIVOS EMBUTIDOS (Core do Painel)
 │   └── cards/
 │       ├── cpu/                    # [OK] manifest.json, cpu.go, cpu.html, cpu.css, cpu.js
-│       ├── memoria/                # [PENDENTE] manifest.json, memoria.go, memoria.html, memoria.css, memoria.js
-│       ├── sistema/                # [PENDENTE] manifest.json, sistema.go, sistema.html, sistema.css, sistema.js
-│       └── logs/                   # [PENDENTE] manifest.json, logs.go, logs.html, logs.css, logs.js
+│       ├── memoria/                # [OK] manifest.json, memoria.go, memoria.html, memoria.css, memoria.js
+│       ├── sistema/                # [OK] manifest.json, sistema.go, sistema.html, sistema.css, sistema.js
+│       └── logs/                   # [OK] manifest.json, logs.go, logs.html, logs.css, logs.js
 │
 └── plugins/                        # PLUGINS EXTENSÍVEIS (Sem Go — instaláveis via .zip ou pré-embarcados)
     └── cards/

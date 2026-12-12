@@ -9,6 +9,9 @@ import (
 
 	"meu-painel/config"
 	"meu-painel/home/cards/cpu"
+	"meu-painel/home/cards/logs"
+	"meu-painel/home/cards/memoria"
+	"meu-painel/home/cards/sistema"
 	"meu-painel/system"
 	"meu-painel/system/ui/terminal"
 )
@@ -24,12 +27,10 @@ func main() {
 		log.Println("⚠️  Aviso: Meu Painel não está rodando como root. Algumas operações administrativas podem falhar.")
 	}
 
-	// 1. Garantir certificados TLS autoassinados (cert.pem e key.pem)
 	if err := config.GarantirCertificados(); err != nil {
 		log.Fatalf("Erro fatal ao configurar TLS: %v", err)
 	}
 
-	// 2. Carregar ou inicializar configuração e senha mestra
 	cfg, err := config.Carregar()
 	if err != nil {
 		log.Fatalf("Erro fatal ao carregar configuração: %v", err)
@@ -43,13 +44,14 @@ func main() {
 		fmt.Println("==================================================================")
 	}
 
-	// 3. Registrar rotas dos módulos nativos (Terminal Web e cards Core)
 	rotasNativos := func(mux *http.ServeMux) {
 		terminal.RegistrarRotas(mux)
 		cpu.RegistrarRotas(mux)
+		memoria.RegistrarRotas(mux)
+		sistema.RegistrarRotas(mux)
+		logs.RegistrarRotas(mux)
 	}
 
-	// 4. Iniciar servidor HTTPS com todas as camadas de proteção
 	if err := system.IniciarServidor(embedUI, embedCards, rotasNativos); err != nil {
 		log.Fatalf("Erro fatal no servidor HTTPS: %v", err)
 	}

@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Card Nativo: Memória (RAM & Swap) — Estilos Isolados
+   ========================================================================== */
+
+.card-memoria .mem-resumo-texto {
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-memoria .mem-progresso {
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--bg-input);
+  overflow: hidden;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.card-memoria .mem-progresso::-webkit-progress-bar {
+  background-color: var(--bg-input);
+  border-radius: 999px;
+}
+
+.card-memoria .mem-progresso::-webkit-progress-value {
+  background-color: var(--success);
+  border-radius: 999px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.card-memoria .mem-progresso::-moz-progress-bar {
+  background-color: var(--success);
+  border-radius: 999px;
+}
+
+.card-memoria .mem-progresso.nivel-alerta::-webkit-progress-value {
+  background-color: var(--warning);
+}
+
+.card-memoria .mem-progresso.nivel-alerta::-moz-progress-bar {
+  background-color: var(--warning);
+}
+
+.card-memoria .mem-progresso.nivel-critico::-webkit-progress-value {
+  background-color: var(--danger);
+}
+
+.card-memoria .mem-progresso.nivel-critico::-moz-progress-bar {
+  background-color: var(--danger);
+}
+
+.card-memoria .mem-resumo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-memoria .mem-stat-box {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-memoria .mem-stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.card-memoria .mem-stat-valor {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.card-memoria .mem-subtitulo {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.card-memoria .mem-tabela {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.card-memoria .mem-tabela th,
+.card-memoria .mem-tabela td {
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.card-memoria .mem-tabela th:nth-child(1),
+.card-memoria .mem-tabela td:nth-child(1) {
+  width: 52%;
+}
+
+.card-memoria .mem-tabela th:nth-child(2),
+.card-memoria .mem-tabela td:nth-child(2) {
+  width: 26%;
+}
+
+.card-memoria .mem-tabela th:nth-child(3),
+.card-memoria .mem-tabela td:nth-child(3) {
+  width: 22%;
+}
+
+.card-memoria .proc-nome {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-memoria .mem-tabela th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.74rem;
+}
+
+.card-memoria .mem-tabela tr:last-child td {
+  border-bottom: none;
+}
+
+.card-memoria .mem-col-dir {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.card-memoria .mem-sem-processos {
+  padding: 8px 0;
+  text-align: center;
+}

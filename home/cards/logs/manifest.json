@@ -1,0 +1,9 @@
+{
+  "id": "logs",
+  "nome": "Logs do Sistema (Journal)",
+  "descricao": "Streaming em tempo real dos logs do systemd (journalctl) via SSE com filtro por prioridade, pausa e painel colapsável.",
+  "icone": "fa-solid fa-file-lines",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 90
+}

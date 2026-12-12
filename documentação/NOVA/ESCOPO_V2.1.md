@@ -1,6 +1,6 @@
 # Meu Painel — Escopo e Arquitetura do Projeto (v1.0.0)
 
-> **Status:** Fase 1 Concluída | Fase 2 em Andamento (`cpu` concluído e validado; próximos: `memoria`, `sistema`, `logs`).
+> **Status:** Fase 1 e Fase 2 Concluídas (`cpu`, `memoria`, `sistema` com modal Gerenciar, e `logs` SSE) — Iniciando Fase 3 (Plugins Administrativos `.zip`).
 > **Premissa Absoluta:** Código Limpo e Modularidade Extrema. Zero HTML ou CSS gerado dentro do JavaScript. Cada card possui seu próprio HTML, CSS, JS e Manifesto isolados.
 > **Requisito de Execução:** O binário **deve** ser executado como `root` (ou com regras de sudoers específicas) para gerenciar infraestrutura, discos, serviços e identidades.
 
@@ -25,8 +25,8 @@
 | Camada | Escolha | Papel na Arquitetura |
 |---|---|---|
 | **Backend Núcleo** | Go 1.22+ (`net/http`, `embed`, `crypto`) | Servidor HTTPS, Autenticação, Cache TTL, Ponte de Sistema segura e Gerenciador de Plugins |
-| **Frontend Base** | HTML5 + CSS3 + JS Puro (ES Modules) | Carregador dinâmico de layout, Sidebar retrátil, Terminal Web e Modais de Perfil/Layout/Plugins |
-| **Cards Nativos (Core)** | Go + HTML/CSS/JS isolados | Métricas de alta frequência (CPU, Memória, Sistema, Logs SSE) |
+| **Frontend Base** | HTML5 + CSS3 + JS Puro (ES Modules) | Carregador dinâmico de layout, Sidebar retrátil, Terminal Web (timeout 15m) e Modais de Perfil/Layout/Plugins |
+| **Cards Nativos (Core)** | Go + HTML/CSS/JS isolados | Métricas e administração essencial (`cpu`, `memoria`, `sistema`, `logs`) |
 | **Cards Plugins (`.zip`)** | `manifest.json` + HTML/CSS/JS + Shell (`.sh`) | Módulos administrativos (Discos, Bancos, WebServers, Firewall, Samba/NFS, Identidades, Rede, Máquinas) |
 | **Ícones** | FontAwesome Free (local, embutido) | Ícones sem dependência de internet/CDN |
 | **Comunicação** | HTTP REST + JSON + SSE | APIs autenticadas e streaming de logs/terminal |
@@ -65,8 +65,12 @@
 - `GET /api/plugins` | `POST /api/plugins/instalar` (multipart `plugin`) | `DELETE /api/plugins/{id}`
 - `POST /api/bridge/script` (`{ card_id, script, parametros }`) | `GET /api/bridge/arquivo?caminho=...`
 - `GET /api/dependencias?comandos=cmd1,cmd2`
-- `POST /api/terminal/exec` (`{ comando, cwd }`) -> `{ ok, saida, erro, cwd }`
+- `POST /api/terminal/exec` (`{ comando, cwd }`) -> `{ ok, saida, erro, cwd }` (timeout de 15m)
 - `GET /api/cards/cpu` -> `{ uso_percent, info: { modelo, clock, nucleos, threads }, load_1, load_5, load_15, processos: [{ pid, nome, cpu }] }`
+- `GET /api/cards/memoria` -> `{ total_mb, usada_mb, disponivel_mb, cache_mb, uso_percent, swap_total_mb, swap_usada_mb, swap_percent, processos: [{ pid, nome, rss_mb, percent }] }`
+- `GET /api/cards/sistema` -> `{ hostname, workgroup, samba_ativo, so, kernel, arquitetura, uptime, virtualizado, ambiente, temperatura, temp_graus, sensores }`
+- `POST /api/cards/sistema/identidade` (`{ hostname, workgroup }`) -> altera hostname (`hostnamectl` + `/etc/hosts`) e workgroup (`/etc/samba/smb.conf` + reload `smbd`)
+- `GET /api/cards/logs/stream?prioridade=0..7` -> SSE (`journalctl -f -n 40 -o json`)
 
 ### SDK Global `window.Painel` & Eventos (`system/ui/app.js`)
 - `Painel.fetchAPI(url, opcoes)` — injeta `X-CSRF-Token` automaticamente e redireciona para `/login` em `401`.
@@ -86,14 +90,14 @@
   - [x] `system/cache.go`, `system/audit.go`, `system/dependencias.go`, `system/plugins.go`, `system/bridge.go`, `system/server.go`
   - [x] `system/ui/index.html` (com Modal de Perfil/Senha), `system/ui/reset.css`, `system/ui/app.js`, `system/ui/login.html`, `system/ui/login.css`, `system/ui/login.js`
   - [x] `system/ui/sidebar/` (`sidebar.html`, `sidebar.css`, `sidebar.js`)
-  - [x] `system/ui/terminal/` (`terminal.html`, `terminal.css`, `terminal.js`, `terminal.go`)
+  - [x] `system/ui/terminal/` (`terminal.html`, `terminal.css`, `terminal.js`, `terminal.go` com timeout 15m)
   - [x] `main.go`, `go.mod` e `.gitignore`
-- [ ] **Fase 2: Cards Nativos de Monitoramento (Core — EM ANDAMENTO)**
+- [x] **Fase 2: Cards Nativos de Monitoramento (Core — CONCLUÍDA)**
   - [x] `cpu` (uso normalizado 0-100% via `/proc/stat`, clock/núcleos/threads, load average e top 5 processos fixos com tabela rígida)
-  - [ ] `memoria` (RAM, swap, buffers/cache e top 5 processos fixos)
-  - [ ] `sistema` (SO, kernel, uptime e temperatura com fallback VM)
-  - [ ] `logs` (SSE `journalctl` colapsável)
-- [ ] **Fase 3: Sistema de Plugins `.zip` e Cards Administrativos**
+  - [x] `memoria` (RAM, swap, buffers/cache e top 5 processos fixos por RSS com tabela rígida)
+  - [x] `sistema` (SO, kernel, uptime, temperatura com fallback VM e modal **Gerenciar** para hostname, workgroup Samba e atualização APT)
+  - [x] `logs` (streaming SSE `journalctl` com filtro de prioridade, pausa, limpeza e painel colapsável)
+- [ ] **Fase 3: Sistema de Plugins `.zip` e Cards Administrativos (PRÓXIMA)**
   - Plugins oficiais: `discos`, `bancos`, `webservers`, `rede`, `maquinas`, `firewall`, `shares` e `usuarios`.
 - [ ] **Fase 4: Empacotamento e Distribuição**
   - Geração de pacote `.deb` via `nfpm` com serviço `systemd` e dependências opcionais mapeadas.

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Card Nativo: Sistema & Hardware — Estilos Isolados
+   ========================================================================== */
+
+.card-sistema .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-sistema .sis-lista-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.card-sistema .sis-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-sistema .sis-linha:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.card-sistema .sis-chave {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.card-sistema .sis-valor {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-sistema .sis-sensores-secao {
+  margin-bottom: 14px;
+}
+
+.card-sistema .sis-subtitulo {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.card-sistema .sis-lista-sensores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-sistema .sis-sensor-chip {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 5px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.card-sistema .sensor-nome {
+  color: var(--text-secondary);
+}
+
+.card-sistema .sensor-graus {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.card-sistema .sis-sem-sensores {
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+/* Rodapé do card com botão Gerenciar alinhado à direita */
+.card-sistema .sis-rodape-acoes {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Modal Gerenciar */
+.card-sistema .sis-modal-secao-titulo {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.card-sistema .sis-form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.card-sistema .sis-divisor {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 18px 0;
+}
+
+.card-sistema .sis-desc-atualizacao {
+  margin-bottom: 12px;
+}
+
+.card-sistema .sis-atualizacao-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card-sistema .sis-feedback-identidade {
+  margin-bottom: 8px;
+}

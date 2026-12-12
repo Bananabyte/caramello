@@ -1,0 +1,41 @@
+<article class="card card-logs">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-file-lines"></i>
+      <span>Logs do Sistema (Journal)</span>
+      <span class="badge badge-success logs-badge-status">Ao vivo</span>
+    </div>
+
+    <div class="logs-controles">
+      <select class="form-select logs-select-prioridade" aria-label="Nível de prioridade">
+        <option value="6" selected>Info e acima</option>
+        <option value="4">Alertas e Erros</option>
+        <option value="3">Apenas Erros</option>
+      </select>
+
+      <button type="button" class="btn btn-sm logs-btn-pausar" title="Pausar ou retomar stream">
+        <i class="fa-solid fa-pause"></i>
+      </button>
+
+      <button type="button" class="btn btn-sm logs-btn-limpar" title="Limpar visualização">
+        <i class="fa-solid fa-eraser"></i>
+      </button>
+
+      <button type="button" class="btn btn-sm logs-btn-colapsar" title="Expandir ou recolher logs">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="card-body logs-corpo">
+    <div class="logs-console" role="log" aria-live="polite"></div>
+  </div>
+
+  <template class="tpl-log-linha">
+    <div class="log-linha">
+      <span class="log-hora"></span>
+      <span class="log-unidade"></span>
+      <span class="log-msg"></span>
+    </div>
+  </template>
+</article>

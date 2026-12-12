@@ -1,0 +1,49 @@
+<article class="card card-memoria">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-memory"></i>
+      <span>Memória (RAM)</span>
+    </div>
+    <span class="badge badge-success mem-badge-uso">0.0%</span>
+  </header>
+
+  <div class="card-body">
+    <p class="mem-resumo-texto texto-muted">Carregando uso de memória...</p>
+
+    <progress class="mem-progresso" value="0" max="100" aria-label="Uso de Memória RAM"></progress>
+
+    <div class="mem-resumo-grid">
+      <div class="mem-stat-box">
+        <span class="mem-stat-label">Cache / Buffers</span>
+        <strong class="mem-stat-valor mem-val-cache">-</strong>
+      </div>
+      <div class="mem-stat-box">
+        <span class="mem-stat-label">Swap</span>
+        <strong class="mem-stat-valor mem-val-swap">-</strong>
+      </div>
+    </div>
+
+    <div class="mem-processos-secao">
+      <h4 class="mem-subtitulo">Top Processos por Memória (RSS)</h4>
+      <table class="mem-tabela">
+        <thead>
+          <tr>
+            <th>Processo</th>
+            <th class="mem-col-dir">Uso</th>
+            <th class="mem-col-dir">RAM</th>
+          </tr>
+        </thead>
+        <tbody class="mem-lista-processos"></tbody>
+      </table>
+      <p class="mem-sem-processos texto-muted oculto">Nenhum processo encontrado.</p>
+    </div>
+  </div>
+
+  <template class="tpl-mem-processo">
+    <tr>
+      <td class="proc-nome"></td>
+      <td class="proc-mem-mb texto-muted mem-col-dir"></td>
+      <td class="proc-mem-pct mem-col-dir"></td>
+    </tr>
+  </template>
+</article>

@@ -1,0 +1,9 @@
+{
+  "id": "sistema",
+  "nome": "Sistema & Hardware",
+  "descricao": "Hostname, sistema operacional, kernel, arquitetura, tempo de atividade (uptime) e temperatura com fallback para VM.",
+  "icone": "fa-solid fa-server",
+  "grupo": "metricas",
+  "ativo_padrao": true,
+  "ordem_padrao": 30
+}

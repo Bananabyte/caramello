@@ -16,7 +16,7 @@ import (
 	"meu-painel/system"
 )
 
-const timeoutTerminal = 60 * time.Second
+const timeoutTerminal = 15 * time.Minute
 
 type reqComando struct {
 	Comando string `json:"comando"`
@@ -102,7 +102,7 @@ func handleExecutarComando(w http.ResponseWriter, r *http.Request) {
 		responderJSON(w, http.StatusOK, respComando{
 			OK:    false,
 			Saida: saidaCombinada,
-			Erro:  "Tempo limite de execução excedido (60s).",
+			Erro:  "Tempo limite de execução excedido (15m).",
 			Cwd:   cwd,
 		})
 		return

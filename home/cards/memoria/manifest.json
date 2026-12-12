@@ -1,0 +1,9 @@
+{
+  "id": "memoria",
+  "nome": "Memória (RAM & Swap)",
+  "descricao": "Consumo real de memória RAM, cache/buffers, swap e os 5 processos que mais consomem RAM.",
+  "icone": "fa-solid fa-memory",
+  "grupo": "metricas",
+  "ativo_padrao": true,
+  "ordem_padrao": 20
+}

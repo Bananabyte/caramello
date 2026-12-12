@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Card Nativo: Logs do Sistema (Journal SSE) — Estilos Isolados
+   ========================================================================== */
+
+.card-logs .card-header {
+  flex-wrap: wrap;
+}
+
+.card-logs .logs-controles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-logs .logs-select-prioridade {
+  width: auto;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+}
+
+.card-logs.colapsado .logs-corpo {
+  display: none;
+}
+
+.card-logs .logs-corpo {
+  padding: 0;
+}
+
+.card-logs .logs-console {
+  background-color: #090b10;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  height: 270px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card-logs .log-linha {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  word-break: break-word;
+}
+
+.card-logs .log-hora {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.card-logs .log-unidade {
+  color: #60a5fa;
+  font-weight: 600;
+  flex-shrink: 0;
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-logs .log-msg {
+  color: var(--text-primary);
+}
+
+.card-logs .log-linha.nivel-alerta .log-msg {
+  color: #fbbf24;
+}
+
+.card-logs .log-linha.nivel-erro .log-msg {
+  color: #f87171;
+}
