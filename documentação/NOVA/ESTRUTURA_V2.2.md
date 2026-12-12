@@ -63,11 +63,11 @@ meu-painel/
 └── plugins/                        # PLUGINS EXTENSÍVEIS (Sem Go — instaláveis via .zip ou pré-embarcados)
     └── cards/
         ├── discos/                 # [OK] manifest.json, discos.html, discos.css, discos.js + scripts/*.sh
+        ├── bancos/                 # [OK] manifest.json, bancos.html, bancos.css, bancos.js + scripts/*.sh
+        ├── webservers/             # [PENDENTE] manifest.json, webservers.html, webservers.css, webservers.js + scripts/*.sh
         ├── rede/                   # [OK] manifest.json, rede.html, rede.css, rede.js + scripts/*.sh
         ├── maquinas/               # [OK] manifest.json, maquinas.html, maquinas.css, maquinas.js + scripts/*.sh
+        ├── firewall/               # [OK] manifest.json, firewall.html, firewall.css, firewall.js + scripts/*.sh
         ├── shares/                 # [OK] manifest.json, shares.html, shares.css, shares.js + scripts/*.sh
-        ├── bancos/                 # [PENDENTE] manifest.json, bancos.html, bancos.css, bancos.js + scripts/*.sh
-        ├── webservers/             # [PENDENTE] manifest.json, webservers.html, webservers.css, webservers.js + scripts/*.sh
-        ├── firewall/               # [PENDENTE] manifest.json, firewall.html, firewall.css, firewall.js + scripts/*.sh
-        └── usuarios/               # [PENDENTE] manifest.json, usuarios.html, usuarios.css, usuarios.js + scripts/*.sh
+        └── usuarios/               # [OK] manifest.json, usuarios.html, usuarios.css, usuarios.js + scripts/*.sh
 ```
