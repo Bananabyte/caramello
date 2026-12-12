@@ -6,10 +6,10 @@ Legenda: `[OK]` = Concluído | `[PENDENTE]` = A implementar.
 ```text
 meu-painel/
 │
-├── go.mod                          # [PENDENTE] Módulo Go (go 1.22+, golang.org/x/crypto)
+├── go.mod                          # [OK] Módulo Go (go 1.22, golang.org/x/crypto)
 ├── go.sum                          # [OK] Checksums de dependências
-├── main.go                         # [PENDENTE] Ponto de entrada: //go:embed, TLS, config, rotas e servidor
-├── .gitignore                      # [PENDENTE] Ignora config.json, *.pem, binário compilado e plugins externos
+├── main.go                         # [OK] Ponto de entrada: //go:embed, TLS, config, rotas e servidor
+├── .gitignore                      # [OK] Ignora config.json, *.pem, binário compilado e plugins externos
 │
 ├── documentação/                   # Documentação viva do projeto
 │   ├── escopo.md                   # [OK] Escopo, segurança, contratos da API e roadmap
@@ -38,15 +38,15 @@ meu-painel/
 │       ├── app.js                  # [OK] Maestro: carrega layout salvo, injeta HTML/CSS/JS dos cards e SDK Painel.*
 │       │
 │       ├── sidebar/                # Componente isolado do menu lateral
-│       │   ├── sidebar.html        # [PENDENTE]
-│       │   ├── sidebar.css         # [PENDENTE]
-│       │   └── sidebar.js          # [PENDENTE] Exporta iniciarSidebar()
+│       │   ├── sidebar.html        # [OK]
+│       │   ├── sidebar.css         # [OK]
+│       │   └── sidebar.js          # [OK] Exporta iniciarSidebar()
 │       │
 │       ├── terminal/               # Componente isolado do Terminal Web
-│       │   ├── terminal.html       # [PENDENTE]
-│       │   ├── terminal.css        # [PENDENTE] Inclui .terminal-sucesso e .terminal-erro
-│       │   ├── terminal.js         # [PENDENTE] Exporta iniciarTerminal()
-│       │   └── terminal.go         # [PENDENTE] Handler backend de execução de comandos do terminal
+│       │   ├── terminal.html       # [OK]
+│       │   ├── terminal.css        # [OK] Inclui .terminal-sucesso e .terminal-erro
+│       │   ├── terminal.js         # [OK] Exporta iniciarTerminal()
+│       │   └── terminal.go         # [OK] Handler backend POST /api/terminal/exec
 │       │
 │       └── fontawesome/            # FontAwesome Free (local, sem CDN)
 │           ├── css/all.min.css     # [OK]

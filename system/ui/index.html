@@ -1,71 +1,71 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meu Painel</title>
-  <link rel="stylesheet" href="/ui/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="/ui/reset.css">
-  <link rel="stylesheet" href="/ui/sidebar/sidebar.css">
-  <link rel="stylesheet" href="/ui/terminal/terminal.css">
+  <link rel="stylesheet" href="/ui/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/ui/reset.css" />
+  <link rel="stylesheet" href="/ui/sidebar/sidebar.css" />
+  <link rel="stylesheet" href="/ui/terminal/terminal.css" />
 </head>
 <body>
   <div class="app-layout">
-    <!-- Sidebar retrátil injetada via JS -->
-    <aside id="sidebar-container"></aside>
+    <div id="sidebar-container"></div>
 
-    <!-- Área Principal -->
     <main class="app-main">
       <header class="topbar">
         <div class="topbar-titulo">
           <i class="fa-solid fa-server"></i>
-          <span id="topbar-hostname">Meu Painel</span>
+          <span>Meu Painel</span>
         </div>
 
         <div class="topbar-acoes">
-          <button type="button" id="btn-abrir-terminal" class="btn">
+          <button type="button" id="btn-abrir-terminal" class="btn btn-sm" title="Abrir Terminal Web">
             <i class="fa-solid fa-terminal"></i>
             <span>Terminal</span>
           </button>
 
-          <button type="button" id="btn-personalizar-layout" class="btn">
+          <button type="button" id="btn-personalizar-layout" class="btn btn-sm" title="Personalizar Cards do Dashboard">
             <i class="fa-solid fa-sliders"></i>
             <span>Personalizar Cards</span>
           </button>
 
-          <button type="button" id="btn-gerenciar-plugins" class="btn">
+          <button type="button" id="btn-gerenciar-plugins" class="btn btn-sm" title="Instalar ou Remover Plugins">
             <i class="fa-solid fa-puzzle-piece"></i>
             <span>Plugins</span>
           </button>
 
-          <button type="button" id="btn-sair" class="btn btn-danger btn-sm" title="Encerrar sessão">
+          <button type="button" id="btn-perfil-usuario" class="btn btn-sm" title="Perfil e Alteração de Senha">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Perfil</span>
+          </button>
+
+          <button type="button" id="btn-sair" class="btn btn-sm btn-danger" title="Encerrar Sessão">
             <i class="fa-solid fa-right-from-bracket"></i>
           </button>
         </div>
       </header>
 
-      <!-- Seção 1: Métricas de Hardware -->
-      <section id="secao-metricas">
-        <h2 class="secao-titulo">Métricas &amp; Sistema</h2>
+      <section aria-labelledby="titulo-secao-metricas">
+        <h2 id="titulo-secao-metricas" class="secao-titulo">Métricas &amp; Sistema</h2>
         <div id="grid-metricas" class="metricas-grid"></div>
       </section>
 
-      <!-- Seção 2: Infraestrutura & Serviços -->
-      <section id="secao-infra">
-        <h2 class="secao-titulo">Infraestrutura &amp; Serviços</h2>
+      <section aria-labelledby="titulo-secao-infra">
+        <h2 id="titulo-secao-infra" class="secao-titulo">Infraestrutura &amp; Serviços</h2>
         <div id="grid-infra" class="infra-grid"></div>
       </section>
     </main>
   </div>
 
-  <!-- Container para o Modal de Terminal Web -->
   <div id="terminal-container"></div>
 
-  <!-- Modal: Personalizar Ordem e Visibilidade dos Cards -->
-  <div id="modal-layout" class="modal-backdrop oculto">
+  <!-- Modal: Personalizar Layout -->
+  <div id="modal-layout" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-layout">
     <div class="modal-box modal-lg">
       <div class="modal-header">
-        <h3 class="modal-title">
+        <h3 id="titulo-modal-layout" class="modal-title">
           <i class="fa-solid fa-sliders"></i>
           <span>Personalizar Dashboard</span>
         </h3>
@@ -73,35 +73,30 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
       <div class="modal-body">
         <p class="texto-muted">Ative, desative ou reordene os cards exibidos na tela principal.</p>
 
-        <h4 class="secao-titulo" style="margin-top: 14px;">Métricas &amp; Sistema</h4>
+        <h4 class="secao-titulo">Métricas &amp; Sistema</h4>
         <div id="lista-layout-metricas"></div>
 
-        <h4 class="secao-titulo" style="margin-top: 16px;">Infraestrutura &amp; Serviços</h4>
+        <h4 class="secao-titulo">Infraestrutura &amp; Serviços</h4>
         <div id="lista-layout-infra"></div>
 
-        <h4 class="secao-titulo" style="margin-top: 16px;">Cards Ocultos</h4>
+        <h4 class="secao-titulo">Cards Ocultos</h4>
         <div id="lista-layout-ocultos"></div>
       </div>
-
       <div class="modal-footer">
         <button type="button" class="btn" data-fechar-modal="modal-layout">Cancelar</button>
-        <button type="button" id="btn-salvar-layout" class="btn btn-primary">
-          <i class="fa-solid fa-check"></i>
-          <span>Salvar Layout</span>
-        </button>
+        <button type="button" id="btn-salvar-layout" class="btn btn-primary">Salvar Layout</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Gerenciador e Instalador de Plugins (.zip) -->
-  <div id="modal-plugins" class="modal-backdrop oculto">
+  <!-- Modal: Gerenciar Plugins (.zip) -->
+  <div id="modal-plugins" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-plugins">
     <div class="modal-box modal-lg">
       <div class="modal-header">
-        <h3 class="modal-title">
+        <h3 id="titulo-modal-plugins" class="modal-title">
           <i class="fa-solid fa-puzzle-piece"></i>
           <span>Gerenciar Plugins (.zip)</span>
         </h3>
@@ -109,39 +104,72 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
       <div class="modal-body">
         <form id="form-instalar-plugin" class="form-group">
           <label for="input-arquivo-plugin" class="form-label">Instalar novo card via pacote .zip</label>
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <input type="file" id="input-arquivo-plugin" accept=".zip" class="form-input" required>
-            <button type="submit" id="btn-enviar-plugin" class="btn btn-primary">
-              <i class="fa-solid fa-upload"></i>
-              <span>Instalar</span>
-            </button>
-          </div>
+          <input type="file" id="input-arquivo-plugin" class="form-input" accept=".zip" required />
+          <button type="submit" id="btn-enviar-plugin" class="btn btn-primary btn-sm">Instalar</button>
         </form>
-
         <p id="plugin-feedback" class="oculto"></p>
 
-        <h4 class="secao-titulo" style="margin-top: 18px;">Cards Reconhecidos no Sistema</h4>
+        <h4 class="secao-titulo">Cards Reconhecidos no Sistema</h4>
         <div id="lista-plugins-instalados"></div>
       </div>
-
       <div class="modal-footer">
         <button type="button" class="btn" data-fechar-modal="modal-plugins">Fechar</button>
       </div>
     </div>
   </div>
 
-  <!-- Templates Puros (Zero HTML gerado no JS) -->
+  <!-- Modal: Perfil do Usuário e Alteração de Senha -->
+  <div id="modal-perfil" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-perfil">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="titulo-modal-perfil" class="modal-title">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Perfil do Administrador</span>
+        </h3>
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-perfil">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="form-alterar-senha">
+        <div class="modal-body">
+          <p class="texto-muted">Altere a senha mestra de acesso ao Meu Painel (mínimo de 8 caracteres).</p>
+
+          <div class="form-group">
+            <label for="input-senha-atual" class="form-label">Senha Atual</label>
+            <input type="password" id="input-senha-atual" class="form-input" autocomplete="current-password" required />
+          </div>
+
+          <div class="form-group">
+            <label for="input-nova-senha" class="form-label">Nova Senha</label>
+            <input type="password" id="input-nova-senha" class="form-input" minlength="8" autocomplete="new-password" required />
+          </div>
+
+          <div class="form-group">
+            <label for="input-confirmar-senha" class="form-label">Confirmar Nova Senha</label>
+            <input type="password" id="input-confirmar-senha" class="form-input" minlength="8" autocomplete="new-password" required />
+          </div>
+
+          <p id="perfil-feedback" class="oculto"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-fechar-modal="modal-perfil">Cancelar</button>
+          <button type="submit" id="btn-salvar-senha" class="btn btn-primary">Atualizar Senha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Templates -->
   <template id="tpl-layout-item">
     <div class="lista-layout-item">
       <div class="lista-layout-info">
-        <i class="item-icone fa-solid fa-cube"></i>
+        <i class="item-icone"></i>
         <div>
           <strong class="item-nome"></strong>
-          <div class="texto-muted item-desc"></div>
+          <p class="texto-muted item-desc"></p>
         </div>
       </div>
       <div class="lista-layout-controles">
@@ -159,18 +187,15 @@
   <template id="tpl-plugin-item">
     <div class="lista-layout-item">
       <div class="lista-layout-info">
-        <i class="plugin-icone fa-solid fa-puzzle-piece"></i>
+        <i class="plugin-icone"></i>
         <div>
           <strong class="plugin-nome"></strong>
           <span class="badge plugin-tipo"></span>
-          <div class="texto-muted plugin-desc"></div>
+          <p class="texto-muted plugin-desc"></p>
         </div>
       </div>
       <div class="lista-layout-controles">
-        <button type="button" class="btn btn-danger btn-sm btn-remover-plugin">
-          <i class="fa-solid fa-trash"></i>
-          <span>Remover</span>
-        </button>
+        <button type="button" class="btn btn-sm btn-danger btn-remover-plugin">Remover</button>
       </div>
     </div>
   </template>

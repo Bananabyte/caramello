@@ -1,6 +1,6 @@
 # Meu Painel — Escopo e Arquitetura do Projeto (v1.0.0)
 
-> **Status:** Fase 1 (Em andamento — Núcleo Backend, Autenticação, Ponte de Sistema e Shell UI concluídos; faltam `sidebar/`, `terminal/` e `main.go`)
+> **Status:** Fase 1 Concluída e Validada (HTTPS, Auth, Ponte de Sistema, Shell UI, Sidebar e Terminal Web) — Iniciando Fase 2 (Cards Nativos Core).
 > **Premissa Absoluta:** Código Limpo e Modularidade Extrema. Zero HTML ou CSS gerado dentro do JavaScript. Cada card possui seu próprio HTML, CSS, JS e Manifesto isolados.
 > **Requisito de Execução:** O binário **deve** ser executado como `root` (ou com regras de sudoers específicas) para gerenciar infraestrutura, discos, serviços e identidades.
 
@@ -35,7 +35,7 @@
 
 ## 3. Arquitetura de Segurança (5 Camadas)
 
-1. **Transporte Criptografado (HTTPS Nativo):** Geração automática de certificado autoassinado (`cert.pem` e `key.pem` com ECDSA P-256 e permissão `0600`) na primeira execução (`config/tls.go`).
+1. **Transporte Criptografado (HTTPS Nativo):** Geração automática de certificado autoassinado (`cert.pem` e `key.pem` com ECDSA P-256 e permissão `0600`) na primeira execução (`config/tls.go`). Acesso exclusivo via `https://`.
 2. **Autenticação, Sessão e Anti-CSRF (`config/auth.go`):**
    - Login protegido por hash `bcrypt` (senha inicial de 24 caracteres hex gerada no primeiro boot em `config.json`).
    - Bloqueio progressivo contra força bruta por IP (5 tentativas -> bloqueio de 5 minutos).
@@ -55,16 +55,17 @@
 
 ## 4. Contratos da API & Eventos Frontend (Implementados)
 
-### Rotas HTTP (`system/server.go`)
+### Rotas HTTP (`system/server.go` e `system/ui/terminal/terminal.go`)
 - `GET /` -> `system/ui/index.html`
 - `GET /login` -> `system/ui/login.html`
 - `GET /ui/*` -> Arquivos estáticos de `system/ui/`
-- `GET /cards/{id}/{arquivo...}` -> Arquivos estáticos de `home/cards/{id}/` (nativos) ou `plugins/cards/{id}/` (externos), bloqueando `scripts/` e `.go`
+- `GET /cards/{id}/{arquivo...}` -> Arquivos estáticos de `home/cards/{id}/` (nativos via `//go:embed all:home/cards`) ou `plugins/cards/{id}/` (externos), bloqueando `scripts/` e `.go`
 - `POST /api/auth/login` | `POST /api/auth/logout` | `GET /api/auth/me` | `POST /api/auth/senha`
 - `GET /api/config/layout` | `POST /api/config/layout`
 - `GET /api/plugins` | `POST /api/plugins/instalar` (multipart `plugin`) | `DELETE /api/plugins/{id}`
 - `POST /api/bridge/script` (`{ card_id, script, parametros }`) | `GET /api/bridge/arquivo?caminho=...`
 - `GET /api/dependencias?comandos=cmd1,cmd2`
+- `POST /api/terminal/exec` (`{ comando, cwd }`) -> `{ ok, saida, erro, cwd }`
 
 ### SDK Global `window.Painel` & Eventos (`system/ui/app.js`)
 - `Painel.fetchAPI(url, opcoes)` — injeta `X-CSRF-Token` automaticamente e redireciona para `/login` em `401`.
@@ -79,14 +80,14 @@
 
 ## 5. Roadmap de Implementação (v1.0)
 
-- [ ] **Fase 1: Núcleo Seguro, Layout Dinâmico e UI Base (Em conclusão)**
+- [x] **Fase 1: Núcleo Seguro, Layout Dinâmico e UI Base (CONCLUÍDA)**
   - [x] `config/tls.go`, `config/config.go`, `config/auth.go`
   - [x] `system/cache.go`, `system/audit.go`, `system/dependencias.go`, `system/plugins.go`, `system/bridge.go`, `system/server.go`
   - [x] `system/ui/index.html`, `system/ui/reset.css`, `system/ui/app.js`, `system/ui/login.html`, `system/ui/login.css`, `system/ui/login.js`
-  - [ ] `system/ui/sidebar/` (`sidebar.html`, `sidebar.css`, `sidebar.js`)
-  - [ ] `system/ui/terminal/` (`terminal.html`, `terminal.css`, `terminal.js`, `terminal.go`)
-  - [ ] `main.go` e `go.mod`
-- [ ] **Fase 2: Cards Nativos de Monitoramento (Core)**
+  - [x] `system/ui/sidebar/` (`sidebar.html`, `sidebar.css`, `sidebar.js`)
+  - [x] `system/ui/terminal/` (`terminal.html`, `terminal.css`, `terminal.js`, `terminal.go`)
+  - [x] `main.go`, `go.mod` e `.gitignore`
+- [ ] **Fase 2: Cards Nativos de Monitoramento (Core — PRÓXIMA)**
   - `cpu` (uso, núcleos, processos) e `memoria` (RAM, swap, processos).
   - `sistema` (SO, kernel, uptime, temperatura com fallback VM) e `logs` (SSE `journalctl` colapsável).
 - [ ] **Fase 3: Sistema de Plugins `.zip` e Cards Administrativos**

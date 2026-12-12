@@ -199,7 +199,7 @@ async function montarCardNoGrid(id, gridDestino) {
   }
 }
 
-// --- Eventos Globais, Modal de Layout e Modal de Plugins ---
+// --- Eventos Globais, Modal de Layout, Plugins e Perfil ---
 
 function registrarEventosGlobais() {
   document.getElementById("btn-sair").addEventListener("click", async () => {
@@ -218,6 +218,10 @@ function registrarEventosGlobais() {
 
   document.getElementById("btn-gerenciar-plugins").addEventListener("click", () => {
     abrirModalPlugins();
+  });
+
+  document.getElementById("btn-perfil-usuario").addEventListener("click", () => {
+    abrirModalPerfil();
   });
 
   document.querySelectorAll("[data-fechar-modal]").forEach((btn) => {
@@ -280,6 +284,69 @@ function registrarEventosGlobais() {
       btn.disabled = false;
     }
   });
+
+  document.getElementById("form-alterar-senha").addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const senhaAtual = document.getElementById("input-senha-atual").value;
+    const novaSenha = document.getElementById("input-nova-senha").value;
+    const confirmarSenha = document.getElementById("input-confirmar-senha").value;
+    const feedback = document.getElementById("perfil-feedback");
+    const btn = document.getElementById("btn-salvar-senha");
+
+    feedback.classList.remove("oculto", "texto-erro", "texto-sucesso");
+
+    if (novaSenha.length < 8) {
+      feedback.classList.add("texto-erro");
+      feedback.textContent = "A nova senha deve ter pelo menos 8 caracteres.";
+      return;
+    }
+
+    if (novaSenha !== confirmarSenha) {
+      feedback.classList.add("texto-erro");
+      feedback.textContent = "A confirmação da nova senha não confere.";
+      return;
+    }
+
+    btn.disabled = true;
+    feedback.classList.add("oculto");
+
+    try {
+      const resp = await window.Painel.fetchAPI("/api/auth/senha", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          senha_atual: senhaAtual,
+          nova_senha: novaSenha,
+        }),
+      });
+
+      feedback.classList.remove("oculto", "texto-erro", "texto-sucesso");
+      if (!resp.ok) {
+        feedback.classList.add("texto-erro");
+        feedback.textContent = resp.erro || "Não foi possível alterar a senha.";
+        return;
+      }
+
+      feedback.classList.add("texto-sucesso");
+      feedback.textContent = resp.mensagem || "Senha alterada com sucesso!";
+      document.getElementById("form-alterar-senha").reset();
+    } catch (err) {
+      feedback.classList.remove("oculto");
+      feedback.classList.add("texto-erro");
+      feedback.textContent = "Erro de comunicação com o servidor.";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+function abrirModalPerfil() {
+  const form = document.getElementById("form-alterar-senha");
+  const feedback = document.getElementById("perfil-feedback");
+  form?.reset();
+  feedback?.classList.add("oculto");
+  document.getElementById("modal-perfil")?.classList.remove("oculto");
+  document.getElementById("input-senha-atual")?.focus();
 }
 
 function abrirModalLayout() {
