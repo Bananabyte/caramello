@@ -1,4 +1,3 @@
-cat << 'EOF' > documentação/estrutura.md
 # Estrutura de Arquivos — Meu Painel v1.0.0
 
 Mapa oficial da arquitetura orientada a componentes verticais, núcleo seguro e plugins instaláveis.
@@ -29,7 +28,7 @@ meu-painel/
 │   ├── plugins.go                  # [OK] Auto-descoberta de manifest.json e instalador seguro de .zip (Anti-Zip Slip)
 │   ├── cache.go                    # [OK] Cache em memória com TTL configurável
 │   ├── dependencias.go             # [OK] Checa binários instalados (arp-scan, nmcli, ufw, mysql, etc.)
-│   ├── audit.go                    # [OK] Log de auditoria para ações administrativas críticas
+│   ├── audit.go                     # [OK] Log de auditoria para ações administrativas críticas
 │   │
 │   └── ui/                         # Esqueleto Global Mínimo (embutido via //go:embed)
 │       ├── index.html              # [OK] Shell principal, grids dinâmicos e Modais de Layout/Plugins/Perfil
@@ -64,12 +63,11 @@ meu-painel/
 └── plugins/                        # PLUGINS EXTENSÍVEIS (Sem Go — instaláveis via .zip ou pré-embarcados)
     └── cards/
         ├── discos/                 # [OK] manifest.json, discos.html, discos.css, discos.js + scripts/*.sh
+        ├── rede/                   # [OK] manifest.json, rede.html, rede.css, rede.js + scripts/*.sh
         ├── bancos/                 # [PENDENTE] manifest.json, bancos.html, bancos.css, bancos.js + scripts/*.sh
         ├── webservers/             # [PENDENTE] manifest.json, webservers.html, webservers.css, webservers.js + scripts/*.sh
-        ├── rede/                   # [PENDENTE] manifest.json, rede.html, rede.css, rede.js + scripts/*.sh
         ├── maquinas/               # [PENDENTE] manifest.json, maquinas.html, maquinas.css, maquinas.js + scripts/*.sh
         ├── firewall/               # [PENDENTE] manifest.json, firewall.html, firewall.css, firewall.js + scripts/*.sh
         ├── shares/                 # [PENDENTE] manifest.json, shares.html, shares.css, shares.js + scripts/*.sh
         └── usuarios/               # [PENDENTE] manifest.json, usuarios.html, usuarios.css, usuarios.js + scripts/*.sh
 ```
-EOF

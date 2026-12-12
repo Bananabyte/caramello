@@ -1,7 +1,6 @@
-cat << 'EOF' > documentação/escopo.md
 # Meu Painel — Escopo e Arquitetura do Projeto (v1.0.0)
 
-> **Status:** Fase 1 e Fase 2 Concluídas; Fase 3 em andamento (`discos` validado — faltam 7 plugins administrativos).
+> **Status:** Fase 1 e Fase 2 Concluídas; Fase 3 em andamento (`discos` e `rede` validados — faltam 6 plugins administrativos).
 > **Premissa Absoluta:** Código Limpo e Modularidade Extrema. Zero HTML ou CSS gerado dentro do JavaScript. Cada card possui seu próprio HTML, CSS, JS e Manifesto isolados.
 > **Requisito de Execução:** O binário **deve** ser executado como `root` (ou com regras de sudoers específicas) para gerenciar infraestrutura, discos, serviços e identidades.
 
@@ -93,7 +92,7 @@ cat << 'EOF' > documentação/escopo.md
   - [x] `logs` (streaming SSE `journalctl` colapsável com filtro de prioridade e pausa)
 - [ ] **Fase 3: Sistema de Plugins `.zip` e Cards Administrativos (EM ANDAMENTO)**
   - [x] `discos` (listar discos/partições `lsblk`, uso, montar com `/etc/fstab`, desmontar e formatar com proteção crítica)
-  - [ ] `rede` (interfaces, IP estático/DHCP, gateway, DNS, VLAN e Bridge via `nmcli`)
+  - [x] `rede` (interfaces, IP estático/DHCP, gateway, DNS, VLAN e Bridge via `nmcli`)
   - [ ] `firewall` (status e regras de entrada/saída via `ufw` / `firewalld`)
   - [ ] `usuarios` (CRUD de usuários/grupos Linux, permissões `sudo`, senha e bloqueio)
   - [ ] `bancos` (MariaDB e PostgreSQL: status, criar banco, usuário e permissões)
@@ -102,4 +101,3 @@ cat << 'EOF' > documentação/escopo.md
   - [ ] `shares` (compartilhamentos Samba e NFS)
 - [ ] **Fase 4: Empacotamento e Distribuição**
   - Geração de pacote `.deb` via `nfpm` com serviço `systemd` e dependências opcionais mapeadas.
-EOF
