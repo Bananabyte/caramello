@@ -1,0 +1,10 @@
+# Arquivos sensíveis e certificados
+config.json
+*.pem
+
+# Binários compilados em Go
+meu-painel
+painel
+
+# Arquivos do sistema/lixeira
+.Trash-*
