@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Meu Painel</title>
+  <link rel="stylesheet" href="/ui/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="/ui/reset.css">
+  <link rel="stylesheet" href="/ui/login.css">
+</head>
+<body class="login-page">
+  <main class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <i class="fa-solid fa-shield-halved login-icon"></i>
+        <h1 class="login-title">Meu Painel</h1>
+        <p class="login-subtitle">Acesso administrativo ao servidor</p>
+      </div>
+
+      <form id="form-login" class="login-form">
+        <div class="form-group">
+          <label for="campo-senha" class="form-label">Senha de Administrador</label>
+          <input
+            type="password"
+            id="campo-senha"
+            class="form-input"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required
+            autofocus
+          >
+        </div>
+
+        <p id="login-mensagem-erro" class="texto-erro oculto"></p>
+
+        <button type="submit" id="btn-entrar" class="btn btn-primary login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Entrar no Painel</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="/ui/login.js"></script>
+</body>
+</html>

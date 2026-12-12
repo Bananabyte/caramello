@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Meu Painel v1.0.0 — Estilos Isolados do Terminal Web
+   ========================================================================== */
+
+.terminal-modal {
+  max-width: 860px;
+  height: 78vh;
+}
+
+.terminal-header-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-saida {
+  flex: 1;
+  background-color: #090b10;
+  padding: 14px 16px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.terminal-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.terminal-linha {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  word-break: break-word;
+}
+
+.terminal-info {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.terminal-comando {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.terminal-prompt-linha {
+  color: var(--accent);
+  user-select: none;
+}
+
+.terminal-output {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  padding-left: 16px;
+}
+
+.terminal-sucesso {
+  color: #34d399;
+}
+
+.terminal-erro {
+  color: #f87171;
+}
+
+.terminal-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: #0d1017;
+  border-top: 1px solid var(--border-color);
+}
+
+.terminal-prompt {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.terminal-input:focus {
+  outline: none;
+}

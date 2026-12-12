@@ -1,0 +1,44 @@
+<aside id="sidebar" class="sidebar" aria-label="Navegação Lateral">
+  <div class="sidebar-topo">
+    <button type="button" id="btn-toggle-sidebar" class="sidebar-toggle-btn" title="Expandir ou recolher menu">
+      <i class="fa-solid fa-bars"></i>
+      <span class="sidebar-texto sidebar-marca">Meu Painel</span>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-grupo">
+      <div class="sidebar-grupo-titulo sidebar-texto">Métricas</div>
+      <ul id="sidebar-lista-metricas" class="sidebar-lista"></ul>
+    </div>
+
+    <div class="sidebar-grupo">
+      <div class="sidebar-grupo-titulo sidebar-texto">Infraestrutura</div>
+      <ul id="sidebar-lista-infra" class="sidebar-lista"></ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-rodape">
+    <button type="button" id="sidebar-btn-terminal" class="sidebar-item-btn" title="Abrir Terminal Web">
+      <i class="fa-solid fa-terminal"></i>
+      <span class="sidebar-texto">Terminal</span>
+    </button>
+    <button type="button" id="sidebar-btn-layout" class="sidebar-item-btn" title="Personalizar Cards">
+      <i class="fa-solid fa-sliders"></i>
+      <span class="sidebar-texto">Layout</span>
+    </button>
+    <button type="button" id="sidebar-btn-plugins" class="sidebar-item-btn" title="Gerenciar Plugins">
+      <i class="fa-solid fa-puzzle-piece"></i>
+      <span class="sidebar-texto">Plugins</span>
+    </button>
+  </div>
+</aside>
+
+<template id="tpl-sidebar-item">
+  <li class="sidebar-item">
+    <button type="button" class="sidebar-item-btn">
+      <i class="sidebar-item-icone"></i>
+      <span class="sidebar-texto sidebar-item-nome"></span>
+    </button>
+  </li>
+</template>

@@ -1,14 +1,14 @@
-# Pastas locais de backup e lixeira
-OLD/
-.Trash-*
-
-# Arquivos sensíveis e certificados
+# Arquivos de configuração, chaves e logs em runtime
 config.json
 *.pem
-
-# Binários compilados
 meu-painel
-painel
+meu-painel-audit.log
 
-# Plugins instalados em tempo de execução
-# # plugins/cards/*
+# Plugins instalados dinamicamente via interface web (.zip)
+plugins/cards/*
+!plugins/cards/.gitkeep
+
+# Arquivos temporários e pastas antigas
+OLD/
+*.tmp
+.DS_Store
