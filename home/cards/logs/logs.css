@@ -2,27 +2,10 @@
    Card Nativo: Logs do Sistema (Journal SSE) — Estilos Isolados
    ========================================================================== */
 
-.card-logs .card-header {
-  flex-wrap: wrap;
-}
-
-.card-logs .logs-controles {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.card-logs .logs-select-prioridade {
-  width: auto;
-  padding: 4px 8px;
-  font-size: 0.78rem;
-}
-
-.card-logs.colapsado .logs-corpo {
-  display: none;
-}
-
 .card-logs .logs-corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 0;
 }
 
@@ -71,4 +54,27 @@
 
 .card-logs .log-linha.nivel-erro .log-msg {
   color: #f87171;
+}
+
+.card-logs .logs-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 14px 14px;
+}
+
+.card-logs .logs-select-prioridade {
+  width: auto;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+}
+
+.card-logs .logs-rodape-acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
 }

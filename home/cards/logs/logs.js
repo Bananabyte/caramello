@@ -6,12 +6,12 @@ const MAX_LINHAS_LOG = 200;
 
 export async function iniciarCard(elementoCard, Painel) {
   const badgeStatus = elementoCard.querySelector(".logs-badge-status");
+  const btnReconectar = elementoCard.querySelector(".logs-btn-reconectar");
   const selectPrioridade = elementoCard.querySelector(".logs-select-prioridade");
   const btnPausar = elementoCard.querySelector(".logs-btn-pausar");
   const iconePausar = btnPausar.querySelector("i");
   const btnLimpar = elementoCard.querySelector(".logs-btn-limpar");
-  const btnColapsar = elementoCard.querySelector(".logs-btn-colapsar");
-  const iconeColapsar = btnColapsar.querySelector("i");
+  const btnExportar = elementoCard.querySelector(".logs-btn-exportar");
   const consoleLogs = elementoCard.querySelector(".logs-console");
   const tplLinha = elementoCard.querySelector(".tpl-log-linha");
 
@@ -77,6 +77,7 @@ export async function iniciarCard(elementoCard, Painel) {
       linhaEl.classList.add("nivel-alerta");
     }
 
+    linhaEl.dataset.nivel = (item.nivel || "info").toUpperCase();
     elHora.textContent = item.timestamp || "";
     elUnidade.textContent = `[${item.unidade || "sys"}]`;
     elUnidade.title = item.unidade || "";
@@ -92,6 +93,48 @@ export async function iniciarCard(elementoCard, Painel) {
       consoleLogs.scrollTop = consoleLogs.scrollHeight;
     }
   }
+
+  function exportarLogsTxt() {
+    const linhas = Array.from(consoleLogs.querySelectorAll(".log-linha"));
+    if (linhas.length === 0) return;
+
+    const cabecalho = [
+      "# Exportação de Logs do Sistema (Journal)",
+      `# Gerado em: ${new Date().toLocaleString("pt-BR")}`,
+      `# Filtro: ${selectPrioridade.options[selectPrioridade.selectedIndex].text}`,
+      "--------------------------------------------------------------------------------",
+      ""
+    ].join("\n");
+
+    const corpo = linhas
+      .map((el) => {
+        const hora = el.querySelector(".log-hora")?.textContent || "--:--:--";
+        const nivel = el.dataset.nivel || "INFO";
+        const unidade = el.querySelector(".log-unidade")?.textContent || "[sys]";
+        const msg = el.querySelector(".log-msg")?.textContent || "";
+        return `${hora} [${nivel}] ${unidade} ${msg}`;
+      })
+      .join("\n");
+
+    const blob = new Blob([cabecalho + corpo + "\n"], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const carimbo = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+
+    link.href = url;
+    link.download = `journal-logs-${carimbo}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  btnReconectar.addEventListener("click", () => {
+    pausado = false;
+    iconePausar.className = "fa-solid fa-pause";
+    consoleLogs.replaceChildren();
+    conectarStream();
+  });
 
   selectPrioridade.addEventListener("change", () => {
     consoleLogs.replaceChildren();
@@ -110,12 +153,8 @@ export async function iniciarCard(elementoCard, Painel) {
     consoleLogs.replaceChildren();
   });
 
-  btnColapsar.addEventListener("click", () => {
-    const colapsado = elementoCard.classList.toggle("colapsado");
-    iconeColapsar.className = colapsado ? "fa-solid fa-chevron-down" : "fa-solid fa-chevron-up";
-  });
+  btnExportar.addEventListener("click", exportarLogsTxt);
 
-  // Observa remoção do card do DOM para encerrar o SSE limpo
   const observer = new MutationObserver(() => {
     if (!document.body.contains(elementoCard)) {
       fecharStream();

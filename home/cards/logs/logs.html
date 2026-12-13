@@ -5,30 +5,34 @@
       <span>Logs do Sistema (Journal)</span>
       <span class="badge badge-success logs-badge-status">Ao vivo</span>
     </div>
+    <button type="button" class="btn btn-sm btn-ghost logs-btn-reconectar" title="Reconectar stream">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
 
-    <div class="logs-controles">
-      <select class="form-select logs-select-prioridade" aria-label="Nível de prioridade">
+  <div class="card-body logs-corpo">
+    <div class="logs-console" aria-live="polite"></div>
+
+    <div class="logs-rodape">
+      <select class="form-select logs-select-prioridade" aria-label="Nível de prioridade" title="Filtrar prioridade">
         <option value="6" selected>Info e acima</option>
         <option value="4">Alertas e Erros</option>
         <option value="3">Apenas Erros</option>
       </select>
 
-      <button type="button" class="btn btn-sm logs-btn-pausar" title="Pausar ou retomar stream">
-        <i class="fa-solid fa-pause"></i>
-      </button>
-
-      <button type="button" class="btn btn-sm logs-btn-limpar" title="Limpar visualização">
-        <i class="fa-solid fa-eraser"></i>
-      </button>
-
-      <button type="button" class="btn btn-sm logs-btn-colapsar" title="Expandir ou recolher logs">
-        <i class="fa-solid fa-chevron-up"></i>
-      </button>
+      <div class="logs-rodape-acoes">
+        <button type="button" class="btn btn-sm btn-secondary logs-btn-pausar" title="Pausar ou retomar stream">
+          <i class="fa-solid fa-pause"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-secondary logs-btn-limpar" title="Limpar visualização">
+          <i class="fa-solid fa-eraser"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary logs-btn-exportar" title="Exportar logs em TXT">
+          <i class="fa-solid fa-download"></i>
+          <span>Exportar .txt</span>
+        </button>
+      </div>
     </div>
-  </header>
-
-  <div class="card-body logs-corpo">
-    <div class="logs-console" role="log" aria-live="polite"></div>
   </div>
 
   <template class="tpl-log-linha">
