@@ -1,0 +1,203 @@
+<article class="card card-firewall">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Firewall</span>
+    </div>
+    <button type="button" class="btn btn-sm fw-btn-atualizar" title="Atualizar regras">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <!-- Banner exibido se nem ufw nem firewalld estiverem instalados -->
+    <div class="fw-banner-dep oculto">
+      <p class="texto-erro">Nenhum gerenciador de firewall (UFW ou Firewalld) encontrado no sistema.</p>
+      <div class="fw-banner-botoes">
+        <button type="button" class="btn btn-sm btn-primary fw-btn-instalar-ufw">
+          <i class="fa-solid fa-terminal"></i> Instalar UFW (Debian/Ubuntu)
+        </button>
+        <button type="button" class="btn btn-sm fw-btn-instalar-firewalld">
+          <i class="fa-solid fa-terminal"></i> Instalar Firewalld
+        </button>
+      </div>
+    </div>
+
+    <div class="fw-conteudo">
+      <div class="fw-resumo">
+        <div class="fw-resumo-info">
+          <span class="texto-muted">Motor: <strong class="fw-motor">...</strong></span>
+          <span class="texto-muted">Política: <strong class="fw-politica">...</strong></span>
+        </div>
+        <span class="badge fw-status-badge">...</span>
+      </div>
+
+      <table class="fw-tabela">
+        <thead>
+          <tr>
+            <th class="col-escudo" title="Ação / Estado"></th>
+            <th class="col-porta">Porta / Proto</th>
+            <th class="col-fluxo">Origem / Destino</th>
+            <th class="col-acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="fw-lista"></tbody>
+      </table>
+
+      <p class="fw-vazio texto-muted oculto">Nenhuma regra cadastrada.</p>
+      <p class="fw-feedback oculto"></p>
+
+      <!-- Rodapé alinhado à direita (padrão Bancos / Usuários) -->
+      <div class="fw-rodape-acoes">
+        <button type="button" class="btn btn-sm fw-btn-toggle-status" title="Ativar ou desativar firewall">
+          <i class="fa-solid fa-power-off"></i> <span class="fw-txt-toggle">Ativar</span>
+        </button>
+        <button type="button" class="btn btn-sm fw-btn-nova-regra" title="Adicionar nova regra">
+          <i class="fa-solid fa-plus"></i> Regra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template de linha da tabela de regras -->
+  <template class="tpl-fw-linha">
+    <tr>
+      <td class="col-escudo">
+        <i class="fa-solid fa-shield-halved item-escudo-icone" title=""></i>
+      </td>
+      <td class="col-porta">
+        <span class="item-porta" title=""></span>
+        <span class="item-meta" title=""></span>
+      </td>
+      <td class="col-fluxo">
+        <span class="item-origem" title=""></span>
+        <span class="item-destino" title=""></span>
+      </td>
+      <td class="col-acoes">
+        <button type="button" class="btn btn-sm item-btn-editar" title="Editar regra">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button type="button" class="btn btn-sm item-btn-pausar" title="Inativar ou reativar regra temporariamente">
+          <i class="fa-solid fa-pause item-pausar-icone"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-danger item-btn-remover" title="Remover regra permanentemente">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Modal: Adicionar / Editar Regra -->
+  <div class="modal-backdrop fw-modal-regra oculto">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title fw-modal-titulo">Nova Regra de Firewall</h3>
+        <button type="button" class="btn btn-sm fw-fechar-modal" title="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="fw-form-regra">
+        <div class="modal-body">
+          <div class="fw-grid-2">
+            <div class="form-group">
+              <label class="form-label">Direção do Tráfego</label>
+              <select class="form-select fw-select-direcao">
+                <option value="in">Entrada (IN / Inbound)</option>
+                <option value="out">Saída (OUT / Outbound)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Ação</label>
+              <select class="form-select fw-select-acao">
+                <option value="allow">Permitir (ALLOW)</option>
+                <option value="deny">Bloquear (DENY)</option>
+                <option value="reject">Rejeitar com resposta (REJECT)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fw-grid-2">
+            <div class="form-group">
+              <label class="form-label">Protocolo</label>
+              <select class="form-select fw-select-proto">
+                <option value="tcp">TCP</option>
+                <option value="udp">UDP</option>
+                <option value="any">TCP / UDP (Qualquer)</option>
+                <option value="icmp">ICMP (Ping)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Porta, Intervalo ou Serviço</label>
+              <input type="text" class="form-input fw-input-porta" placeholder="Ex: 80, 443, 8000:8010 ou ssh" />
+            </div>
+          </div>
+
+          <!-- Origem (Source) -->
+          <div class="form-group">
+            <label class="form-label">Origem (Source)</label>
+            <select class="form-select fw-select-origem-tipo">
+              <option value="any">Qualquer origem (Anywhere)</option>
+              <option value="ip">IP específico</option>
+              <option value="cidr">Sub-rede / Range (CIDR)</option>
+            </select>
+            <div class="fw-subcampos-endereco fw-box-origem oculto">
+              <input type="text" class="form-input fw-input-origem-ip" placeholder="Ex: 192.168.1.50" />
+              <select class="form-select fw-select-origem-mask oculto">
+                <option value="/24">/24 (255.255.255.0 - Rede Local)</option>
+                <option value="/16">/16 (255.255.0.0 - Rede Classe B)</option>
+                <option value="/8">/8 (255.0.0.0 - Rede Classe A)</option>
+                <option value="/25">/25 (255.255.255.128)</option>
+                <option value="/26">/26 (255.255.255.192)</option>
+                <option value="/27">/27 (255.255.255.224)</option>
+                <option value="/28">/28 (255.255.255.240)</option>
+                <option value="/29">/29 (255.255.255.248)</option>
+                <option value="/30">/30 (255.255.255.252)</option>
+                <option value="/32">/32 (Host único)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Destino (Destination) -->
+          <div class="form-group">
+            <label class="form-label">Destino (Destination)</label>
+            <select class="form-select fw-select-destino-tipo">
+              <option value="any">Qualquer destino (Anywhere)</option>
+              <option value="ip">IP específico</option>
+              <option value="cidr">Sub-rede / Range (CIDR)</option>
+            </select>
+            <div class="fw-subcampos-endereco fw-box-destino oculto">
+              <input type="text" class="form-input fw-input-destino-ip" placeholder="Ex: 10.0.0.10" />
+              <select class="form-select fw-select-destino-mask oculto">
+                <option value="/24">/24 (255.255.255.0 - Rede Local)</option>
+                <option value="/16">/16 (255.255.0.0 - Rede Classe B)</option>
+                <option value="/8">/8 (255.0.0.0 - Rede Classe A)</option>
+                <option value="/25">/25 (255.255.255.128)</option>
+                <option value="/26">/26 (255.255.255.192)</option>
+                <option value="/27">/27 (255.255.255.224)</option>
+                <option value="/28">/28 (255.255.255.240)</option>
+                <option value="/29">/29 (255.255.255.248)</option>
+                <option value="/30">/30 (255.255.255.252)</option>
+                <option value="/32">/32 (Host único)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Interface de Rede (opcional)</label>
+            <select class="form-select fw-select-interface">
+              <option value="">Qualquer interface (Todas)</option>
+            </select>
+          </div>
+
+          <p class="fw-modal-erro texto-erro oculto"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn fw-fechar-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary fw-btn-salvar-regra">Salvar Regra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</article>

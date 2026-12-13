@@ -1,0 +1,196 @@
+.card-firewall .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-firewall .fw-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-firewall .fw-rodape-acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.card-firewall .fw-banner-dep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+}
+
+.card-firewall .fw-banner-botoes {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.card-firewall .fw-resumo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.card-firewall .fw-resumo-info {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.card-firewall .fw-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.card-firewall .fw-tabela th,
+.card-firewall .fw-tabela td {
+  padding: 0.42rem 0.35rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-firewall .fw-tabela th {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card-firewall .col-escudo {
+  width: 9%;
+  text-align: center;
+}
+
+.card-firewall .item-escudo-icone {
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+.card-firewall .item-escudo-icone.escudo-allow {
+  color: var(--success);
+}
+
+.card-firewall .item-escudo-icone.escudo-deny {
+  color: var(--danger);
+}
+
+.card-firewall .item-escudo-icone.escudo-inativa {
+  color: var(--text-muted);
+}
+
+.card-firewall .col-porta {
+  width: 27%;
+}
+
+.card-firewall .col-fluxo {
+  width: 34%;
+}
+
+.card-firewall .col-acoes {
+  width: 30%;
+  text-align: right;
+  overflow: visible;
+}
+
+.card-firewall .col-acoes .btn {
+  padding: 0.25rem 0.4rem;
+}
+
+.card-firewall .item-porta {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.card-firewall .item-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+  margin-top: 0.12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-firewall .item-origem {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-firewall .item-destino {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.41rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.2;
+  margin-top: 0.12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-firewall .item-porta.regra-inativa-txt,
+.card-firewall .item-origem.regra-inativa-txt,
+.card-firewall .item-destino.regra-inativa-txt {
+  color: var(--text-muted);
+}
+
+.card-firewall .item-btn-pausar.regra-pausada {
+  color: var(--warning);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.card-firewall .fw-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.card-firewall .fw-subcampos-endereco {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.card-firewall .fw-subcampos-endereco .form-input {
+  flex: 1.2;
+}
+
+.card-firewall .fw-subcampos-endereco .form-select {
+  flex: 1;
+}
+
+.card-firewall .fw-vazio,
+.card-firewall .fw-feedback {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+}

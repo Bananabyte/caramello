@@ -1,0 +1,21 @@
+{
+  "id": "firewall",
+  "nome": "Firewall",
+  "descricao": "Gerenciamento de status e regras de entrada/saída via UFW ou Firewalld.",
+  "icone": "fa-solid fa-shield-halved",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 30,
+  "scripts": [
+    "listar.sh",
+    "alternar_status.sh",
+    "adicionar_regra.sh",
+    "editar_regra.sh",
+    "alternar_regra.sh",
+    "remover_regra.sh"
+  ],
+  "dependencias": [
+    "ufw",
+    "firewall-cmd"
+  ]
+}
