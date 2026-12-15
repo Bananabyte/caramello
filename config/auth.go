@@ -295,7 +295,8 @@ func MiddlewareSeguranca(proximo http.Handler) http.Handler {
 			caminho == "/ui/login.css" ||
 			caminho == "/ui/login.js" ||
 			strings.HasPrefix(caminho, "/ui/fontawesome/") ||
-			strings.HasPrefix(caminho, "/ui/img/") {
+			strings.HasPrefix(caminho, "/ui/img/") ||
+			strings.HasPrefix(caminho, "/ui/i18n/") {
 			proximo.ServeHTTP(w, r)
 			return
 		}
