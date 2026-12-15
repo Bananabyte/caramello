@@ -1,4 +1,5 @@
 const formLogin = document.getElementById("form-login");
+const campoUsuario = document.getElementById("campo-usuario");
 const campoSenha = document.getElementById("campo-senha");
 const msgErro = document.getElementById("login-mensagem-erro");
 const btnEntrar = document.getElementById("btn-entrar");
@@ -17,9 +18,11 @@ formLogin.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   limparErro();
 
+  const usuario = (campoUsuario?.value || "admin").trim();
   const senha = campoSenha.value;
-  if (!senha) {
-    exibirErro("Por favor, digite a senha de administrador.");
+
+  if (!usuario || !senha) {
+    exibirErro("Por favor, preencha o usuário e a senha.");
     return;
   }
 
@@ -31,7 +34,7 @@ formLogin.addEventListener("submit", async (evento) => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ senha }),
+      body: JSON.stringify({ usuario, senha }),
     });
 
     const dados = await resposta.json();

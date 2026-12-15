@@ -26,7 +26,8 @@ type ManifestoCard struct {
 	Grupo        string   `json:"grupo"` // "metricas" ou "infra"
 	AtivoPadrao  bool     `json:"ativo_padrao"`
 	OrdemPadrao  int      `json:"ordem_padrao"`
-	Scripts      []string `json:"scripts,omitempty"`
+	Scripts         []string `json:"scripts,omitempty"`
+	TimeoutSegundos int      `json:"timeout_segundos,omitempty"`
 	Dependencias []string `json:"dependencias,omitempty"`
 	Nativo       bool     `json:"nativo"`
 }

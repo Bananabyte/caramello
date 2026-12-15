@@ -13,10 +13,8 @@ import (
 	"meu-painel/config"
 )
 
-// RotasExtras permite que pacotes de cards nativos (CPU, Memória, Terminal, Logs) registrem suas rotas na API.
 type RotasExtras func(mux *http.ServeMux)
 
-// IniciarServidor configura o roteador HTTP/HTTPS, aplica o middleware de segurança e inicia a escuta.
 func IniciarServidor(embedUI fs.FS, embedCards fs.FS, registrarNativos RotasExtras) error {
 	if err := InicializarCatalogo(embedCards); err != nil {
 		return fmt.Errorf("falha ao inicializar catálogo de cards: %w", err)
@@ -24,7 +22,7 @@ func IniciarServidor(embedUI fs.FS, embedCards fs.FS, registrarNativos RotasExtr
 
 	mux := http.NewServeMux()
 
-	// 1. Páginas HTML principais (Shell e Login)
+	// 1. Páginas HTML principais
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
@@ -37,19 +35,18 @@ func IniciarServidor(embedUI fs.FS, embedCards fs.FS, registrarNativos RotasExtr
 		servirArquivoEmbed(w, r, embedUI, "system/ui/login.html")
 	})
 
-	// 2. Arquivos estáticos da UI Base (/ui/* -> system/ui/*)
+	// 2. Arquivos estáticos da UI Base
 	subUI, err := fs.Sub(embedUI, "system/ui")
 	if err != nil {
 		return fmt.Errorf("falha ao mapear embed system/ui: %w", err)
 	}
 	mux.Handle("GET /ui/", http.StripPrefix("/ui/", http.FileServer(http.FS(subUI))))
 
-	// 3. Arquivos estáticos dos Cards (Nativos embutidos + Plugins externos em disco)
+	// 3. Arquivos estáticos dos Cards
 	mux.HandleFunc("GET /cards/{id}/{arquivo...}", func(w http.ResponseWriter, r *http.Request) {
 		cardID := r.PathValue("id")
 		arquivo := filepath.ToSlash(filepath.Clean(r.PathValue("arquivo")))
 
-		// Bloqueia acesso direto a scripts internos, código Go ou path traversal
 		if !regexIDCard.MatchString(cardID) ||
 			strings.Contains(arquivo, "..") ||
 			strings.HasPrefix(arquivo, "scripts/") ||
@@ -80,19 +77,27 @@ func IniciarServidor(embedUI fs.FS, embedCards fs.FS, registrarNativos RotasExtr
 	mux.HandleFunc("GET /api/auth/me", handleSessaoAtual)
 	mux.HandleFunc("POST /api/auth/senha", handleAlterarSenha)
 
-	// 5. API de Configuração de Layout e Catálogo de Plugins
+	// 5. API de Usuários, Segurança e Auditoria (Admin)
+	mux.HandleFunc("GET /api/usuarios", handleListarUsuarios)
+	mux.HandleFunc("POST /api/usuarios", handleSalvarUsuario)
+	mux.HandleFunc("DELETE /api/usuarios/{username}", handleRemoverUsuario)
+	mux.HandleFunc("GET /api/seguranca/politicas", handleObterPoliticas)
+	mux.HandleFunc("POST /api/seguranca/politicas", handleSalvarPoliticas)
+	mux.HandleFunc("POST /api/seguranca/desbloquear-ip", handleDesbloquearIP)
+	mux.HandleFunc("GET /api/auditoria", handleObterAuditoria)
+
+	// 6. API de Configuração de Layout e Plugins
 	mux.HandleFunc("GET /api/config/layout", handleObterLayout)
 	mux.HandleFunc("POST /api/config/layout", handleSalvarLayout)
 	mux.HandleFunc("GET /api/plugins", handleListarPlugins)
 	mux.HandleFunc("POST /api/plugins/instalar", handleInstalarPlugin)
 	mux.HandleFunc("DELETE /api/plugins/{id}", handleRemoverPlugin)
 
-	// 6. API da Ponte de Sistema (System Bridge)
+	// 7. API da Ponte de Sistema
 	mux.HandleFunc("POST /api/bridge/script", handleExecutarScript)
 	mux.HandleFunc("GET /api/bridge/arquivo", handleLerArquivo)
 	mux.HandleFunc("GET /api/dependencias", handleVerificarDependencias)
 
-	// 7. Registrar rotas específicas dos cards nativos (CPU, Memória, Sistema, Logs, Terminal)
 	if registrarNativos != nil {
 		registrarNativos(mux)
 	}
@@ -105,8 +110,6 @@ func IniciarServidor(embedUI fs.FS, embedCards fs.FS, registrarNativos RotasExtr
 	return http.ListenAndServeTLS(endereco, config.ArquivoCert, config.ArquivoKey, handlerProtegido)
 }
 
-// --- Handlers de Autenticação ---
-
 func handleLogin(w http.ResponseWriter, r *http.Request) {
 	ip := config.ExtrairIP(r)
 	if bloqueado, restante := config.IPBloqueado(ip); bloqueado {
@@ -118,21 +121,32 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req struct {
-		Senha string `json:"senha"`
+		Usuario string `json:"usuario"`
+		Senha   string `json:"senha"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&req); err != nil {
 		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": "Requisição inválida"})
 		return
 	}
 
-	if !config.VerificarSenha(req.Senha) {
-		config.RegistrarFalhaLogin(ip)
-		RegistrarAuditoria(ip, "AUTH", "LOGIN_FALHA", "Senha incorreta")
-		responderJSON(w, http.StatusUnauthorized, map[string]any{"ok": false, "erro": "Senha incorreta"})
+	userLogin := strings.TrimSpace(req.Usuario)
+	if userLogin == "" {
+		userLogin = "admin"
+	}
+
+	usuario, ok := config.AutenticarUsuario(userLogin, req.Senha)
+	if !ok {
+		banidoAgora := config.RegistrarFalhaLogin(ip)
+		if banidoAgora {
+			RegistrarAuditoria(ip, "DEFESA", "IP_BLOQUEADO", fmt.Sprintf("Bloqueio automático após tentativas falhas (user=%s)", userLogin))
+		} else {
+			RegistrarAuditoria(ip, "AUTH", "LOGIN_FALHA", fmt.Sprintf("Falha de login para usuário '%s'", userLogin))
+		}
+		responderJSON(w, http.StatusUnauthorized, map[string]any{"ok": false, "erro": "Usuário ou senha incorretos"})
 		return
 	}
 
-	sessao, err := config.CriarSessao(ip)
+	sessao, err := config.CriarSessao(usuario, ip)
 	if err != nil {
 		responderJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "erro": "Falha ao criar sessão"})
 		return
@@ -148,14 +162,20 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 		SameSite: http.SameSiteStrictMode,
 	})
 
-	RegistrarAuditoria(ip, "AUTH", "LOGIN_SUCESSO", "Sessão iniciada")
+	RegistrarAuditoria(ip, "AUTH", "LOGIN_SUCESSO", fmt.Sprintf("Usuário '%s' (%s) autenticado", usuario.Username, usuario.Perfil))
 	responderJSON(w, http.StatusOK, map[string]any{
 		"ok":         true,
 		"csrf_token": sessao.CSRFToken,
+		"usuario":    usuario.Username,
+		"perfil":     usuario.Perfil,
 	})
 }
 
 func handleLogout(w http.ResponseWriter, r *http.Request) {
+	ip := config.ExtrairIP(r)
+	if sessao, ok := config.ObterSessao(r); ok {
+		RegistrarAuditoria(ip, "AUTH", "LOGOUT", fmt.Sprintf("Usuário '%s' encerrou sessão", sessao.Username))
+	}
 	if cookie, err := r.Cookie(config.NomeCookieSessao); err == nil {
 		config.EncerrarSessao(cookie.Value)
 	}
@@ -177,14 +197,24 @@ func handleSessaoAtual(w http.ResponseWriter, r *http.Request) {
 		responderJSON(w, http.StatusUnauthorized, map[string]any{"ok": false})
 		return
 	}
+	cfg := config.Obter()
 	responderJSON(w, http.StatusOK, map[string]any{
-		"ok":         true,
-		"csrf_token": sessao.CSRFToken,
+		"ok":                  true,
+		"csrf_token":          sessao.CSRFToken,
+		"usuario":             sessao.Username,
+		"perfil":              sessao.Perfil,
+		"terminal_habilitado": cfg.Seguranca.TerminalHabilitado,
 	})
 }
 
 func handleAlterarSenha(w http.ResponseWriter, r *http.Request) {
 	ip := config.ExtrairIP(r)
+	sessao, ok := config.ObterSessao(r)
+	if !ok {
+		responderJSON(w, http.StatusUnauthorized, map[string]any{"ok": false, "erro": "Não autenticado"})
+		return
+	}
+
 	var req struct {
 		SenhaAtual string `json:"senha_atual"`
 		NovaSenha  string `json:"nova_senha"`
@@ -194,21 +224,126 @@ func handleAlterarSenha(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if !config.VerificarSenha(req.SenhaAtual) {
+	if !config.VerificarSenhaUsuario(sessao.Username, req.SenhaAtual) {
 		responderJSON(w, http.StatusUnauthorized, map[string]any{"ok": false, "erro": "Senha atual incorreta"})
 		return
 	}
 
-	if err := config.AlterarSenha(req.NovaSenha); err != nil {
+	if err := config.AlterarSenhaUsuario(sessao.Username, req.NovaSenha); err != nil {
 		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": err.Error()})
 		return
 	}
 
-	RegistrarAuditoria(ip, "AUTH", "SENHA_ALTERADA", "Senha mestra do painel atualizada")
+	RegistrarAuditoria(ip, "AUTH", "SENHA_ALTERADA", fmt.Sprintf("Usuário '%s' alterou a própria senha", sessao.Username))
 	responderJSON(w, http.StatusOK, map[string]any{"ok": true, "mensagem": "Senha atualizada com sucesso"})
 }
 
-// --- Handlers de Layout e Plugins ---
+func handleListarUsuarios(w http.ResponseWriter, r *http.Request) {
+	responderJSON(w, http.StatusOK, map[string]any{
+		"ok":       true,
+		"usuarios": config.ListarUsuariosPublicos(),
+	})
+}
+
+func handleSalvarUsuario(w http.ResponseWriter, r *http.Request) {
+	ip := config.ExtrairIP(r)
+	sessao, _ := config.ObterSessao(r)
+
+	var req struct {
+		Username string `json:"username"`
+		Senha    string `json:"senha"`
+		Perfil   string `json:"perfil"`
+		Ativo    bool   `json:"ativo"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&req); err != nil {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": "Dados inválidos"})
+		return
+	}
+
+	if err := config.SalvarUsuario(req.Username, req.Senha, req.Perfil, req.Ativo); err != nil {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": err.Error()})
+		return
+	}
+
+	if !req.Ativo {
+		config.EncerrarSessoesUsuario(strings.ToLower(strings.TrimSpace(req.Username)))
+	}
+
+	RegistrarAuditoria(ip, "ACESSO", "USUARIO_SALVO", fmt.Sprintf("Admin '%s' salvou usuário '%s' (perfil=%s, ativo=%v)", sessao.Username, req.Username, req.Perfil, req.Ativo))
+	responderJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+func handleRemoverUsuario(w http.ResponseWriter, r *http.Request) {
+	ip := config.ExtrairIP(r)
+	sessao, _ := config.ObterSessao(r)
+	alvo := r.PathValue("username")
+
+	if sessao != nil && strings.EqualFold(sessao.Username, alvo) {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": "Você não pode excluir o usuário logado atualmente"})
+		return
+	}
+
+	if err := config.RemoverUsuario(alvo); err != nil {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": err.Error()})
+		return
+	}
+
+	config.EncerrarSessoesUsuario(strings.ToLower(strings.TrimSpace(alvo)))
+	RegistrarAuditoria(ip, "ACESSO", "USUARIO_REMOVIDO", fmt.Sprintf("Admin '%s' removeu usuário '%s'", sessao.Username, alvo))
+	responderJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+func handleObterPoliticas(w http.ResponseWriter, r *http.Request) {
+	cfg := config.Obter()
+	responderJSON(w, http.StatusOK, map[string]any{
+		"ok":             true,
+		"politicas":      cfg.Seguranca,
+		"ips_bloqueados": config.ListarIPsBloqueados(),
+	})
+}
+
+func handleSalvarPoliticas(w http.ResponseWriter, r *http.Request) {
+	ip := config.ExtrairIP(r)
+	sessao, _ := config.ObterSessao(r)
+
+	var pol config.PoliticasSeguranca
+	if err := json.NewDecoder(io.LimitReader(r.Body, 16*1024)).Decode(&pol); err != nil {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": "JSON inválido"})
+		return
+	}
+
+	if err := config.AtualizarPoliticasSeguranca(pol); err != nil {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": err.Error()})
+		return
+	}
+
+	RegistrarAuditoria(ip, "DEFESA", "POLITICAS_ATUALIZADAS", fmt.Sprintf("Admin '%s' atualizou políticas (max=%d, bloq=%dm, inat=%dm, term=%v)", sessao.Username, pol.MaxTentativasIP, pol.TempoBloqueioMin, pol.ExpiracaoInatividadeM, pol.TerminalHabilitado))
+	responderJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+func handleDesbloquearIP(w http.ResponseWriter, r *http.Request) {
+	ip := config.ExtrairIP(r)
+	sessao, _ := config.ObterSessao(r)
+
+	var req struct {
+		IP string `json:"ip"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 1024)).Decode(&req); err != nil || strings.TrimSpace(req.IP) == "" {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": "IP inválido"})
+		return
+	}
+
+	config.DesbloquearIP(req.IP)
+	RegistrarAuditoria(ip, "DEFESA", "IP_DESBLOQUEADO", fmt.Sprintf("Admin '%s' desbloqueou manualmente o IP %s", sessao.Username, req.IP))
+	responderJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+func handleObterAuditoria(w http.ResponseWriter, r *http.Request) {
+	responderJSON(w, http.StatusOK, map[string]any{
+		"ok":      true,
+		"eventos": LerUltimasAuditorias(150),
+	})
+}
 
 func handleObterLayout(w http.ResponseWriter, r *http.Request) {
 	cfg := config.Obter()
@@ -222,6 +357,7 @@ func handleObterLayout(w http.ResponseWriter, r *http.Request) {
 
 func handleSalvarLayout(w http.ResponseWriter, r *http.Request) {
 	ip := config.ExtrairIP(r)
+	sessao, _ := config.ObterSessao(r)
 	var novoLayout config.LayoutDashboard
 	if err := json.NewDecoder(io.LimitReader(r.Body, 64*1024)).Decode(&novoLayout); err != nil {
 		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": "Layout JSON inválido"})
@@ -233,7 +369,7 @@ func handleSalvarLayout(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	RegistrarAuditoria(ip, "CONFIG", "LAYOUT_ATUALIZADO", "Ordem e visibilidade dos cards salvas")
+	RegistrarAuditoria(ip, "CONFIG", "LAYOUT_ATUALIZADO", fmt.Sprintf("Admin '%s' salvou ordem dos cards", sessao.Username))
 	responderJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 
@@ -246,8 +382,8 @@ func handleListarPlugins(w http.ResponseWriter, r *http.Request) {
 
 func handleInstalarPlugin(w http.ResponseWriter, r *http.Request) {
 	ip := config.ExtrairIP(r)
+	sessao, _ := config.ObterSessao(r)
 
-	// Limite máximo de upload de 20 MB para pacotes ZIP
 	r.Body = http.MaxBytesReader(w, r.Body, 20*1024*1024)
 	if err := r.ParseMultipartForm(20 * 1024 * 1024); err != nil {
 		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": "Arquivo excede 20 MB ou formulário inválido"})
@@ -274,7 +410,6 @@ func handleInstalarPlugin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Adiciona o novo card automaticamente ao layout ativo caso ainda não esteja listado
 	cfg := config.Obter()
 	jaExiste := false
 	for _, id := range append(append(cfg.Layout.Metricas, cfg.Layout.Infra...), cfg.Layout.Ocultos...) {
@@ -292,7 +427,7 @@ func handleInstalarPlugin(w http.ResponseWriter, r *http.Request) {
 		_ = config.AtualizarLayout(cfg.Layout)
 	}
 
-	RegistrarAuditoria(ip, "PLUGINS", "INSTALADO", fmt.Sprintf("Plugin %s (%s) instalado", manifesto.ID, manifesto.Nome))
+	RegistrarAuditoria(ip, "PLUGINS", "INSTALADO", fmt.Sprintf("Admin '%s' instalou plugin %s (%s)", sessao.Username, manifesto.ID, manifesto.Nome))
 	responderJSON(w, http.StatusOK, map[string]any{
 		"ok":       true,
 		"manifest": manifesto,
@@ -301,6 +436,7 @@ func handleInstalarPlugin(w http.ResponseWriter, r *http.Request) {
 
 func handleRemoverPlugin(w http.ResponseWriter, r *http.Request) {
 	ip := config.ExtrairIP(r)
+	sessao, _ := config.ObterSessao(r)
 	id := r.PathValue("id")
 
 	if err := RemoverPlugin(id); err != nil {
@@ -308,21 +444,24 @@ func handleRemoverPlugin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Remove o card do layout salvo
 	cfg := config.Obter()
 	cfg.Layout.Metricas = removerDaLista(cfg.Layout.Metricas, id)
 	cfg.Layout.Infra = removerDaLista(cfg.Layout.Infra, id)
 	cfg.Layout.Ocultos = removerDaLista(cfg.Layout.Ocultos, id)
 	_ = config.AtualizarLayout(cfg.Layout)
 
-	RegistrarAuditoria(ip, "PLUGINS", "REMOVIDO", fmt.Sprintf("Plugin %s removido", id))
+	RegistrarAuditoria(ip, "PLUGINS", "REMOVIDO", fmt.Sprintf("Admin '%s' removeu plugin %s", sessao.Username, id))
 	responderJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 
-// --- Handlers da Ponte de Sistema ---
-
 func handleExecutarScript(w http.ResponseWriter, r *http.Request) {
 	ip := config.ExtrairIP(r)
+	sessao, ok := config.ObterSessao(r)
+	if !ok {
+		responderJSON(w, http.StatusUnauthorized, map[string]any{"ok": false, "erro": "Não autenticado"})
+		return
+	}
+
 	var req struct {
 		CardID     string            `json:"card_id"`
 		Script     string            `json:"script"`
@@ -333,7 +472,17 @@ func handleExecutarScript(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	res, err := ExecutarScriptPlugin(ip, req.CardID, req.Script, req.Parametros)
+	if sessao.Perfil == "leitor" &&
+		!strings.HasPrefix(req.Script, "listar") &&
+		!strings.HasPrefix(req.Script, "status") &&
+		!strings.HasPrefix(req.Script, "detalhes") {
+		RegistrarAuditoria(ip, "RBAC", "BLOQUEIO_LEITOR", fmt.Sprintf("Leitor '%s' tentou executar %s/%s", sessao.Username, req.CardID, req.Script))
+		responderJSON(w, http.StatusForbidden, map[string]any{"ok": false, "erro": "Perfil Somente Leitura não pode executar alterações"})
+		return
+	}
+
+	ator := fmt.Sprintf("%s@%s", sessao.Username, ip)
+	res, err := ExecutarScriptPlugin(ator, req.CardID, req.Script, req.Parametros)
 	if err != nil {
 		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": err.Error()})
 		return
@@ -373,8 +522,6 @@ func handleVerificarDependencias(w http.ResponseWriter, r *http.Request) {
 		"dependencias": VerificarListaDependencias(comandos),
 	})
 }
-
-// --- Helpers Internos ---
 
 func servirArquivoEmbed(w http.ResponseWriter, r *http.Request, sistema fs.FS, caminho string) {
 	dados, err := fs.ReadFile(sistema, caminho)

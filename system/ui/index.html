@@ -1,59 +1,52 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meu Painel</title>
-  <link rel="stylesheet" href="/ui/fontawesome/css/all.min.css" />
-  <link rel="stylesheet" href="/ui/reset.css" />
-  <link rel="stylesheet" href="/ui/sidebar/sidebar.css" />
-  <link rel="stylesheet" href="/ui/terminal/terminal.css" />
+  <link rel="stylesheet" href="/ui/base.css">
+  <link rel="stylesheet" href="/ui/sidebar/sidebar.css">
+  <link rel="stylesheet" href="/ui/terminal/terminal.css">
+  <link rel="stylesheet" href="/ui/fontawesome/css/all.min.css">
 </head>
 <body>
   <div class="app-layout">
-    <div id="sidebar-container"></div>
+    <aside id="sidebar-container"></aside>
 
     <main class="app-main">
       <header class="topbar">
         <div class="topbar-titulo">
           <i class="fa-solid fa-server"></i>
           <span>Meu Painel</span>
+          <span id="badge-usuario-logado" class="badge badge-muted"></span>
         </div>
 
         <div class="topbar-acoes">
-          <button type="button" id="btn-abrir-terminal" class="btn btn-sm" title="Abrir Terminal Web">
-            <i class="fa-solid fa-terminal"></i>
-            <span>Terminal</span>
+          <button type="button" id="btn-abrir-terminal" class="btn btn-sm">
+            <i class="fa-solid fa-terminal"></i> Terminal
           </button>
-
-          <button type="button" id="btn-personalizar-layout" class="btn btn-sm" title="Personalizar Cards do Dashboard">
-            <i class="fa-solid fa-sliders"></i>
-            <span>Personalizar Cards</span>
+          <button type="button" id="btn-personalizar-layout" class="btn btn-sm">
+            <i class="fa-solid fa-table-columns"></i> Personalizar Cards
           </button>
-
-          <button type="button" id="btn-gerenciar-plugins" class="btn btn-sm" title="Instalar ou Remover Plugins">
-            <i class="fa-solid fa-puzzle-piece"></i>
-            <span>Plugins</span>
+          <button type="button" id="btn-gerenciar-plugins" class="btn btn-sm">
+            <i class="fa-solid fa-puzzle-piece"></i> Plugins
           </button>
-
-          <button type="button" id="btn-perfil-usuario" class="btn btn-sm" title="Perfil e Alteração de Senha">
-            <i class="fa-solid fa-user-shield"></i>
-            <span>Perfil</span>
+          <button type="button" id="btn-perfil-usuario" class="btn btn-sm">
+            <i class="fa-solid fa-shield-halved"></i> Segurança
           </button>
-
-          <button type="button" id="btn-sair" class="btn btn-sm btn-danger" title="Encerrar Sessão">
-            <i class="fa-solid fa-right-from-bracket"></i>
+          <button type="button" id="btn-sair" class="btn btn-sm btn-danger">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
           </button>
         </div>
       </header>
 
-      <section aria-labelledby="titulo-secao-metricas">
-        <h2 id="titulo-secao-metricas" class="secao-titulo">Métricas &amp; Sistema</h2>
+      <section>
+        <h2 class="secao-titulo">Métricas &amp; Sistema</h2>
         <div id="grid-metricas" class="metricas-grid"></div>
       </section>
 
-      <section aria-labelledby="titulo-secao-infra">
-        <h2 id="titulo-secao-infra" class="secao-titulo">Infraestrutura &amp; Serviços</h2>
+      <section>
+        <h2 class="secao-titulo">Infraestrutura &amp; Serviços</h2>
         <div id="grid-infra" class="infra-grid"></div>
       </section>
     </main>
@@ -62,103 +55,192 @@
   <div id="terminal-container"></div>
 
   <!-- Modal: Personalizar Layout -->
-  <div id="modal-layout" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-layout">
+  <div id="modal-layout" class="modal-backdrop oculto">
     <div class="modal-box modal-lg">
-      <div class="modal-header">
-        <h3 id="titulo-modal-layout" class="modal-title">
-          <i class="fa-solid fa-sliders"></i>
-          <span>Personalizar Dashboard</span>
-        </h3>
-        <button type="button" class="btn btn-sm" data-fechar-modal="modal-layout">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
+      <header class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-table-columns"></i> Personalizar Dashboard</h3>
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-layout"><i class="fa-solid fa-xmark"></i></button>
+      </header>
       <div class="modal-body">
-        <p class="texto-muted">Ative, desative ou reordene os cards exibidos na tela principal.</p>
-
+        <p class="texto-muted" style="margin-bottom: 14px;">Ative, desative ou reordene os cards exibidos na tela principal.</p>
         <h4 class="secao-titulo">Métricas &amp; Sistema</h4>
         <div id="lista-layout-metricas"></div>
-
-        <h4 class="secao-titulo">Infraestrutura &amp; Serviços</h4>
+        <h4 class="secao-titulo" style="margin-top: 14px;">Infraestrutura &amp; Serviços</h4>
         <div id="lista-layout-infra"></div>
-
-        <h4 class="secao-titulo">Cards Ocultos</h4>
+        <h4 class="secao-titulo" style="margin-top: 14px;">Cards Ocultos</h4>
         <div id="lista-layout-ocultos"></div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" data-fechar-modal="modal-layout">Cancelar</button>
-        <button type="button" id="btn-salvar-layout" class="btn btn-primary">Salvar Layout</button>
-      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-layout">Cancelar</button>
+        <button type="button" id="btn-salvar-layout" class="btn btn-sm btn-primary">Salvar Layout</button>
+      </footer>
     </div>
   </div>
 
-  <!-- Modal: Gerenciar Plugins (.zip) -->
-  <div id="modal-plugins" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-plugins">
+  <!-- Modal: Gerenciar Plugins -->
+  <div id="modal-plugins" class="modal-backdrop oculto">
     <div class="modal-box modal-lg">
-      <div class="modal-header">
-        <h3 id="titulo-modal-plugins" class="modal-title">
-          <i class="fa-solid fa-puzzle-piece"></i>
-          <span>Gerenciar Plugins (.zip)</span>
-        </h3>
-        <button type="button" class="btn btn-sm" data-fechar-modal="modal-plugins">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
+      <header class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-puzzle-piece"></i> Gerenciar Plugins (.zip)</h3>
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-plugins"><i class="fa-solid fa-xmark"></i></button>
+      </header>
       <div class="modal-body">
-        <form id="form-instalar-plugin" class="form-group">
-          <label for="input-arquivo-plugin" class="form-label">Instalar novo card via pacote .zip</label>
-          <input type="file" id="input-arquivo-plugin" class="form-input" accept=".zip" required />
-          <button type="submit" id="btn-enviar-plugin" class="btn btn-primary btn-sm">Instalar</button>
+        <form id="form-instalar-plugin" style="display:flex; gap:10px; align-items:flex-end; margin-bottom:14px;">
+          <div class="form-group" style="flex:1; margin-bottom:0;">
+            <label class="form-label" for="input-arquivo-plugin">Instalar novo card via pacote .zip</label>
+            <input type="file" id="input-arquivo-plugin" class="form-input" accept=".zip" required>
+          </div>
+          <button type="submit" id="btn-enviar-plugin" class="btn btn-primary">
+            <i class="fa-solid fa-upload"></i> Instalar
+          </button>
         </form>
-        <p id="plugin-feedback" class="oculto"></p>
-
+        <p id="plugin-feedback" class="oculto" style="margin-bottom:12px;"></p>
         <h4 class="secao-titulo">Cards Reconhecidos no Sistema</h4>
         <div id="lista-plugins-instalados"></div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" data-fechar-modal="modal-plugins">Fechar</button>
-      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-plugins">Fechar</button>
+      </footer>
     </div>
   </div>
 
-  <!-- Modal: Perfil do Usuário e Alteração de Senha -->
-  <div id="modal-perfil" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-perfil">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="titulo-modal-perfil" class="modal-title">
-          <i class="fa-solid fa-user-shield"></i>
-          <span>Perfil do Administrador</span>
-        </h3>
-        <button type="button" class="btn btn-sm" data-fechar-modal="modal-perfil">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  <!-- Modal: Segurança, Usuários & Auditoria -->
+  <div id="modal-perfil" class="modal-backdrop oculto">
+    <div class="modal-box modal-lg">
+      <header class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-shield-halved"></i> Segurança, Acesso &amp; Auditoria</h3>
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-perfil"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="modal-body">
+        <div class="seg-tabs">
+          <button type="button" class="btn btn-sm seg-tab active" data-seg-tab="minha-senha">
+            <i class="fa-solid fa-key"></i> Minha Senha
+          </button>
+          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="usuarios">
+            <i class="fa-solid fa-users-gear"></i> Usuários do Painel
+          </button>
+          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="politicas">
+            <i class="fa-solid fa-shield"></i> Políticas de Defesa
+          </button>
+          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="auditoria">
+            <i class="fa-solid fa-clipboard-list"></i> Auditoria
+          </button>
+        </div>
+
+        <!-- Aba 1: Minha Senha -->
+        <div class="seg-painel" data-seg-painel="minha-senha">
+          <p class="texto-muted" style="margin-bottom:12px;">Altere a senha da sua conta conectada (mínimo de 8 caracteres).</p>
+          <form id="form-alterar-senha">
+            <div class="form-group">
+              <label class="form-label" for="input-senha-atual">Senha Atual</label>
+              <input type="password" id="input-senha-atual" class="form-input" required>
+            </div>
+            <div class="seg-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="input-nova-senha">Nova Senha</label>
+                <input type="password" id="input-nova-senha" class="form-input" minlength="8" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="input-confirmar-senha">Confirmar Nova Senha</label>
+                <input type="password" id="input-confirmar-senha" class="form-input" minlength="8" required>
+              </div>
+            </div>
+            <p id="perfil-feedback" class="oculto" style="margin-bottom:10px;"></p>
+            <div class="seg-form-footer">
+              <button type="submit" id="btn-salvar-senha" class="btn btn-sm btn-primary">Atualizar Senha</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Aba 2: Usuários do Painel -->
+        <div class="seg-painel oculto" data-seg-painel="usuarios">
+          <form id="form-painel-usuario" class="seg-form-box">
+            <h4 class="seg-subtitulo">Adicionar ou Editar Usuário do Painel</h4>
+            <div class="seg-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="seg-user-nome">Usuário</label>
+                <input type="text" id="seg-user-nome" class="form-input" placeholder="ex: operador1" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="seg-user-senha">Senha (deixe vazio p/ manter)</label>
+                <input type="password" id="seg-user-senha" class="form-input" placeholder="Mínimo 8 caracteres">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="seg-user-perfil">Nível de Acesso</label>
+                <select id="seg-user-perfil" class="form-select">
+                  <option value="operador">Operador (Sem Terminal/Config)</option>
+                  <option value="leitor">Leitor (Somente Leitura)</option>
+                  <option value="admin">Administrador Total</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <label class="seg-check-label">
+                <input type="checkbox" id="seg-user-ativo" checked> Conta ativa
+              </label>
+              <button type="submit" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-user-check"></i> Salvar Usuário
+              </button>
+            </div>
+          </form>
+          <p id="seg-user-feedback" class="oculto" style="margin-bottom:10px;"></p>
+          <div id="seg-lista-usuarios" class="seg-lista-usuarios"></div>
+        </div>
+
+        <!-- Aba 3: Políticas de Defesa -->
+        <div class="seg-painel oculto" data-seg-painel="politicas">
+          <form id="form-seg-politicas">
+            <div class="seg-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="pol-max-tentativas">Tentativas antes do bloqueio</label>
+                <input type="number" id="pol-max-tentativas" class="form-input" min="2" max="50" value="5">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pol-tempo-bloqueio">Tempo de bloqueio IP (min)</label>
+                <input type="number" id="pol-tempo-bloqueio" class="form-input" min="1" max="1440" value="15">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pol-expiracao-inat">Expiração por inatividade (min)</label>
+                <input type="number" id="pol-expiracao-inat" class="form-input" min="5" max="1440" value="60">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pol-ips-permitidos">Restringir acesso por IP / Sub-rede CIDR (um por linha, vazio = libera todos)</label>
+              <textarea id="pol-ips-permitidos" class="form-input seg-textarea" rows="3" placeholder="Ex:&#10;192.168.1.0/24&#10;10.8.0.0/24"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="seg-check-label">
+                <input type="checkbox" id="pol-terminal-hab" checked> Permitir acesso ao Terminal Web integrado (para Administradores)
+              </label>
+            </div>
+            <p id="seg-pol-feedback" class="oculto" style="margin-bottom:10px;"></p>
+            <div class="seg-form-footer">
+              <button type="submit" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-shield"></i> Salvar Políticas
+              </button>
+            </div>
+          </form>
+
+          <div class="seg-bans-box">
+            <h4 class="seg-subtitulo">IPs Bloqueados por Força Bruta</h4>
+            <div id="seg-lista-bans" class="seg-lista-bans"></div>
+          </div>
+        </div>
+
+        <!-- Aba 4: Auditoria -->
+        <div class="seg-painel oculto" data-seg-painel="auditoria">
+          <div class="seg-audit-barra">
+            <input type="text" id="seg-audit-filtro" class="form-input" placeholder="Filtrar eventos por usuário, IP, ação ou plugin...">
+            <button type="button" id="btn-recarregar-audit" class="btn btn-sm">
+              <i class="fa-solid fa-rotate"></i> Atualizar
+            </button>
+          </div>
+          <div id="seg-audit-lista" class="seg-audit-lista"></div>
+        </div>
       </div>
-      <form id="form-alterar-senha">
-        <div class="modal-body">
-          <p class="texto-muted">Altere a senha mestra de acesso ao Meu Painel (mínimo de 8 caracteres).</p>
-
-          <div class="form-group">
-            <label for="input-senha-atual" class="form-label">Senha Atual</label>
-            <input type="password" id="input-senha-atual" class="form-input" autocomplete="current-password" required />
-          </div>
-
-          <div class="form-group">
-            <label for="input-nova-senha" class="form-label">Nova Senha</label>
-            <input type="password" id="input-nova-senha" class="form-input" minlength="8" autocomplete="new-password" required />
-          </div>
-
-          <div class="form-group">
-            <label for="input-confirmar-senha" class="form-label">Confirmar Nova Senha</label>
-            <input type="password" id="input-confirmar-senha" class="form-input" minlength="8" autocomplete="new-password" required />
-          </div>
-
-          <p id="perfil-feedback" class="oculto"></p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-fechar-modal="modal-perfil">Cancelar</button>
-          <button type="submit" id="btn-salvar-senha" class="btn btn-primary">Atualizar Senha</button>
-        </div>
-      </form>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-perfil">Fechar</button>
+      </footer>
     </div>
   </div>
 
@@ -168,17 +250,13 @@
       <div class="lista-layout-info">
         <i class="item-icone"></i>
         <div>
-          <strong class="item-nome"></strong>
-          <p class="texto-muted item-desc"></p>
+          <div class="item-nome" style="font-weight:600;"></div>
+          <div class="item-desc texto-muted"></div>
         </div>
       </div>
       <div class="lista-layout-controles">
-        <button type="button" class="btn btn-sm btn-subir" title="Mover para cima">
-          <i class="fa-solid fa-arrow-up"></i>
-        </button>
-        <button type="button" class="btn btn-sm btn-descer" title="Mover para baixo">
-          <i class="fa-solid fa-arrow-down"></i>
-        </button>
+        <button type="button" class="btn btn-sm btn-subir" title="Mover para cima"><i class="fa-solid fa-arrow-up"></i></button>
+        <button type="button" class="btn btn-sm btn-descer" title="Mover para baixo"><i class="fa-solid fa-arrow-down"></i></button>
         <button type="button" class="btn btn-sm btn-alternar-visibilidade"></button>
       </div>
     </div>
@@ -189,13 +267,17 @@
       <div class="lista-layout-info">
         <i class="plugin-icone"></i>
         <div>
-          <strong class="plugin-nome"></strong>
-          <span class="badge plugin-tipo"></span>
-          <p class="texto-muted plugin-desc"></p>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="plugin-nome" style="font-weight:600;"></span>
+            <span class="badge plugin-tipo"></span>
+          </div>
+          <div class="plugin-desc texto-muted"></div>
         </div>
       </div>
       <div class="lista-layout-controles">
-        <button type="button" class="btn btn-sm btn-danger btn-remover-plugin">Remover</button>
+        <button type="button" class="btn btn-sm btn-danger btn-remover-plugin">
+          <i class="fa-solid fa-trash"></i> Remover
+        </button>
       </div>
     </div>
   </template>

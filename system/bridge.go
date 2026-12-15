@@ -132,7 +132,11 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		}
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), TimeoutScriptPadrao)
+	timeoutExec := TimeoutScriptPadrao
+	if manifesto.TimeoutSegundos > 0 && manifesto.TimeoutSegundos <= 300 {
+		timeoutExec = time.Duration(manifesto.TimeoutSegundos) * time.Second
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), timeoutExec)
 	defer cancel()
 
 	cmd := exec.CommandContext(ctx, caminhoScript)
