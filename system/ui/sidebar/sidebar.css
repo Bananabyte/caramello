@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Meu Painel v1.0.0 — Estilos Isolados da Sidebar Retrátil
+   Meu Painel v1.0.0 — Estilos Isolados da Sidebar Retrátil e Modo Foco Modal
    ========================================================================== */
 
 .sidebar {
@@ -158,9 +158,87 @@
   flex-shrink: 0;
 }
 
-/* Destaque suave ao navegar até um card pelo menu lateral */
+/* ==========================================================================
+   Modo Foco em Modal (Expansão do card selecionado pelo menu lateral)
+   ========================================================================== */
+
+.foco-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 1040;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.foco-modal-backdrop.visivel {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .card-destaque-foco {
-  outline: 2px solid var(--accent);
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(1080px, calc(100vw - 48px)) !important;
+  max-height: 88vh !important;
+  z-index: 1050 !important;
+  outline: 2px solid var(--accent) !important;
   outline-offset: 2px;
-  transition: outline 0.2s ease;
+  border-radius: var(--radius-md, 10px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(59, 130, 246, 0.35);
+  display: flex !important;
+  flex-direction: column;
+  animation: painelFocoEntrar 0.18s ease-out;
+}
+
+.card-destaque-foco > .card {
+  width: 100%;
+  height: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.card-destaque-foco .card-body {
+  overflow-y: auto;
+  max-height: calc(88vh - 60px);
+}
+
+.btn-fechar-foco-modal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-fechar-foco-modal:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+}
+
+@keyframes painelFocoEntrar {
+  from {
+    opacity: 0.75;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
