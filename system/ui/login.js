@@ -1,3 +1,6 @@
+import { iniciarI18n } from "/ui/i18n/i18n.js";
+iniciarI18n();
+
 const formLogin = document.getElementById("form-login");
 const campoUsuario = document.getElementById("campo-usuario");
 const campoSenha = document.getElementById("campo-senha");

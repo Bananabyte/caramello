@@ -3,7 +3,7 @@
     <div class="card-title">
       <i class="fa-solid fa-file-lines"></i>
       <span>Logs do Sistema (Journal)</span>
-      <span class="badge badge-success logs-badge-status">Ao vivo</span>
+      <span class="badge badge-success logs-badge-status" data-i18n="logs.ao_vivo">Ao vivo</span>
     </div>
     <button type="button" class="btn btn-sm btn-ghost logs-btn-reconectar" title="Reconectar stream">
       <i class="fa-solid fa-rotate"></i>
@@ -15,9 +15,9 @@
 
     <div class="logs-rodape">
       <select class="form-select logs-select-prioridade" aria-label="Nível de prioridade" title="Filtrar prioridade">
-        <option value="6" selected>Info e acima</option>
-        <option value="4">Alertas e Erros</option>
-        <option value="3">Apenas Erros</option>
+        <option value="6" selected data-i18n="logs.prio_info">Info e acima</option>
+        <option value="4" data-i18n="logs.prio_warn">Alertas e Erros</option>
+        <option value="3" data-i18n="logs.prio_err">Apenas Erros</option>
       </select>
 
       <div class="logs-rodape-acoes">
@@ -29,7 +29,7 @@
         </button>
         <button type="button" class="btn btn-sm btn-primary logs-btn-exportar" title="Exportar logs em TXT">
           <i class="fa-solid fa-download"></i>
-          <span>Exportar .txt</span>
+          <span data-i18n="logs.exportar">Exportar .txt</span>
         </button>
       </div>
     </div>

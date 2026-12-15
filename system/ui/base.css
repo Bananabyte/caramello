@@ -570,3 +570,6 @@ body {
   margin: 0 auto 10px auto;
   object-fit: contain;
 }
+
+.seletor-idioma-caramello { width: auto !important; min-width: 82px; height: 31px; padding: 2px 8px; font-size: 0.78rem; }
+.login-idioma-barra { display: flex; justify-content: flex-end; margin-bottom: 6px; }

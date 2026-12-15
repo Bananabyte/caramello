@@ -22,31 +22,32 @@
         </div>
 
         <div class="topbar-acoes">
-          <button type="button" id="btn-abrir-terminal" class="btn btn-sm">
+          <select class="form-select seletor-idioma-caramello" aria-label="Language"><option value="pt-BR">🇧🇷 PT</option><option value="en-US">🇺🇸 EN</option></select>
+          <button type="button" id="btn-abrir-terminal" data-i18n="topbar.terminal" class="btn btn-sm">
             <i class="fa-solid fa-terminal"></i> Terminal
           </button>
-          <button type="button" id="btn-personalizar-layout" class="btn btn-sm">
+          <button type="button" id="btn-personalizar-layout" data-i18n="topbar.layout" class="btn btn-sm">
             <i class="fa-solid fa-table-columns"></i> Personalizar Cards
           </button>
-          <button type="button" id="btn-gerenciar-plugins" class="btn btn-sm">
+          <button type="button" id="btn-gerenciar-plugins" data-i18n="topbar.plugins" class="btn btn-sm">
             <i class="fa-solid fa-puzzle-piece"></i> Plugins
           </button>
-          <button type="button" id="btn-perfil-usuario" class="btn btn-sm">
+          <button type="button" id="btn-perfil-usuario" data-i18n="topbar.seguranca" class="btn btn-sm">
             <i class="fa-solid fa-shield-halved"></i> Segurança
           </button>
-          <button type="button" id="btn-sair" class="btn btn-sm btn-danger">
+          <button type="button" id="btn-sair" data-i18n="topbar.sair" class="btn btn-sm btn-danger">
             <i class="fa-solid fa-right-from-bracket"></i> Sair
           </button>
         </div>
       </header>
 
       <section>
-        <h2 class="secao-titulo">Métricas &amp; Sistema</h2>
+        <h2 class="secao-titulo"><span data-i18n="secao.metricas">Métricas &amp; Sistema</span></h2>
         <div id="grid-metricas" class="metricas-grid"></div>
       </section>
 
       <section>
-        <h2 class="secao-titulo">Infraestrutura &amp; Serviços</h2>
+        <h2 class="secao-titulo"><span data-i18n="secao.infra">Infraestrutura &amp; Serviços</span></h2>
         <div id="grid-infra" class="infra-grid"></div>
       </section>
     </main>
@@ -58,21 +59,21 @@
   <div id="modal-layout" class="modal-backdrop oculto">
     <div class="modal-box modal-lg">
       <header class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-table-columns"></i> Personalizar Dashboard</h3>
+        <h3 class="modal-title"><i class="fa-solid fa-table-columns"></i> <span data-i18n="modal.layout.titulo">Personalizar Dashboard</span></h3>
         <button type="button" class="btn btn-sm" data-fechar-modal="modal-layout"><i class="fa-solid fa-xmark"></i></button>
       </header>
       <div class="modal-body">
-        <p class="texto-muted" style="margin-bottom: 14px;">Ative, desative ou reordene os cards exibidos na tela principal.</p>
-        <h4 class="secao-titulo">Métricas &amp; Sistema</h4>
+        <p class="texto-muted" style="margin-bottom: 14px;"><span data-i18n="modal.layout.desc">Ative, desative ou reordene os cards exibidos na tela principal.</span></p>
+        <h4 class="secao-titulo"><span data-i18n="secao.metricas">Métricas &amp; Sistema</span></h4>
         <div id="lista-layout-metricas"></div>
-        <h4 class="secao-titulo" style="margin-top: 14px;">Infraestrutura &amp; Serviços</h4>
+        <h4 class="secao-titulo" style="margin-top: 14px;"><span data-i18n="secao.infra">Infraestrutura &amp; Serviços</span></h4>
         <div id="lista-layout-infra"></div>
-        <h4 class="secao-titulo" style="margin-top: 14px;">Cards Ocultos</h4>
+        <h4 class="secao-titulo" style="margin-top: 14px;" data-i18n="modal.layout.ocultos">Cards Ocultos</h4>
         <div id="lista-layout-ocultos"></div>
       </div>
       <footer class="modal-footer">
-        <button type="button" class="btn btn-sm" data-fechar-modal="modal-layout">Cancelar</button>
-        <button type="button" id="btn-salvar-layout" class="btn btn-sm btn-primary">Salvar Layout</button>
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-layout" data-i18n="modal.layout.cancelar">Cancelar</button>
+        <button type="button" id="btn-salvar-layout" class="btn btn-sm btn-primary" data-i18n="modal.layout.salvar">Salvar Layout</button>
       </footer>
     </div>
   </div>
@@ -81,25 +82,25 @@
   <div id="modal-plugins" class="modal-backdrop oculto">
     <div class="modal-box modal-lg">
       <header class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-puzzle-piece"></i> Gerenciar Plugins (.zip)</h3>
+        <h3 class="modal-title"><i class="fa-solid fa-puzzle-piece"></i> <span data-i18n="modal.plugins.titulo">Gerenciar Plugins (.zip)</span></h3>
         <button type="button" class="btn btn-sm" data-fechar-modal="modal-plugins"><i class="fa-solid fa-xmark"></i></button>
       </header>
       <div class="modal-body">
         <form id="form-instalar-plugin" style="display:flex; gap:10px; align-items:flex-end; margin-bottom:14px;">
           <div class="form-group" style="flex:1; margin-bottom:0;">
-            <label class="form-label" for="input-arquivo-plugin">Instalar novo card via pacote .zip</label>
+            <label class="form-label" for="input-arquivo-plugin" data-i18n="modal.plugins.label">Instalar novo card via pacote .zip</label>
             <input type="file" id="input-arquivo-plugin" class="form-input" accept=".zip" required>
           </div>
-          <button type="submit" id="btn-enviar-plugin" class="btn btn-primary">
+          <button type="submit" id="btn-enviar-plugin" class="btn btn-primary" data-i18n="modal.plugins.instalar">
             <i class="fa-solid fa-upload"></i> Instalar
           </button>
         </form>
         <p id="plugin-feedback" class="oculto" style="margin-bottom:12px;"></p>
-        <h4 class="secao-titulo">Cards Reconhecidos no Sistema</h4>
+        <h4 class="secao-titulo" data-i18n="modal.plugins.lista">Cards Reconhecidos no Sistema</h4>
         <div id="lista-plugins-instalados"></div>
       </div>
       <footer class="modal-footer">
-        <button type="button" class="btn btn-sm" data-fechar-modal="modal-plugins">Fechar</button>
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-plugins" data-i18n="modal.plugins.fechar">Fechar</button>
       </footer>
     </div>
   </div>
@@ -108,46 +109,46 @@
   <div id="modal-perfil" class="modal-backdrop oculto">
     <div class="modal-box modal-lg">
       <header class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-shield-halved"></i> Segurança, Acesso &amp; Auditoria</h3>
+        <h3 class="modal-title"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="modal.seg.titulo">Segurança, Acesso &amp; Auditoria</span></h3>
         <button type="button" class="btn btn-sm" data-fechar-modal="modal-perfil"><i class="fa-solid fa-xmark"></i></button>
       </header>
       <div class="modal-body">
         <div class="seg-tabs">
-          <button type="button" class="btn btn-sm seg-tab active" data-seg-tab="minha-senha">
+          <button type="button" class="btn btn-sm seg-tab active" data-seg-tab="minha-senha" data-i18n="modal.seg.tab_senha">
             <i class="fa-solid fa-key"></i> Minha Senha
           </button>
-          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="usuarios">
+          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="usuarios" data-i18n="modal.seg.tab_usuarios">
             <i class="fa-solid fa-users-gear"></i> Usuários do Painel
           </button>
-          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="politicas">
+          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="politicas" data-i18n="modal.seg.tab_politicas">
             <i class="fa-solid fa-shield"></i> Políticas de Defesa
           </button>
-          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="auditoria">
+          <button type="button" class="btn btn-sm seg-tab seg-admin-only" data-seg-tab="auditoria" data-i18n="modal.seg.tab_auditoria">
             <i class="fa-solid fa-clipboard-list"></i> Auditoria
           </button>
         </div>
 
         <!-- Aba 1: Minha Senha -->
         <div class="seg-painel" data-seg-painel="minha-senha">
-          <p class="texto-muted" style="margin-bottom:12px;">Altere a senha da sua conta conectada (mínimo de 8 caracteres).</p>
+          <p class="texto-muted" style="margin-bottom:12px;"><span data-i18n="modal.seg.senha_desc">Altere a senha da sua conta conectada (mínimo de 8 caracteres).</span></p>
           <form id="form-alterar-senha">
             <div class="form-group">
-              <label class="form-label" for="input-senha-atual">Senha Atual</label>
+              <label class="form-label" for="input-senha-atual" data-i18n="modal.seg.senha_atual">Senha Atual</label>
               <input type="password" id="input-senha-atual" class="form-input" required>
             </div>
             <div class="seg-grid-2">
               <div class="form-group">
-                <label class="form-label" for="input-nova-senha">Nova Senha</label>
+                <label class="form-label" for="input-nova-senha" data-i18n="modal.seg.nova_senha">Nova Senha</label>
                 <input type="password" id="input-nova-senha" class="form-input" minlength="8" required>
               </div>
               <div class="form-group">
-                <label class="form-label" for="input-confirmar-senha">Confirmar Nova Senha</label>
+                <label class="form-label" for="input-confirmar-senha" data-i18n="modal.seg.conf_senha">Confirmar Nova Senha</label>
                 <input type="password" id="input-confirmar-senha" class="form-input" minlength="8" required>
               </div>
             </div>
             <p id="perfil-feedback" class="oculto" style="margin-bottom:10px;"></p>
             <div class="seg-form-footer">
-              <button type="submit" id="btn-salvar-senha" class="btn btn-sm btn-primary">Atualizar Senha</button>
+              <button type="submit" id="btn-salvar-senha" class="btn btn-sm btn-primary" data-i18n="modal.seg.btn_senha">Atualizar Senha</button>
             </div>
           </form>
         </div>
@@ -155,18 +156,18 @@
         <!-- Aba 2: Usuários do Painel -->
         <div class="seg-painel oculto" data-seg-painel="usuarios">
           <form id="form-painel-usuario" class="seg-form-box">
-            <h4 class="seg-subtitulo">Adicionar ou Editar Usuário do Painel</h4>
+            <h4 class="seg-subtitulo" data-i18n="modal.seg.user_titulo">Adicionar ou Editar Usuário do Painel</h4>
             <div class="seg-grid-3">
               <div class="form-group">
-                <label class="form-label" for="seg-user-nome">Usuário</label>
+                <label class="form-label" for="seg-user-nome" data-i18n="modal.seg.user_nome">Usuário</label>
                 <input type="text" id="seg-user-nome" class="form-input" placeholder="ex: operador1" required>
               </div>
               <div class="form-group">
-                <label class="form-label" for="seg-user-senha">Senha (deixe vazio p/ manter)</label>
+                <label class="form-label" for="seg-user-senha" data-i18n="modal.seg.user_senha">Senha (deixe vazio p/ manter)</label>
                 <input type="password" id="seg-user-senha" class="form-input" placeholder="Mínimo 8 caracteres">
               </div>
               <div class="form-group">
-                <label class="form-label" for="seg-user-perfil">Nível de Acesso</label>
+                <label class="form-label" for="seg-user-perfil" data-i18n="modal.seg.user_nivel">Nível de Acesso</label>
                 <select id="seg-user-perfil" class="form-select">
                   <option value="operador">Operador (Sem Terminal/Config)</option>
                   <option value="leitor">Leitor (Somente Leitura)</option>
@@ -192,20 +193,20 @@
           <form id="form-seg-politicas">
             <div class="seg-grid-3">
               <div class="form-group">
-                <label class="form-label" for="pol-max-tentativas">Tentativas antes do bloqueio</label>
+                <label class="form-label" for="pol-max-tentativas" data-i18n="modal.seg.pol_tentativas">Tentativas antes do bloqueio</label>
                 <input type="number" id="pol-max-tentativas" class="form-input" min="2" max="50" value="5">
               </div>
               <div class="form-group">
-                <label class="form-label" for="pol-tempo-bloqueio">Tempo de bloqueio IP (min)</label>
+                <label class="form-label" for="pol-tempo-bloqueio" data-i18n="modal.seg.pol_bloqueio">Tempo de bloqueio IP (min)</label>
                 <input type="number" id="pol-tempo-bloqueio" class="form-input" min="1" max="1440" value="15">
               </div>
               <div class="form-group">
-                <label class="form-label" for="pol-expiracao-inat">Expiração por inatividade (min)</label>
+                <label class="form-label" for="pol-expiracao-inat" data-i18n="modal.seg.pol_expiracao">Expiração por inatividade (min)</label>
                 <input type="number" id="pol-expiracao-inat" class="form-input" min="5" max="1440" value="60">
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label" for="pol-ips-permitidos">Restringir acesso por IP / Sub-rede CIDR (um por linha, vazio = libera todos)</label>
+              <label class="form-label" for="pol-ips-permitidos" data-i18n="modal.seg.pol_ips">Restringir acesso por IP / Sub-rede CIDR (um por linha, vazio = libera todos)</label>
               <textarea id="pol-ips-permitidos" class="form-input seg-textarea" rows="3" placeholder="Ex:&#10;192.168.1.0/24&#10;10.8.0.0/24"></textarea>
             </div>
             <div class="form-group">
@@ -222,7 +223,7 @@
           </form>
 
           <div class="seg-bans-box">
-            <h4 class="seg-subtitulo">IPs Bloqueados por Força Bruta</h4>
+            <h4 class="seg-subtitulo" data-i18n="modal.seg.bans_titulo">IPs Bloqueados por Força Bruta</h4>
             <div id="seg-lista-bans" class="seg-lista-bans"></div>
           </div>
         </div>
@@ -230,8 +231,8 @@
         <!-- Aba 4: Auditoria -->
         <div class="seg-painel oculto" data-seg-painel="auditoria">
           <div class="seg-audit-barra">
-            <input type="text" id="seg-audit-filtro" class="form-input" placeholder="Filtrar eventos por usuário, IP, ação ou plugin...">
-            <button type="button" id="btn-recarregar-audit" class="btn btn-sm">
+            <input type="text" id="seg-audit-filtro" data-i18n-placeholder="modal.seg.audit_ph" class="form-input" placeholder="Filtrar eventos por usuário, IP, ação ou plugin...">
+            <button type="button" id="btn-recarregar-audit" class="btn btn-sm" data-i18n="modal.seg.audit_atualizar">
               <i class="fa-solid fa-rotate"></i> Atualizar
             </button>
           </div>
@@ -239,7 +240,7 @@
         </div>
       </div>
       <footer class="modal-footer">
-        <button type="button" class="btn btn-sm" data-fechar-modal="modal-perfil">Fechar</button>
+        <button type="button" class="btn btn-sm" data-fechar-modal="modal-perfil" data-i18n="modal.plugins.fechar">Fechar</button>
       </footer>
     </div>
   </div>

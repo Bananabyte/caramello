@@ -34,7 +34,7 @@ export async function iniciarCard(elementoCard, Painel) {
       const uso = Number(dados.uso_percent || 0);
 
       badgeUso.textContent = `${uso.toFixed(1)}%`;
-      elResumo.textContent = `${formatarTamanhoMB(dados.usada_mb)} usados de ${formatarTamanhoMB(dados.total_mb)} (${formatarTamanhoMB(dados.disponivel_mb)} livres)`;
+      elResumo.textContent = `${formatarTamanhoMB(dados.usada_mb)} ${window.Painel?.t?.('mem.usados_de', 'usados de') || 'usados de'} ${formatarTamanhoMB(dados.total_mb)} (${formatarTamanhoMB(dados.disponivel_mb)} ${window.Painel?.t?.('mem.livres', 'livres') || 'livres'})`;
       elCache.textContent = formatarTamanhoMB(dados.cache_mb);
 
       if (Number(dados.swap_total_mb || 0) > 0) {

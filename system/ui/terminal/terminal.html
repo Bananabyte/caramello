@@ -3,13 +3,13 @@
     <div class="modal-header">
       <h3 id="titulo-modal-terminal" class="modal-title">
         <i class="fa-solid fa-terminal"></i>
-        <span>Terminal Web</span>
+        <span data-i18n="term.titulo">Terminal Web</span>
         <span id="terminal-cwd" class="badge badge-muted">/root</span>
       </h3>
       <div class="terminal-header-acoes">
         <button type="button" id="btn-limpar-terminal" class="btn btn-sm" title="Limpar saída">
           <i class="fa-solid fa-eraser"></i>
-          <span>Limpar</span>
+          <span data-i18n="term.limpar">Limpar</span>
         </button>
         <button type="button" class="btn btn-sm" data-fechar-terminal title="Fechar Terminal">
           <i class="fa-solid fa-xmark"></i>
@@ -18,21 +18,21 @@
     </div>
 
     <div id="terminal-saida" class="terminal-saida" role="log" aria-live="polite">
-      <div class="terminal-linha terminal-info">Meu Painel Terminal v1.0.0 — Digite um comando abaixo ou use os atalhos de instalação.</div>
+      <div class="terminal-linha terminal-info"><span data-i18n="term.boas_vindas">Caramello Terminal v1.0.0 — Digite um comando abaixo ou use os atalhos de instalação.</span></div>
     </div>
 
     <form id="form-terminal" class="terminal-form" autocomplete="off">
       <span class="terminal-prompt">#</span>
       <input
         type="text"
-        id="input-comando-terminal"
+        id="input-comando-terminal" data-i18n-placeholder="term.placeholder"
         class="terminal-input"
         placeholder="Digite um comando shell (ex: uname -a, df -h, apt update)..."
         spellcheck="false"
       />
       <button type="submit" id="btn-executar-terminal" class="btn btn-primary btn-sm">
         <i class="fa-solid fa-play"></i>
-        <span>Executar</span>
+        <span data-i18n="term.executar">Executar</span>
       </button>
     </form>
   </div>

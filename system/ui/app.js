@@ -1,3 +1,4 @@
+import { iniciarI18n } from "/ui/i18n/i18n.js";
 // ==========================================================================
 // Meu Painel v1.0.0 — Maestro da UI Base, RBAC & Segurança
 // ==========================================================================
@@ -713,3 +714,5 @@ async function renderizarListaPlugins() {
     container.appendChild(clone);
   }
 }
+
+iniciarI18n();
