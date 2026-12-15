@@ -1,6 +1,6 @@
 [Unit]
-Description=Meu Painel - Painel de Administracao de Servidores Linux
-Documentation=https://github.com/bananabyte/meu-painel
+Description=Caramello — Your best companel (Painel de Administracao de Servidores Linux)
+Documentation=https://github.com
 After=network-online.target systemd-journald.service
 Wants=network-online.target
 
@@ -8,24 +8,13 @@ Wants=network-online.target
 Type=simple
 User=root
 Group=root
-WorkingDirectory=/opt/meu-painel
-ExecStart=/opt/meu-painel/meu-painel
+WorkingDirectory=/opt/caramello
+ExecStart=/opt/caramello/caramello
 Restart=always
 RestartSec=3
-LimitNOFILE=65535
-
-# Variaveis de ambiente controladas
-Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-Environment="LANG=C.UTF-8"
-
-# Endurecimento basico compatível com administracao do sistema
-ProtectHome=read-only
-NoNewPrivileges=false
-PrivateTmp=true
-
-StandardOutput=journal
-StandardError=journal
-SyslogIdentifier=meu-painel
+LimitNOFILE=65536
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=LANG=C.UTF-8
 
 [Install]
 WantedBy=multi-user.target

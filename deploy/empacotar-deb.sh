@@ -1,121 +1,98 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ==============================================================================
-# Empacotador Oficial .deb — Meu Painel v1.0.0 (Debian 13 / Trixie amd64)
-# Inclui o nucleo Go + 4 plugins essenciais (rede, usuarios, discos, firewall)
-# ==============================================================================
-
+APP="caramello"
 VERSAO="1.0.0"
 ARQ="amd64"
-PACOTE="meu-painel_${VERSAO}_${ARQ}"
-DIR_BUILD="dist/${PACOTE}"
-PLUGINS_BASE=("rede" "usuarios" "discos" "firewall")
+PKG_DIR="dist/${APP}_${VERSAO}_${ARQ}"
+PLUGINS_BASE="rede usuarios discos firewall"
 
 echo "==> Limpando build anterior..."
-rm -rf dist/meu-painel_*
-mkdir -p "${DIR_BUILD}/DEBIAN"
-mkdir -p "${DIR_BUILD}/opt/meu-painel/plugins/cards"
-mkdir -p "${DIR_BUILD}/etc/systemd/system"
-mkdir -p "${DIR_BUILD}/etc/meu-painel"
-mkdir -p "${DIR_BUILD}/var/lib/meu-painel"
+rm -rf "${PKG_DIR}" "dist/${APP}_${VERSAO}_${ARQ}.deb"
+mkdir -p "${PKG_DIR}/DEBIAN" \
+         "${PKG_DIR}/opt/${APP}/plugins/cards" \
+         "${PKG_DIR}/etc/${APP}" \
+         "${PKG_DIR}/etc/ssl/${APP}" \
+         "${PKG_DIR}/var/lib/${APP}" \
+         "${PKG_DIR}/etc/systemd/system"
 
-echo "==> Compilando binario Go estatico (CGO_ENABLED=0)..."
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o "${DIR_BUILD}/opt/meu-painel/meu-painel" .
-chmod 0755 "${DIR_BUILD}/opt/meu-painel/meu-painel"
+echo "==> Compilando binario Go estatico (${APP})..."
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o "${PKG_DIR}/opt/${APP}/${APP}" .
+chmod 0755 "${PKG_DIR}/opt/${APP}/${APP}"
 
 echo "==> Copiando unit systemd..."
-cp deploy/meu-painel.service "${DIR_BUILD}/etc/systemd/system/meu-painel.service"
-chmod 0644 "${DIR_BUILD}/etc/systemd/system/meu-painel.service"
+cp deploy/meu-painel.service "${PKG_DIR}/etc/systemd/system/${APP}.service"
+chmod 0644 "${PKG_DIR}/etc/systemd/system/${APP}.service"
 
-echo "==> Empacotando plugins essenciais (${PLUGINS_BASE[*]})..."
-for p in "${PLUGINS_BASE[@]}"; do
+echo "==> Empacotando plugins essenciais (${PLUGINS_BASE})..."
+for p in ${PLUGINS_BASE}; do
   if [ -d "plugins/cards/${p}" ]; then
-    cp -r "plugins/cards/${p}" "${DIR_BUILD}/opt/meu-painel/plugins/cards/"
-    find "${DIR_BUILD}/opt/meu-painel/plugins/cards/${p}" -type d -exec chmod 0750 {} +
-    find "${DIR_BUILD}/opt/meu-painel/plugins/cards/${p}" -type f -exec chmod 0640 {} +
-    if [ -d "${DIR_BUILD}/opt/meu-painel/plugins/cards/${p}/scripts" ]; then
-      chmod 0750 "${DIR_BUILD}/opt/meu-painel/plugins/cards/${p}/scripts/"*.sh 2>/dev/null || true
-    fi
-  else
-    echo "AVISO: plugin '${p}' nao encontrado em plugins/cards/"
+    cp -r "plugins/cards/${p}" "${PKG_DIR}/opt/${APP}/plugins/cards/"
   fi
 done
 
-# Arquivo DEBIAN/control
-cat << EOF > "${DIR_BUILD}/DEBIAN/control"
-Package: meu-painel
+cat << CONTROL > "${PKG_DIR}/DEBIAN/control"
+Package: ${APP}
 Version: ${VERSAO}
 Section: admin
 Priority: optional
 Architecture: ${ARQ}
-Depends: libc6, openssl, python3, systemd, iproute2, util-linux
-Recommends: network-manager, ufw, curl
-Maintainer: BananaByte <contato@bananabyte.com.br>
-Description: Painel de administracao modular e seguro para servidores Linux
- Painel web leve desenvolvido em Go e JavaScript Vanilla (ES Modules) para
- administracao de servidores Debian, com cofre criptografico AES-256-GCM,
- auditoria de acoes, terminal integrado e sistema de plugins modulares.
-EOF
+Depends: systemd, openssl, python3, iproute2, util-linux
+Maintainer: Bananabyte <contato@bananabyte.com.br>
+Description: Caramello — Your best companel
+ Painel leve e modular de administracao e monitoramento de servidores
+ Linux Debian em binario unico Go com cofre criptografico AES-256-GCM.
+CONTROL
 
-# Script postinst (executado apos instalar/atualizar o .deb)
-cat << 'EOF' > "${DIR_BUILD}/DEBIAN/postinst"
+cat << 'POSTINST' > "${PKG_DIR}/DEBIAN/postinst"
 #!/usr/bin/env bash
 set -e
 
-mkdir -p /etc/meu-painel /var/lib/meu-painel /opt/meu-painel/plugins/cards
-chown -R root:root /opt/meu-painel /etc/meu-painel /var/lib/meu-painel
-chmod 0750 /opt/meu-painel /etc/meu-painel
-chmod 0700 /var/lib/meu-painel
+mkdir -p /opt/caramello/plugins/cards /etc/caramello /etc/ssl/caramello /var/lib/caramello
+chown -R root:root /opt/caramello /etc/caramello /etc/ssl/caramello /var/lib/caramello
+chmod 0750 /opt/caramello /etc/caramello /etc/ssl/caramello
+chmod 0700 /var/lib/caramello
+chmod 0755 /opt/caramello/caramello
 
-# Garantir permissoes estritas nos scripts dos plugins
-find /opt/meu-painel/plugins/cards -type d -exec chmod 0750 {} +
-find /opt/meu-painel/plugins/cards -type f -exec chmod 0640 {} +
-find /opt/meu-painel/plugins/cards -path "*/scripts/*.sh" -exec chmod 0750 {} +
-
-# Recarrega o cofre de integridade no proximo boot do servico caso seja atualizacao
-rm -f /var/lib/meu-painel/integridade.enc
+find /opt/caramello/plugins/cards -type d -exec chmod 0750 {} +
+find /opt/caramello/plugins/cards -type f -exec chmod 0640 {} +
+find /opt/caramello/plugins/cards -type f \( -name "*.sh" -o -name "*.py" \) -exec chmod 0750 {} +
 
 systemctl daemon-reload
-systemctl enable meu-painel.service
-systemctl restart meu-painel.service
+systemctl enable caramello.service >/dev/null 2>&1 || true
+systemctl restart caramello.service
+sleep 1
 
 IP_LOCAL=$(hostname -I | awk '{print $1}')
 echo "=================================================================="
-echo " Meu Painel v1.0.0 instalado e ativo!"
+echo " Caramello v1.0.0 — Your best companel instalado e ativo!"
 echo " Acesse: https://${IP_LOCAL:-localhost}:8080"
-echo " Usuario padrao: admin | Senha inicial: admin (altere no 1o login)"
+echo " Veja a senha inicial gerada com: sudo journalctl -u caramello -n 20"
 echo "=================================================================="
-EOF
-chmod 0755 "${DIR_BUILD}/DEBIAN/postinst"
+POSTINST
+chmod 0755 "${PKG_DIR}/DEBIAN/postinst"
 
-# Script prerm (executado antes de remover o pacote)
-cat << 'EOF' > "${DIR_BUILD}/DEBIAN/prerm"
+cat << 'PRERM' > "${PKG_DIR}/DEBIAN/prerm"
 #!/usr/bin/env bash
 set -e
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
-  systemctl stop meu-painel.service 2>/dev/null || true
-  systemctl disable meu-painel.service 2>/dev/null || true
+  systemctl stop caramello.service >/dev/null 2>&1 || true
+  systemctl disable caramello.service >/dev/null 2>&1 || true
 fi
-EOF
-chmod 0755 "${DIR_BUILD}/DEBIAN/prerm"
+PRERM
+chmod 0755 "${PKG_DIR}/DEBIAN/prerm"
 
-# Script postrm (limpeza no purge)
-cat << 'EOF' > "${DIR_BUILD}/DEBIAN/postrm"
+cat << 'POSTRM' > "${PKG_DIR}/DEBIAN/postrm"
 #!/usr/bin/env bash
 set -e
-systemctl daemon-reload 2>/dev/null || true
+systemctl daemon-reload >/dev/null 2>&1 || true
 if [ "$1" = "purge" ]; then
-  rm -rf /var/lib/meu-painel /etc/meu-painel /opt/meu-painel
-  rm -f /var/log/meu-painel-audit.log
+  rm -rf /opt/caramello /etc/caramello /etc/ssl/caramello /var/lib/caramello /var/log/meu-painel-audit.log
 fi
-EOF
-chmod 0755 "${DIR_BUILD}/DEBIAN/postrm"
+POSTRM
+chmod 0755 "${PKG_DIR}/DEBIAN/postrm"
 
-echo "==> Construindo pacote ${PACOTE}.deb..."
-dpkg-deb --build --root-owner-group "${DIR_BUILD}" "dist/${PACOTE}.deb"
-
-echo "==> Gerando SHA256SUMS..."
-(cd dist && sha256sum "${PACOTE}.deb" > "${PACOTE}.deb.sha256")
-
-echo "✅ Pacote gerado com sucesso: dist/${PACOTE}.deb"
+echo "==> Construindo pacote ${APP}_${VERSAO}_${ARQ}.deb..."
+dpkg-deb --build --root-owner-group "${PKG_DIR}"
+sha256sum "dist/${APP}_${VERSAO}_${ARQ}.deb" > "dist/${APP}_${VERSAO}_${ARQ}.deb.sha256"
+echo "✅ Pacote gerado com sucesso: dist/${APP}_${VERSAO}_${ARQ}.deb"
