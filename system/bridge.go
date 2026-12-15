@@ -55,7 +55,7 @@ type ResultadoScript struct {
 }
 
 // ExecutarScriptPlugin executa um script declarado no manifest.json de um plugin,
-// injetando os parâmetros higienizados exclusivamente via variáveis de ambiente (PARAM_*).
+// validando sua integridade criptográfica (SHA-256) e injetando parâmetros higienizados.
 func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]string) (*ResultadoScript, error) {
 	manifesto, existe := ObterManifesto(cardID)
 	if !existe {
@@ -85,14 +85,27 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		return nil, fmt.Errorf("arquivo de script não encontrado em %s", caminhoScript)
 	}
 
-	// Montar ambiente limpo + variáveis PARAM_* higienizadas
-	env := os.Environ()
+	// Validação obrigatória de integridade (SHA-256 + dono root + chmod 0750)
+	if err := ValidarIntegridadeScript(ip, cardID, nomeScript, caminhoScript); err != nil {
+		return nil, err
+	}
+
+	// Ambiente mínimo e controlado (impede herança de variáveis sensíveis ou LD_PRELOAD)
+	env := []string{
+		"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+		"LANG=C.UTF-8",
+		"LC_ALL=C.UTF-8",
+	}
 	var resumoAudit []string
 
 	for chave, valor := range params {
 		chaveUpper := strings.ToUpper(strings.TrimSpace(chave))
 		if !regexChaveParam.MatchString(chaveUpper) {
 			return nil, fmt.Errorf("nome de parâmetro inválido: %q", chave)
+		}
+
+		if len(valor) > 512 {
+			return nil, fmt.Errorf("parâmetro %q excede o limite de 512 caracteres", chave)
 		}
 
 		// Bloqueia metacaracteres de injeção de shell e bytes nulos
@@ -109,6 +122,7 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		}
 
 		env = append(env, fmt.Sprintf("PARAM_%s=%s", chaveUpper, valor))
+		env = append(env, fmt.Sprintf("%s=%s", chaveUpper, valor))
 
 		// Oculta senhas no log de auditoria
 		if strings.Contains(chaveUpper, "SENHA") || strings.Contains(chaveUpper, "PASS") || strings.Contains(chaveUpper, "TOKEN") {

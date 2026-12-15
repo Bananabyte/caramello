@@ -41,7 +41,10 @@ var (
 // InicializarCatalogo registra o sistema de arquivos embutido dos cards nativos e varre todos os manifestos.
 func InicializarCatalogo(embedCards fs.FS) error {
 	fsNativos = embedCards
-	return RecarregarCatalogo()
+	if err := RecarregarCatalogo(); err != nil {
+		return err
+	}
+	return InicializarIntegridade()
 }
 
 // RecarregarCatalogo relê todos os manifest.json (nativos embutidos e plugins em disco).
@@ -74,7 +77,7 @@ func RecarregarCatalogo() error {
 	}
 
 	// 2. Ler plugins em disco (plugins/cards/*/manifest.json)
-	_ = os.MkdirAll(DiretorioPluginsExternos, 0755)
+	_ = os.MkdirAll(DiretorioPluginsExternos, 0750)
 	entradasExternas, err := os.ReadDir(DiretorioPluginsExternos)
 	if err == nil {
 		for _, ent := range entradasExternas {
@@ -135,7 +138,8 @@ func ObterManifesto(id string) (ManifestoCard, bool) {
 	return m, ok
 }
 
-// InstalarPluginZip extrai e valida um pacote .zip de plugin com proteção contra Zip Slip e Path Traversal.
+// InstalarPluginZip extrai e valida um pacote .zip de plugin com proteção contra Zip Slip,
+// blindagem de permissões (root:root 0750) e registro criptográfico AES-256-GCM.
 func InstalarPluginZip(conteudoZip []byte) (*ManifestoCard, error) {
 	leitorZip, err := zip.NewReader(bytes.NewReader(conteudoZip), int64(len(conteudoZip)))
 	if err != nil {
@@ -213,7 +217,7 @@ func InstalarPluginZip(conteudoZip []byte) (*ManifestoCard, error) {
 		}
 
 		if f.FileInfo().IsDir() {
-			if err := os.MkdirAll(destino, 0755); err != nil {
+			if err := os.MkdirAll(destino, 0750); err != nil {
 				return nil, err
 			}
 			continue
@@ -225,7 +229,7 @@ func InstalarPluginZip(conteudoZip []byte) (*ManifestoCard, error) {
 			return nil, fmt.Errorf("arquivo não permitido em plugin (%s): plugins devem conter apenas HTML, CSS, JS e scripts", filepath.Base(destino))
 		}
 
-		if err := os.MkdirAll(filepath.Dir(destino), 0755); err != nil {
+		if err := os.MkdirAll(filepath.Dir(destino), 0750); err != nil {
 			return nil, err
 		}
 
@@ -234,9 +238,9 @@ func InstalarPluginZip(conteudoZip []byte) (*ManifestoCard, error) {
 			return nil, err
 		}
 
-		perm := os.FileMode(0644)
+		perm := os.FileMode(0640)
 		if strings.HasPrefix(nomeNorm, "scripts/") || ext == ".sh" {
-			perm = 0755
+			perm = 0750
 		}
 
 		if err := os.WriteFile(destino, dadosArquivo, perm); err != nil {
@@ -257,6 +261,12 @@ func InstalarPluginZip(conteudoZip []byte) (*ManifestoCard, error) {
 		return nil, fmt.Errorf("falha ao instalar plugin em %s: %w", destinoFinal, err)
 	}
 
+	// Calcula hashes SHA-256, ajusta permissões (root:root 0750) e atualiza o cofre AES-256-GCM
+	if err := RegistrarIntegridadePlugin(manifesto.ID, manifesto.Scripts); err != nil {
+		_ = os.RemoveAll(destinoFinal)
+		return nil, fmt.Errorf("falha ao registrar integridade criptográfica do plugin: %w", err)
+	}
+
 	manifesto.Nativo = false
 	if err := RecarregarCatalogo(); err != nil {
 		return nil, err
@@ -265,7 +275,7 @@ func InstalarPluginZip(conteudoZip []byte) (*ManifestoCard, error) {
 	return &manifesto, nil
 }
 
-// RemoverPlugin desinstala um plugin externo do disco e atualiza o catálogo.
+// RemoverPlugin desinstala um plugin externo do disco, remove suas assinaturas do cofre e atualiza o catálogo.
 func RemoverPlugin(id string) error {
 	if !regexIDCard.MatchString(id) {
 		return fmt.Errorf("ID de plugin inválido")
@@ -284,6 +294,7 @@ func RemoverPlugin(id string) error {
 		return fmt.Errorf("falha ao remover diretório do plugin: %w", err)
 	}
 
+	_ = RemoverIntegridadePlugin(id)
 	CacheLimparPrefixo("script:" + id + ":")
 	return RecarregarCatalogo()
 }
@@ -317,7 +328,7 @@ func copiarDiretorio(origem, destino string) error {
 		}
 		alvo := filepath.Join(destino, rel)
 		if d.IsDir() {
-			return os.MkdirAll(alvo, 0755)
+			return os.MkdirAll(alvo, 0750)
 		}
 		info, err := d.Info()
 		if err != nil {
@@ -330,4 +341,3 @@ func copiarDiretorio(origem, destino string) error {
 		return os.WriteFile(alvo, dados, info.Mode())
 	})
 }
-
