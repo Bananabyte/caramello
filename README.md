@@ -95,7 +95,9 @@ sudo journalctl -u caramello -n 20</pre></small>
       <p>Open <code>https://&lt;SERVER-IP&gt;:8080</code> and upload additional plugin <code>.zip</code> files under <strong>Plugins</strong>.</p>
     </td>
   </tr>
-  <tr>
+</table>
+<table min-width="100%" >
+    <tr>
     <td width="100%" valign="top">
       Baixe o pacote <code>.deb</code> mais recente e os pacotes <code>.zip</code> opcionais em <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:
       <small><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
