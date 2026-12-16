@@ -22,7 +22,8 @@ Cachorro, doce ou lembrança: **caramelo** é uma palavra carregada de proximida
 O personagem e a alma do **Caramello** foram inspirados na **Titi**, a vira-lata caramelo (de pelagem creme-dourada e olhar atento) do próprio criador do painel.
 
 Assim como a Titi está sempre por perto — seja acompanhando o dia a dia no sofá com a serra ao fundo ou tirando onda de pijama amarelo —, o Caramello nasceu para ser exatamente isso no servidor: um companheiro fiel, leve, vigilante e fácil de conviver. Uma referência pessoal que ganhou forma em um símbolo geométrico, expressivo e cheio de personalidade.
-<table>
+<center>
+  <table>
   <tr width="100%">
     <td align="center" width="25%"><img src="../titi01.jpeg" alt="Titi descansando no sofá" width="160"></td>
     <td align="center" width="25%"><img src="../titi02.jpeg" alt="Titi de pijama amarelo" width="160"></td>
@@ -30,7 +31,7 @@ Assim como a Titi está sempre por perto — seja acompanhando o dia a dia no so
     <td align="center" width="25%"><img src="../titi04.jpeg" alt="Titi de pijama amarelo" width="160"></td>
   </tr>
 </table>
-
+</center>
 ---
 
 ## 3. comPanel: Painel e Companheiro
@@ -55,8 +56,7 @@ Painéis tradicionais de administração costumam exigir runtimes pesados (Node.
 A identidade parte do desenho geométrico inspirado na Titi, equilibrando personalidade e precisão técnica:
 
 <p align="center">
-  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="320px">
-  <img src="../../system/ui/img/logo-vertical.svg" alt="aplicação do logotipo vetical" width="320px">
+  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="420px">
 </p>
 
 
