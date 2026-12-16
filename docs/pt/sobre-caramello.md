@@ -60,7 +60,7 @@ A identidade parte do desenho geométrico inspirado na Titi, equilibrando person
 Tipografia:
 <sup>  Primária *Noto Sans Arabic Bold*<br> </sup>
 <sup>  Secundária *Noto Sans Mono Regular</small><br></sup>
-Paleta Cromática:<br>
+$\color{orange}{\text{Paleta Cromática:}}$<br>
 <sup>Branco — `#FFFFFF`<br></sup>
 <sup>Laranja Caramelo — `#D68600`<br></sup>
 <sup>Azul Destaque — `#2979FF`<br></sup>
