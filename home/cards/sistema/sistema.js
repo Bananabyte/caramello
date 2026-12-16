@@ -3,6 +3,14 @@
 // ==========================================================================
 
 export async function iniciarCard(elementoCard, Painel) {
+  const tr = (k, fb) => window.Painel?.t?.(k, fb) || fb;
+  const traduzirAmbiente = (amb) => {
+    if (!amb) return "Linux";
+    return amb
+      .replace(/^Virtualizado/, tr("sis.amb_virt", "Virtualizado"))
+      .replace(/^Hardware Físico$/, tr("sis.amb_hw_fisico", "Hardware Físico"))
+      .replace(/^Físico/, tr("sis.amb_fisico", "Físico"));
+  };
   const badgeTemp = elementoCard.querySelector(".sis-badge-temp");
   const elHostname = elementoCard.querySelector(".sis-val-hostname");
   const elSO = elementoCard.querySelector(".sis-val-so");
@@ -49,8 +57,8 @@ export async function iniciarCard(elementoCard, Painel) {
       elSO.title = dados.so || "";
       elKernel.textContent = `${dados.kernel || "N/A"} (${dados.arquitetura || ""})`;
       elKernel.title = elKernel.textContent;
-      elAmbiente.textContent = dados.ambiente || "Linux";
-      elAmbiente.title = dados.ambiente || "";
+      elAmbiente.textContent = traduzirAmbiente(dados.ambiente);
+      elAmbiente.title = traduzirAmbiente(dados.ambiente);
       elUptime.textContent = dados.uptime || "N/A";
 
       const graus = Number(dados.temp_graus || 0);
@@ -130,17 +138,17 @@ export async function iniciarCard(elementoCard, Painel) {
       feedbackIdentidade.classList.remove("oculto", "texto-erro", "texto-sucesso");
       if (!resp.ok) {
         feedbackIdentidade.classList.add("texto-erro");
-        feedbackIdentidade.textContent = resp.erro || "Falha ao atualizar identidade.";
+        feedbackIdentidade.textContent = resp.erro || tr("sis.erro_id", "Falha ao atualizar identidade.");
         return;
       }
 
       feedbackIdentidade.classList.add("texto-sucesso");
-      feedbackIdentidade.textContent = resp.mensagem || "Identidade atualizada!";
+      feedbackIdentidade.textContent = resp.mensagem || tr("sis.ok_id", "Identidade atualizada!");
       await atualizar();
     } catch (err) {
       feedbackIdentidade.classList.remove("oculto");
       feedbackIdentidade.classList.add("texto-erro");
-      feedbackIdentidade.textContent = "Erro de comunicação com o servidor.";
+      feedbackIdentidade.textContent = tr("sis.erro_comm", "Erro de comunicação com o servidor.");
     } finally {
       btnSalvarIdentidade.disabled = false;
     }

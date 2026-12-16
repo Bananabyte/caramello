@@ -1,4 +1,4 @@
-import { iniciarI18n } from "/ui/i18n/i18n.js";
+import { iniciarI18n, t, aplicarTraducoes } from "/ui/i18n/i18n.js";
 // ==========================================================================
 // Meu Painel v1.0.0 — Maestro da UI Base, RBAC & Segurança
 // ==========================================================================
@@ -86,7 +86,7 @@ async function sincronizarSessao() {
 function aplicarPermissoesUI() {
   const badge = document.getElementById("badge-usuario-logado");
   if (badge) {
-    const rotulos = { admin: "Admin", operador: "Operador", leitor: "Leitor" };
+    const rotulos = { admin: t("modal.seg.role_admin", "Admin"), operador: t("modal.seg.role_operador", "Operador"), leitor: t("modal.seg.role_leitor", "Leitor") };
     badge.textContent = `${sessaoAtual.usuario} (${rotulos[sessaoAtual.perfil] || sessaoAtual.perfil})`;
   }
 
@@ -461,7 +461,7 @@ async function carregarUsuariosPainel() {
   if (!box || !resp.ok) return;
 
   box.replaceChildren();
-  const rotulos = { admin: "Admin", operador: "Operador", leitor: "Leitor" };
+  const rotulos = { admin: t("modal.seg.role_admin", "Admin"), operador: t("modal.seg.role_operador", "Operador"), leitor: t("modal.seg.role_leitor", "Leitor") };
 
   for (const u of resp.usuarios || []) {
     const item = document.createElement("div");
@@ -479,7 +479,7 @@ async function carregarUsuariosPainel() {
 
     const badgeStatus = document.createElement("span");
     badgeStatus.className = `badge ${u.ativo ? "badge-success" : "badge-muted"}`;
-    badgeStatus.textContent = u.ativo ? "Ativo" : "Inativo";
+    badgeStatus.textContent = u.ativo ? t("modal.seg.ativo", "Ativo") : t("modal.seg.inativo", "Inativo");
 
     info.append(nome, badgePerfil, badgeStatus);
 
@@ -489,7 +489,7 @@ async function carregarUsuariosPainel() {
     const btnEditar = document.createElement("button");
     btnEditar.type = "button";
     btnEditar.className = "btn btn-sm";
-    btnEditar.textContent = "Editar";
+    btnEditar.textContent = t("modal.seg.editar", "Editar");
     btnEditar.addEventListener("click", () => {
       document.getElementById("seg-user-nome").value = u.username;
       document.getElementById("seg-user-senha").value = "";
@@ -503,7 +503,7 @@ async function carregarUsuariosPainel() {
       const btnDel = document.createElement("button");
       btnDel.type = "button";
       btnDel.className = "btn btn-sm btn-danger";
-      btnDel.textContent = "Excluir";
+      btnDel.textContent = t("modal.seg.excluir", "Excluir");
       btnDel.addEventListener("click", async () => {
         if (!confirm(`Remover o usuário "${u.username}" do painel?`)) return;
         const delResp = await window.Painel.fetchAPI(`/api/usuarios/${encodeURIComponent(u.username)}`, { method: "DELETE" });
@@ -539,7 +539,7 @@ async function carregarPoliticasSeguranca() {
   if (bans.length === 0) {
     const vazio = document.createElement("p");
     vazio.className = "texto-muted";
-    vazio.textContent = "Nenhum IP bloqueado no momento.";
+    vazio.textContent = t("modal.seg.sem_bans", "Nenhum IP bloqueado no momento.");
     boxBans.appendChild(vazio);
     return;
   }
@@ -552,7 +552,7 @@ async function carregarPoliticasSeguranca() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn btn-sm";
-    btn.textContent = "Desbloquear";
+    btn.textContent = t("modal.seg.desbloquear", "Desbloquear");
     btn.addEventListener("click", async () => {
       await window.Painel.fetchAPI("/api/seguranca/desbloquear-ip", {
         method: "POST",
@@ -569,10 +569,10 @@ async function carregarPoliticasSeguranca() {
 async function carregarAuditoria() {
   const box = document.getElementById("seg-audit-lista");
   if (!box) return;
-  box.textContent = "Carregando registros...";
+  box.textContent = t("modal.seg.audit_carregando", "Carregando registros...");
   const resp = await window.Painel.fetchAPI("/api/auditoria");
   if (!resp.ok) {
-    box.textContent = "Erro ao carregar auditoria.";
+    box.textContent = t("modal.seg.audit_erro", "Erro ao carregar auditoria.");
     return;
   }
   eventosAuditCache = resp.eventos || [];
@@ -591,7 +591,7 @@ function renderizarEventosAuditoria() {
   if (filtrados.length === 0) {
     const vazio = document.createElement("p");
     vazio.className = "texto-muted";
-    vazio.textContent = "Nenhum registro encontrado.";
+    vazio.textContent = t("modal.seg.audit_vazio", "Nenhum registro encontrado.");
     box.appendChild(vazio);
     return;
   }
@@ -637,8 +637,8 @@ function preencherSecaoLayout(containerID, chaveGrupo, ehOculto) {
     const icone = clone.querySelector(".item-icone");
     icone.className = `item-icone ${meta.icone || "fa-solid fa-cube"}`;
 
-    clone.querySelector(".item-nome").textContent = meta.nome;
-    clone.querySelector(".item-desc").textContent = meta.descricao || "";
+    clone.querySelector(".item-nome").textContent = t(`card.${id}.nome`, meta.nome);
+    clone.querySelector(".item-desc").textContent = t(`card.${id}.desc`, meta.descricao || "");
 
     const btnSubir = clone.querySelector(".btn-subir");
     const btnDescer = clone.querySelector(".btn-descer");
@@ -657,7 +657,7 @@ function preencherSecaoLayout(containerID, chaveGrupo, ehOculto) {
       renderizarListasLayout();
     });
 
-    btnToggle.textContent = ehOculto ? "Ativar" : "Ocultar";
+    btnToggle.textContent = ehOculto ? t("modal.layout.ativar", "Ativar") : t("modal.layout.ocultar", "Ocultar");
     btnToggle.addEventListener("click", () => {
       layoutEdicao[chaveGrupo] = lista.filter((item) => item !== id);
       if (ehOculto) {
@@ -669,6 +669,7 @@ function preencherSecaoLayout(containerID, chaveGrupo, ehOculto) {
       renderizarListasLayout();
     });
 
+    aplicarTraducoes(clone);
     container.appendChild(clone);
   });
 }
@@ -690,17 +691,17 @@ async function renderizarListaPlugins() {
   for (const card of dados.cards || []) {
     const clone = template.content.cloneNode(true);
     clone.querySelector(".plugin-icone").className = `plugin-icone ${card.icone || "fa-solid fa-puzzle-piece"}`;
-    clone.querySelector(".plugin-nome").textContent = card.nome;
-    clone.querySelector(".plugin-desc").textContent = card.descricao || "";
+    clone.querySelector(".plugin-nome").textContent = t(`card.${card.id}.nome`, card.nome);
+    clone.querySelector(".plugin-desc").textContent = t(`card.${card.id}.desc`, card.descricao || "");
 
     const badge = clone.querySelector(".plugin-tipo");
-    badge.textContent = card.nativo ? "Core Nativo" : "Plugin";
+    badge.textContent = card.nativo ? t("modal.plugins.nativo", "Core Nativo") : "Plugin";
     badge.classList.add(card.nativo ? "badge-muted" : "badge-success");
 
     const btnRemover = clone.querySelector(".btn-remover-plugin");
     if (card.nativo) {
       btnRemover.disabled = true;
-      btnRemover.title = "Cards nativos do núcleo não podem ser removidos";
+      btnRemover.title = t("modal.plugins.tip_nativo", "Cards nativos do núcleo não podem ser removidos");
     } else {
       btnRemover.addEventListener("click", async () => {
         const resp = await window.Painel.fetchAPI(`/api/plugins/${card.id}`, { method: "DELETE" });
@@ -711,6 +712,7 @@ async function renderizarListaPlugins() {
       });
     }
 
+    aplicarTraducoes(clone);
     container.appendChild(clone);
   }
 }

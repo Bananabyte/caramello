@@ -34,7 +34,7 @@
     <div class="sis-sensores-secao">
       <h4 class="sis-subtitulo" data-i18n="sis.sensores">Sensores Térmicos</h4>
       <div class="sis-lista-sensores"></div>
-      <p class="sis-sem-sensores texto-muted" data-i18n="sis.sem_sensores">Sensores físicos indisponíveis (ambiente virtualizado).</p>
+      <p class="sis-sem-sensores texto-muted" data-i18n="sis.sem_sensores" data-i18n="sis.sem_sensores">Sensores físicos indisponíveis (ambiente virtualizado).</p>
     </div>
 
     <div class="sis-rodape-acoes">
@@ -58,15 +58,15 @@
 
       <div class="modal-body">
         <form class="sis-form-identidade">
-          <h4 class="sis-modal-secao-titulo">Identidade da Máquina</h4>
+          <h4 class="sis-modal-secao-titulo" data-i18n="sis.modal_identidade">Identidade da Máquina</h4>
 
           <div class="form-group">
-            <label class="form-label" for="sis-input-hostname">Nome da Máquina (Hostname)</label>
+            <label class="form-label" for="sis-input-hostname" data-i18n="sis.lbl_hostname">Nome da Máquina (Hostname)</label>
             <input type="text" id="sis-input-hostname" class="form-input sis-input-hostname" maxlength="63" required>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="sis-input-workgroup">Grupo de Trabalho (Workgroup / Samba)</label>
+            <label class="form-label" for="sis-input-workgroup" data-i18n="sis.lbl_workgroup">Grupo de Trabalho (Workgroup / Samba)</label>
             <input type="text" id="sis-input-workgroup" class="form-input sis-input-workgroup" maxlength="15" placeholder="WORKGROUP">
             <small class="texto-muted sis-aviso-samba oculto">O Samba (/etc/samba/smb.conf) não foi detectado neste servidor.</small>
           </div>
@@ -75,7 +75,7 @@
 
           <div class="sis-form-acoes">
             <button type="submit" class="btn btn-primary sis-btn-salvar-identidade">
-              <i class="fa-solid fa-floppy-disk"></i> Salvar Identidade
+              <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="sis.btn_salvar_id">Salvar Identidade</span>
             </button>
           </div>
         </form>
@@ -83,23 +83,23 @@
         <hr class="sis-divisor">
 
         <div class="sis-secao-atualizacao">
-          <h4 class="sis-modal-secao-titulo">Atualização de Pacotes (APT)</h4>
+          <h4 class="sis-modal-secao-titulo" data-i18n="sis.modal_apt">Atualização de Pacotes (APT)</h4>
           <p class="texto-muted sis-desc-atualizacao">
             Executa a atualização da lista de pacotes e instala atualizações de segurança e sistema via Terminal Web.
           </p>
           <div class="sis-atualizacao-botoes">
             <button type="button" class="btn sis-btn-apt-check">
-              <i class="fa-solid fa-magnifying-glass"></i> Verificar Atualizações
+              <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="sis.btn_apt_check">Verificar Atualizações</span>
             </button>
             <button type="button" class="btn btn-primary sis-btn-apt-upgrade">
-              <i class="fa-solid fa-rotate"></i> Atualizar Sistema Agora
+              <i class="fa-solid fa-rotate"></i> <span data-i18n="sis.btn_apt_upgrade">Atualizar Sistema Agora</span>
             </button>
           </div>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn sis-btn-fechar-modal">Fechar</button>
+        <button type="button" class="btn sis-btn-fechar-modal" data-i18n="sis.btn_fechar">Fechar</button>
       </div>
     </div>
   </div>

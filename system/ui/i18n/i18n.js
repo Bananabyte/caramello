@@ -41,6 +41,11 @@ export function aplicarTraducoes(raiz = document) {
     if (val && el.getAttribute("placeholder") !== val) el.setAttribute("placeholder", val);
   });
 
+  raiz.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const val = dict[el.getAttribute("data-i18n-title")];
+    if (val && el.getAttribute("title") !== val) el.setAttribute("title", val);
+  });
+
   document.querySelectorAll("[id^='card-container-']").forEach((box) => {
     const cid = box.id.replace("card-container-", "");
     const val = dict[`card.${cid}.nome`];

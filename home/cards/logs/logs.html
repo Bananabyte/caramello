@@ -5,7 +5,7 @@
       <span>Logs do Sistema (Journal)</span>
       <span class="badge badge-success logs-badge-status" data-i18n="logs.ao_vivo">Ao vivo</span>
     </div>
-    <button type="button" class="btn btn-sm btn-ghost logs-btn-reconectar" title="Reconectar stream">
+    <button type="button" class="btn btn-sm btn-ghost logs-btn-reconectar" title="Reconectar stream" data-i18n-title="logs.tip_reconectar">
       <i class="fa-solid fa-rotate"></i>
     </button>
   </header>
@@ -14,20 +14,20 @@
     <div class="logs-console" aria-live="polite"></div>
 
     <div class="logs-rodape">
-      <select class="form-select logs-select-prioridade" aria-label="Nível de prioridade" title="Filtrar prioridade">
+      <select class="form-select logs-select-prioridade" aria-label="Nível de prioridade" title="Filtrar prioridade" data-i18n-title="logs.tip_prioridade">
         <option value="6" selected data-i18n="logs.prio_info">Info e acima</option>
         <option value="4" data-i18n="logs.prio_warn">Alertas e Erros</option>
         <option value="3" data-i18n="logs.prio_err">Apenas Erros</option>
       </select>
 
       <div class="logs-rodape-acoes">
-        <button type="button" class="btn btn-sm btn-secondary logs-btn-pausar" title="Pausar ou retomar stream">
+        <button type="button" class="btn btn-sm btn-secondary logs-btn-pausar" title="Pausar ou retomar stream" data-i18n-title="logs.tip_pausar">
           <i class="fa-solid fa-pause"></i>
         </button>
-        <button type="button" class="btn btn-sm btn-secondary logs-btn-limpar" title="Limpar visualização">
+        <button type="button" class="btn btn-sm btn-secondary logs-btn-limpar" title="Limpar visualização" data-i18n-title="logs.tip_limpar">
           <i class="fa-solid fa-eraser"></i>
         </button>
-        <button type="button" class="btn btn-sm btn-primary logs-btn-exportar" title="Exportar logs em TXT">
+        <button type="button" class="btn btn-sm btn-primary logs-btn-exportar" title="Exportar logs em TXT" data-i18n-title="logs.tip_exportar">
           <i class="fa-solid fa-download"></i>
           <span data-i18n="logs.exportar">Exportar .txt</span>
         </button>

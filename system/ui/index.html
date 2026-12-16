@@ -160,27 +160,27 @@
             <div class="seg-grid-3">
               <div class="form-group">
                 <label class="form-label" for="seg-user-nome" data-i18n="modal.seg.user_nome">Usuário</label>
-                <input type="text" id="seg-user-nome" class="form-input" placeholder="ex: operador1" required>
+                <input type="text" id="seg-user-nome" class="form-input" placeholder="ex: operador1" data-i18n-placeholder="modal.seg.ph_user" required>
               </div>
               <div class="form-group">
                 <label class="form-label" for="seg-user-senha" data-i18n="modal.seg.user_senha">Senha (deixe vazio p/ manter)</label>
-                <input type="password" id="seg-user-senha" class="form-input" placeholder="Mínimo 8 caracteres">
+                <input type="password" id="seg-user-senha" class="form-input" placeholder="Mínimo 8 caracteres" data-i18n-placeholder="modal.seg.ph_senha_min">
               </div>
               <div class="form-group">
                 <label class="form-label" for="seg-user-perfil" data-i18n="modal.seg.user_nivel">Nível de Acesso</label>
                 <select id="seg-user-perfil" class="form-select">
-                  <option value="operador">Operador (Sem Terminal/Config)</option>
-                  <option value="leitor">Leitor (Somente Leitura)</option>
-                  <option value="admin">Administrador Total</option>
+                  <option value="operador" data-i18n="modal.seg.opt_operador">Operador (Sem Terminal/Config)</option>
+                  <option value="leitor" data-i18n="modal.seg.opt_leitor">Leitor (Somente Leitura)</option>
+                  <option value="admin" data-i18n="modal.seg.opt_admin">Administrador Total</option>
                 </select>
               </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
               <label class="seg-check-label">
-                <input type="checkbox" id="seg-user-ativo" checked> Conta ativa
+                <input type="checkbox" id="seg-user-ativo" checked> <span data-i18n="modal.seg.user_ativo">Conta ativa</span>
               </label>
               <button type="submit" class="btn btn-sm btn-primary">
-                <i class="fa-solid fa-user-check"></i> Salvar Usuário
+                <i class="fa-solid fa-user-check"></i> <span data-i18n="modal.seg.btn_user">Salvar Usuário</span>
               </button>
             </div>
           </form>
@@ -211,13 +211,13 @@
             </div>
             <div class="form-group">
               <label class="seg-check-label">
-                <input type="checkbox" id="pol-terminal-hab" checked> Permitir acesso ao Terminal Web integrado (para Administradores)
+                <input type="checkbox" id="pol-terminal-hab" checked> <span data-i18n="modal.seg.pol_terminal">Permitir acesso ao Terminal Web integrado (para Administradores)</span>
               </label>
             </div>
             <p id="seg-pol-feedback" class="oculto" style="margin-bottom:10px;"></p>
             <div class="seg-form-footer">
               <button type="submit" class="btn btn-sm btn-primary">
-                <i class="fa-solid fa-shield"></i> Salvar Políticas
+                <i class="fa-solid fa-shield"></i> <span data-i18n="modal.seg.btn_pol">Salvar Políticas</span>
               </button>
             </div>
           </form>
@@ -256,8 +256,8 @@
         </div>
       </div>
       <div class="lista-layout-controles">
-        <button type="button" class="btn btn-sm btn-subir" title="Mover para cima"><i class="fa-solid fa-arrow-up"></i></button>
-        <button type="button" class="btn btn-sm btn-descer" title="Mover para baixo"><i class="fa-solid fa-arrow-down"></i></button>
+        <button type="button" class="btn btn-sm btn-subir" title="Mover para cima" data-i18n-title="modal.layout.tip_subir"><i class="fa-solid fa-arrow-up"></i></button>
+        <button type="button" class="btn btn-sm btn-descer" title="Mover para baixo" data-i18n-title="modal.layout.tip_descer"><i class="fa-solid fa-arrow-down"></i></button>
         <button type="button" class="btn btn-sm btn-alternar-visibilidade"></button>
       </div>
     </div>
@@ -277,7 +277,7 @@
       </div>
       <div class="lista-layout-controles">
         <button type="button" class="btn btn-sm btn-danger btn-remover-plugin">
-          <i class="fa-solid fa-trash"></i> Remover
+          <i class="fa-solid fa-trash"></i> <span data-i18n="modal.plugins.remover">Remover</span>
         </button>
       </div>
     </div>
