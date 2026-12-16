@@ -17,7 +17,8 @@
 <p align="center">
   <a href="docs/en/checkpoint.md">English Docs</a> •
   <a href="docs/pt/checkpoint.md">Documentação (PT-BR)</a> •
-  <a href="https://github.com/Bananabyte/caramello/releases">Download Releases</a>
+  <a href="https://github.com/Bananabyte/caramello/releases">Download Releases</a> •
+  <a href="https://github.com/Bananabyte/caramello/blob/main/docs/en/about-caramello.md">Why Caramello</a>
 </p>
 
 <p align="center">
