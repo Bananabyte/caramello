@@ -1115,5 +1115,7 @@
   "ai.tip_config": "Configure AI provider",
   "ai.tip_enviar": "Send question",
   "term.tip_limpar": "Clear output",
-  "term.tip_fechar": "Close Terminal"
+  "term.tip_fechar": "Close Terminal",
+  "modal.layout.limite_badge": "shown on current screen",
+  "modal.layout.aviso_limite": "Maximum limit of {max} cards in Infrastructure & Services reached for this screen resolution."
 }

@@ -1115,5 +1115,7 @@
   "ai.tip_config": "Configurar provedor de IA",
   "ai.tip_enviar": "Enviar pergunta",
   "term.tip_limpar": "Limpar saída",
-  "term.tip_fechar": "Fechar Terminal"
+  "term.tip_fechar": "Fechar Terminal",
+  "modal.layout.limite_badge": "exibidos na tela atual",
+  "modal.layout.aviso_limite": "Limite máximo de {max} cards na seção Infraestrutura & Serviços atingido para a resolução desta tela."
 }

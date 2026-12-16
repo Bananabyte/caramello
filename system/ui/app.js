@@ -10,6 +10,7 @@ let layoutAtual = { metricas: [], infra: [], ocultos: [] };
 let layoutEdicao = { metricas: [], infra: [], ocultos: [] };
 let eventosAuditCache = [];
 
+
 window.Painel = {
   async fetchAPI(url, opcoes = {}) {
     const headers = new Headers(opcoes.headers || {});
@@ -716,5 +717,23 @@ async function renderizarListaPlugins() {
     container.appendChild(clone);
   }
 }
+
+let timerResizeInfra = null;
+window.addEventListener("resize", () => {
+  clearTimeout(timerResizeInfra);
+  timerResizeInfra = setTimeout(async () => {
+    const novoLimite = limiteInfraPorTela();
+    if (ultimoLimiteInfra && novoLimite !== ultimoLimiteInfra) {
+      for (const id of layoutAtual.infra) {
+    if (catalogoCards[id]) {
+      await montarCardNoGrid(id, gridInfra);
+    }
+  }
+      document.dispatchEvent(new CustomEvent("painel:layout-carregado", {
+        detail: { layout: layoutAtual, catalogo: catalogoCards }
+      }));
+    }
+  }, 300);
+});
 
 iniciarI18n();
