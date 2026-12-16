@@ -1,0 +1,19 @@
+{
+  "id": "webserver",
+  "nome": "Servidores Web",
+  "descricao": "Gerenciamento de servidores web instalados (Nginx, Apache, OpenLiteSpeed, Lighttpd), portas, virtual hosts, proxy reverso, SSL, PHP-FPM e logs.",
+  "icone": "fa-solid fa-globe",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 25,
+  "scripts": [
+    "listar.sh",
+    "controlar.sh",
+    "configurar.sh",
+    "proxy_reverso.sh",
+    "ssl.sh",
+    "logs.sh",
+    "desinstalar.sh"
+  ],
+  "dependencias": []
+}

@@ -1,0 +1,301 @@
+<article class="card card-usuarios">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-users-gear"></i>
+      <span data-i18n="usr.titulo">Usuários &amp; Grupos</span>
+    </div>
+    <button type="button" class="btn btn-sm usr-btn-atualizar" title="Atualizar lista" data-i18n-title="usr.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <!-- Banner exibido apenas se faltar dependência -->
+    <div class="usr-banner-dep oculto">
+      <p class="texto-erro usr-msg-dep"></p>
+      <button type="button" class="btn btn-sm btn-primary usr-btn-instalar-dep">
+        <i class="fa-solid fa-terminal"></i> <span data-i18n="usr.instalar_dep">Instalar Ferramentas</span>
+      </button>
+    </div>
+
+    <div class="usr-conteudo">
+      <div class="usr-resumo">
+        <span class="texto-muted"><span data-i18n="usr.usuarios">Usuários:</span> <strong class="usr-total">0</strong></span>
+        <span class="texto-muted">Admins (sudo): <strong class="usr-admins">0</strong></span>
+        <span class="texto-muted"><span data-i18n="usr.grupos">Grupos:</span> <strong class="usr-total-grupos">0</strong></span>
+      </div>
+
+      <table class="usr-tabela">
+        <thead>
+          <tr>
+            <th class="col-status-icone" title="Status"></th>
+            <th class="col-nome" data-i18n="usr.col_nome">Usuário</th>
+            <th class="col-nivel" data-i18n="usr.col_nivel">Nível</th>
+            <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="usr-lista"></tbody>
+      </table>
+
+      <p class="usr-vazio texto-muted oculto" data-i18n="usr.vazio">Nenhum usuário encontrado.</p>
+      <p class="usr-feedback oculto"></p>
+
+      <!-- Rodapé alinhado à direita (padrão Sistema & Hardware / Bancos) -->
+      <div class="usr-rodape-acoes">
+        <button type="button" class="btn btn-sm usr-btn-gerenciar-grupos" title="Criar e gerenciar grupos Linux" data-i18n-title="usr.tip_ger_grupos">
+          <i class="fa-solid fa-layer-group"></i> <span data-i18n="usr.btn_grupos">Grupos</span>
+        </button>
+        <button type="button" class="btn btn-sm usr-btn-novo" title="Criar novo usuário Linux" data-i18n-title="usr.tip_novo_usr">
+          <i class="fa-solid fa-user-plus"></i> <span data-i18n="usr.btn_usuario">Usuário</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template de linha da tabela de usuários -->
+  <template class="tpl-usr-linha">
+    <tr>
+      <td class="col-status-icone">
+        <i class="fa-solid fa-user item-status-icone" title=""></i>
+      </td>
+      <td class="col-nome">
+        <span class="item-nome" title=""></span>
+        <span class="item-grupos" title=""></span>
+      </td>
+      <td class="col-nivel"><span class="badge item-nivel"></span></td>
+      <td class="col-acoes">
+        <button type="button" class="btn btn-sm item-btn-editar" title="Editar grupos, shell e sudo" data-i18n-title="usr.tip_editar">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button type="button" class="btn btn-sm item-btn-senha" title="Alterar senha" data-i18n-title="usr.tip_senha">
+          <i class="fa-solid fa-key"></i>
+        </button>
+        <button type="button" class="btn btn-sm item-btn-bloquear" title="Bloquear ou desbloquear acesso">
+          <i class="fa-solid fa-lock-open item-cadeado-icone"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-danger item-btn-remover" title="Remover usuário" data-i18n-title="usr.tip_remover">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Template de linha de grupo associado no modal de edição do usuário -->
+  <template class="tpl-usr-grupo-assoc">
+    <tr>
+      <td class="gassoc-nome"></td>
+      <td class="gassoc-tipo"></td>
+      <td class="col-gassoc-acoes">
+        <button type="button" class="btn btn-sm btn-danger gassoc-btn-desassociar" title="Desassociar usuário deste grupo" data-i18n-title="usr.tip_desassoc">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Template de linha na tabela de gerenciamento de grupos -->
+  <template class="tpl-usr-grupo-item">
+    <tr>
+      <td class="grp-nome" title=""></td>
+      <td class="grp-gid"></td>
+      <td class="grp-membros" title=""></td>
+      <td class="col-grp-acoes">
+        <button type="button" class="btn btn-sm btn-danger grp-btn-remover" title="Excluir grupo" data-i18n-title="usr.tip_excluir_grp">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Modal 1: Criar Usuário -->
+  <div class="modal-backdrop usr-modal-novo oculto">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="usr.modal_novo_titulo">Criar Novo Usuário</h3>
+        <button type="button" class="btn btn-sm usr-fechar-modal-novo" title="Fechar" data-i18n-title="usr.tip_fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="usr-form-novo">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" data-i18n="usr.lbl_login">Nome de Usuário (login)</label>
+            <input type="text" class="form-input usr-input-novo-nome" placeholder="Ex: joao.silva" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="usr.lbl_senha_ini">Senha Inicial</label>
+            <input type="password" class="form-input usr-input-novo-senha" placeholder="Mínimo 4 caracteres" data-i18n-placeholder="usr.ph_senha" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="usr.lbl_shell">Shell de Login</label>
+            <select class="form-select usr-select-novo-shell">
+              <option value="/bin/bash" data-i18n="usr.opt_bash_padrao">/bin/bash (Padrão)</option>
+              <option value="/bin/sh">/bin/sh</option>
+              <option value="/usr/sbin/nologin" data-i18n="usr.opt_nologin">/usr/sbin/nologin (Sem acesso SSH)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="usr.lbl_grupos_sec">Grupos Secundários (separados por vírgula, opcional)</label>
+            <input type="text" class="form-input usr-input-novo-grupos" placeholder="Ex: www-data,docker" />
+          </div>
+
+          <div class="form-group usr-check-linha">
+            <input type="checkbox" id="usr-novo-sudo-chk" class="usr-check-novo-sudo" />
+            <label for="usr-novo-sudo-chk" class="form-label" data-i18n="usr.chk_sudo_novo">Conceder privilégios de Administrador (grupo sudo)</label>
+          </div>
+
+          <p class="usr-modal-novo-erro texto-erro oculto"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn usr-fechar-modal-novo" data-i18n="usr.btn_cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-primary usr-btn-criar" data-i18n="usr.btn_criar_usr">Criar Usuário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Editar Usuário (Shell, Grupos Associados com Desassociar, Adicionar Grupo e Sudo) -->
+  <div class="modal-backdrop usr-modal-editar oculto">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title"><span data-i18n="usr.modal_edit_titulo">Editar Usuário:</span> <span class="usr-edit-nome-titulo"></span></h3>
+        <button type="button" class="btn btn-sm usr-fechar-modal-editar" title="Fechar" data-i18n-title="usr.tip_fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" class="usr-edit-nome" />
+
+        <form class="usr-form-editar">
+          <div class="usr-grid-2">
+            <div class="form-group">
+              <label class="form-label" data-i18n="usr.lbl_shell">Shell de Login</label>
+              <select class="form-select usr-select-edit-shell">
+                <option value="/bin/bash">/bin/bash</option>
+                <option value="/bin/sh">/bin/sh</option>
+                <option value="/usr/sbin/nologin">/usr/sbin/nologin</option>
+              </select>
+            </div>
+
+            <div class="form-group usr-check-linha usr-check-alinhado">
+              <input type="checkbox" id="usr-edit-sudo-chk" class="usr-check-edit-sudo" />
+              <label for="usr-edit-sudo-chk" class="form-label" data-i18n="usr.chk_sudo_edit">Privilégios de Administrador (sudo)</label>
+            </div>
+          </div>
+
+          <div class="usr-edit-shell-acoes">
+            <button type="submit" class="btn btn-sm btn-primary usr-btn-salvar-edit">
+              <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="usr.btn_salvar_shell">Salvar Shell &amp; Sudo</span>
+            </button>
+          </div>
+        </form>
+
+        <hr class="usr-divisor" />
+
+        <h4 class="usr-subtitulo" data-i18n="usr.sub_grupos_assoc">Grupos Associados ao Usuário</h4>
+
+        <table class="usr-tabela-gassoc">
+          <thead>
+            <tr>
+              <th class="col-gassoc-nome" data-i18n="usr.col_grupo">Grupo</th>
+              <th class="col-gassoc-tipo" data-i18n="usr.col_vinculo">Vínculo</th>
+              <th class="col-gassoc-acoes" data-i18n="usr.col_acao">Ação</th>
+            </tr>
+          </thead>
+          <tbody class="usr-lista-gassoc"></tbody>
+        </table>
+
+        <form class="usr-form-assoc-grupo">
+          <div class="usr-linha-assoc">
+            <select class="form-select usr-select-grupo-disponivel" required></select>
+            <button type="submit" class="btn btn-sm btn-primary usr-btn-associar-grupo">
+              <i class="fa-solid fa-plus"></i> <span data-i18n="usr.btn_associar_grp">Associar ao Grupo</span>
+            </button>
+          </div>
+        </form>
+
+        <p class="usr-modal-edit-msg oculto"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn usr-fechar-modal-editar" data-i18n="usr.btn_fechar">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Gerenciar Grupos do Sistema -->
+  <div class="modal-backdrop usr-modal-grupos oculto">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="usr.modal_grupos_titulo">Gerenciar Grupos Linux</h3>
+        <button type="button" class="btn btn-sm usr-fechar-modal-grupos" title="Fechar" data-i18n-title="usr.tip_fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="usr-form-novo-grupo">
+          <div class="usr-linha-novo-grupo">
+            <input type="text" class="form-input usr-input-grupo-nome" placeholder="Nome do novo grupo (ex: desenvolvedores)" required />
+            <input type="number" min="100" max="60000" class="form-input usr-input-grupo-gid" placeholder="GID (opcional)" data-i18n-placeholder="usr.ph_gid" />
+            <button type="submit" class="btn btn-sm btn-primary usr-btn-criar-grupo">
+              <i class="fa-solid fa-plus"></i> <span data-i18n="usr.btn_criar_grupo">Criar Grupo</span>
+            </button>
+          </div>
+        </form>
+
+        <table class="usr-tabela-grupos">
+          <thead>
+            <tr>
+              <th class="col-grp-nome" data-i18n="usr.col_grupo">Grupo</th>
+              <th class="col-grp-gid">GID</th>
+              <th class="col-grp-membros" data-i18n="usr.col_membros">Membros</th>
+              <th class="col-grp-acoes" data-i18n="usr.col_acao">Ação</th>
+            </tr>
+          </thead>
+          <tbody class="usr-lista-grupos"></tbody>
+        </table>
+
+        <p class="usr-grupos-vazio texto-muted oculto" data-i18n="usr.grupos_vazio">Nenhum grupo personalizado encontrado.</p>
+        <p class="usr-modal-grupos-msg oculto"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn usr-fechar-modal-grupos" data-i18n="usr.btn_fechar">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Alterar Senha -->
+  <div class="modal-backdrop usr-modal-senha oculto">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title"><span data-i18n="usr.modal_senha_titulo">Alterar Senha:</span> <span class="usr-senha-nome-titulo"></span></h3>
+        <button type="button" class="btn btn-sm usr-fechar-modal-senha" title="Fechar" data-i18n-title="usr.tip_fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="usr-form-senha">
+        <div class="modal-body">
+          <input type="hidden" class="usr-senha-nome" />
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="usr.lbl_nova_senha">Nova Senha</label>
+            <input type="password" class="form-input usr-input-nova-senha" placeholder="Mínimo 4 caracteres" data-i18n-placeholder="usr.ph_senha" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="usr.lbl_confirma_senha">Confirmar Nova Senha</label>
+            <input type="password" class="form-input usr-input-confirma-senha" placeholder="Repita a nova senha" data-i18n-placeholder="usr.ph_confirma_senha" data-i18n-placeholder="usr.ph_confirma_senha" required />
+          </div>
+
+          <p class="usr-modal-senha-erro texto-erro oculto"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn usr-fechar-modal-senha" data-i18n="usr.btn_cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-primary usr-btn-salvar-senha" data-i18n="usr.btn_atualizar_senha">Atualizar Senha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</article>

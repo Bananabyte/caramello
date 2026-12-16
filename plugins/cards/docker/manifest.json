@@ -1,0 +1,20 @@
+{
+  "id": "docker",
+  "nome": "Containers Docker",
+  "descricao": "Gerenciamento de containers Docker, stacks Docker Compose com templates prontos, logs e limpeza.",
+  "icone": "fa-brands fa-docker",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 55,
+  "scripts": [
+    "listar.sh",
+    "acao.sh",
+    "logs.sh",
+    "prune.sh",
+    "salvar_stack.sh",
+    "acao_stack.sh"
+  ],
+  "dependencias": [
+    "docker"
+  ]
+}

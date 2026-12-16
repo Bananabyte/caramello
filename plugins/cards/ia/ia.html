@@ -1,0 +1,195 @@
+<article class="card card-ia">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-robot"></i>
+      <span data-i18n="ia.titulo">IA Local (Ollama & Llama.cpp)</span>
+    </div>
+    <button type="button" class="btn btn-sm ia-btn-atualizar" title="Atualizar status e modelos" data-i18n-title="ia.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <div class="ia-conteudo">
+      <!-- Barra de Hardware & Rede -->
+      <div class="ia-resumo">
+        <span class="badge badge-muted ia-badge-gpu" data-i18n="ia.gpu_detectando">Detectando GPU...</span>
+        <span class="badge badge-muted ia-badge-rede" title="Endereço de escuta do Ollama" data-i18n-title="ia.tip_badge_rede" data-i18n="ia.rede_verificando">Rede: verificando...</span>
+      </div>
+
+      <!-- Motores de Inferência -->
+      <div class="ia-subtitulo" data-i18n="ia.sub_motores">Motores Instalados</div>
+      <div class="ia-motores">
+        <!-- Ollama -->
+        <div class="ia-motor-item">
+          <div class="ia-motor-info">
+            <span class="ia-dot ia-dot-ollama"></span>
+            <div>
+              <div class="ia-motor-nome">Ollama <span class="texto-muted ia-ollama-ver"></span></div>
+              <div class="ia-motor-sub texto-muted ia-ollama-status" data-i18n="ia.verificando">Verificando...</div>
+            </div>
+          </div>
+          <div class="ia-grupo-btns">
+            <button type="button" class="btn btn-sm btn-primary ia-btn-instalar-ollama oculto" title="Instalar Ollama oficial" data-i18n-title="ia.tip_inst_ollama">
+              <i class="fa-solid fa-download"></i> <span data-i18n="ia.btn_instalar">Instalar</span>
+            </button>
+            <button type="button" class="btn btn-sm ia-btn-start-ollama oculto" title="Iniciar serviço Ollama" data-i18n-title="ia.tip_start_ollama">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <button type="button" class="btn btn-sm ia-btn-restart-ollama oculto" title="Reiniciar serviço Ollama" data-i18n-title="ia.tip_restart_ollama">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+            <button type="button" class="btn btn-sm ia-btn-stop-ollama oculto" title="Parar serviço Ollama" data-i18n-title="ia.tip_stop_ollama">
+              <i class="fa-solid fa-stop"></i>
+            </button>
+            <button type="button" class="btn btn-sm ia-btn-rede-ollama oculto" title="Configurar acesso na rede (OLLAMA_HOST)" data-i18n-title="ia.tip_rede_ollama">
+              <i class="fa-solid fa-network-wired"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-danger ia-btn-desinstalar-ollama oculto" title="Desinstalar Ollama" data-i18n-title="ia.tip_desinst_ollama">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Llama.cpp -->
+        <div class="ia-motor-item">
+          <div class="ia-motor-info">
+            <span class="ia-dot ia-dot-llama"></span>
+            <div>
+              <div class="ia-motor-nome">Llama.cpp <span class="texto-muted ia-llama-ver"></span></div>
+              <div class="ia-motor-sub texto-muted ia-llama-status" data-i18n="ia.verificando">Verificando...</div>
+            </div>
+          </div>
+          <div class="ia-grupo-btns">
+            <button type="button" class="btn btn-sm btn-primary ia-btn-instalar-llama oculto" title="Compilar e instalar Llama.cpp" data-i18n-title="ia.tip_inst_llama">
+              <i class="fa-solid fa-download"></i> <span data-i18n="ia.btn_instalar">Instalar</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-danger ia-btn-desinstalar-llama oculto" title="Remover Llama.cpp" data-i18n-title="ia.tip_desinst_llama">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modelos Locais (Ollama) -->
+      <div class="ia-subtitulo ia-subtitulo-modelos" data-i18n="ia.sub_modelos">Modelos Locais (Ollama)</div>
+      <div class="ia-tabela-wrap">
+        <table class="ia-tabela">
+          <thead>
+            <tr>
+              <th class="col-mod-nome" data-i18n="ia.col_modelo">Modelo</th>
+              <th class="col-mod-tam" data-i18n="ia.col_tamanho">Tamanho</th>
+              <th class="col-mod-data" data-i18n="ia.col_modificado">Modificado</th>
+              <th class="col-mod-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="ia-lista-modelos"></tbody>
+        </table>
+      </div>
+      <p class="ia-vazio-modelos texto-muted oculto" data-i18n="ia.vazio_modelos">Nenhum modelo baixado no Ollama.</p>
+
+      <!-- Rodapé alinhado no canto inferior direito -->
+      <footer class="ia-card-rodape">
+        <div class="ia-rodape-acoes">
+          <button type="button" class="btn btn-sm ia-btn-abrir-rede" title="Configurar acesso na rede (OLLAMA_HOST)" data-i18n-title="ia.tip_rede_ollama">
+            <i class="fa-solid fa-network-wired"></i> <span data-i18n="ia.btn_rede">Rede</span>
+          </button>
+          <button type="button" class="btn btn-sm ia-btn-baixar-modelo" title="Baixar novo modelo LLM" data-i18n-title="ia.tip_baixar_modelo">
+            <i class="fa-solid fa-plus"></i> <span data-i18n="ia.btn_modelo">Modelo</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Baixar Modelo -->
+  <div class="modal-backdrop ia-modal-modelo oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title" data-i18n="ia.modal_pull_titulo">Baixar Modelo no Ollama</h3>
+        <button type="button" class="btn btn-sm ia-btn-fechar-modelo">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="ia-inp-modelo" data-i18n="ia.lbl_nome_modelo">Nome / Tag do Modelo (ex: qwen2.5:7b, llama3.1:8b, gemma3:4b)</label>
+          <input type="text" id="ia-inp-modelo" class="form-input ia-inp-modelo" placeholder="qwen2.5:7b">
+        </div>
+
+        <div class="ia-presets-box">
+          <span class="form-label" data-i18n="ia.sugestoes_pop">Sugestões Populares (clique para preencher):</span>
+          <div class="ia-presets-lista">
+            <button type="button" class="btn btn-sm ia-preset-btn" data-modelo="qwen3:4b" data-i18n="ia.chip_qwen_leve">qwen3:4b (Leve)</button>
+            <button type="button" class="btn btn-sm ia-preset-btn" data-modelo="qwen2.5:7b">qwen2.5:7b</button>
+            <button type="button" class="btn btn-sm ia-preset-btn" data-modelo="qwen2.5-coder:7b">qwen2.5-coder:7b</button>
+            <button type="button" class="btn btn-sm ia-preset-btn" data-modelo="llama3.1:8b">llama3.1:8b</button>
+            <button type="button" class="btn btn-sm ia-preset-btn" data-modelo="gemma3:4b">gemma3:4b</button>
+            <button type="button" class="btn btn-sm ia-preset-btn" data-modelo="deepseek-r1:7b">deepseek-r1:7b</button>
+          </div>
+        </div>
+        <p class="texto-muted ia-ajuda-pull" data-i18n="ia.ajuda_pull">O download será aberto no Terminal Web para você acompanhar a barra de progresso em tempo real.</p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm ia-btn-fechar-modelo-rodape" data-i18n="ia.btn_cancelar">Cancelar</button>
+        <button type="button" class="btn btn-sm btn-primary ia-btn-confirmar-pull">
+          <i class="fa-solid fa-download"></i> <span data-i18n="ia.btn_baixar_modelo">Baixar Modelo</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Configuração de Rede (OLLAMA_HOST) -->
+  <div class="modal-backdrop ia-modal-rede oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title" data-i18n="ia.modal_rede_titulo">Acesso de Rede do Ollama (OLLAMA_HOST)</h3>
+        <button type="button" class="btn btn-sm ia-btn-fechar-rede">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="ia-sel-host" data-i18n="ia.lbl_modo_escuta">Modo de Escuta</label>
+          <select id="ia-sel-host" class="form-select ia-sel-host">
+            <option value="127.0.0.1" data-i18n="ia.opt_local">Apenas Local (127.0.0.1 — mais seguro)</option>
+            <option value="0.0.0.0" data-i18n="ia.opt_rede_toda">Toda a Rede (0.0.0.0 — acesso externo / AnythingLLM / Open WebUI)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ia-inp-porta" data-i18n="ia.lbl_porta_escuta">Porta de Escuta</label>
+          <input type="number" id="ia-inp-porta" class="form-input ia-inp-porta" min="1024" max="65535" value="11434">
+        </div>
+
+        <p class="texto-muted ia-ajuda-pull" data-i18n="ia.ajuda_rede">Esta configuração cria /etc/systemd/system/ollama.service.d/override.conf e reinicia o serviço Ollama automaticamente.</p>
+        <p class="ia-rede-erro texto-erro oculto"></p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm ia-btn-fechar-rede-rodape" data-i18n="ia.btn_cancelar">Cancelar</button>
+        <button type="button" class="btn btn-sm btn-primary ia-btn-salvar-rede">
+          <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="ia.btn_aplicar_reiniciar">Aplicar e Reiniciar</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Template Linha Modelo -->
+  <template class="tpl-ia-modelo">
+    <tr>
+      <td class="col-mod-nome ia-cel-modelo"></td>
+      <td class="col-mod-tam ia-cel-tamanho"></td>
+      <td class="col-mod-data ia-cel-data"></td>
+      <td class="col-mod-acoes">
+        <div class="ia-grupo-btns">
+          <button type="button" class="btn btn-sm ia-btn-chat" title="Testar chat no Terminal Web" data-i18n-title="ia.tip_chat">
+            <i class="fa-solid fa-terminal"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-danger ia-btn-rm-modelo" title="Remover modelo" data-i18n-title="ia.tip_rm_modelo">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</article>

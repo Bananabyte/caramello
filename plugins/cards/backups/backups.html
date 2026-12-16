@@ -1,0 +1,223 @@
+<article class="card card-backups">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-box-archive"></i>
+      <span data-i18n="bk.titulo">Backups & Agendamento</span>
+    </div>
+    <button type="button" class="btn btn-sm bk-btn-atualizar" title="Atualizar lista" data-i18n-title="bk.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <div class="bk-conteudo">
+      <div class="bk-resumo">
+        <span class="badge badge-success bk-cont-rotinas">0 rotinas</span>
+        <span class="badge badge-muted bk-cont-arquivos">0 arquivos salvos</span>
+        <span class="badge badge-muted bk-cont-tamanho">0 B</span>
+        <span class="badge badge-muted bk-badge-rclone" data-i18n="bk.rclone_verificando">rclone: verificando...</span>
+      </div>
+
+      <div class="bk-subtitulo" data-i18n="bk.sub_rotinas">Rotinas Programadas</div>
+      <div class="bk-tabela-wrap">
+        <table class="bk-tabela">
+          <thead>
+            <tr>
+              <th class="col-st"></th>
+              <th class="col-nome" data-i18n="bk.col_rotina">Rotina</th>
+              <th class="col-origem" data-i18n="bk.col_origem">Conteúdo / Destino</th>
+              <th class="col-agenda" data-i18n="bk.col_agenda">Agendamento</th>
+              <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="bk-lista-rotinas"></tbody>
+        </table>
+      </div>
+      <p class="bk-vazio-rotinas texto-muted oculto" data-i18n="bk.vazio_rotinas">Nenhuma rotina de backup configurada. Clique em "+ Nova Rotina" para começar.</p>
+
+      <div class="bk-subtitulo bk-subtitulo-arquivos" data-i18n="bk.sub_historico">Histórico de Backups Locais</div>
+      <div class="bk-tabela-wrap">
+        <table class="bk-tabela">
+          <thead>
+            <tr>
+              <th class="col-arq-nome" data-i18n="bk.col_arquivo">Arquivo (.tar.gz)</th>
+              <th class="col-arq-data" data-i18n="bk.col_data">Data</th>
+              <th class="col-arq-tam" data-i18n="bk.col_tamanho">Tamanho</th>
+              <th class="col-arq-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="bk-lista-arquivos"></tbody>
+        </table>
+      </div>
+      <p class="bk-vazio-arquivos texto-muted oculto" data-i18n="bk.vazio_arquivos">Nenhum arquivo de backup gerado ainda.</p>
+
+      <footer class="bk-card-rodape">
+        <div class="bk-rodape-acoes">
+          <button type="button" class="btn btn-sm bk-btn-nova-rotina" title="Criar nova rotina de backup" data-i18n-title="bk.tip_nova_rotina">
+            <i class="fa-solid fa-plus"></i> <span data-i18n="bk.btn_nova_rotina">Nova Rotina</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Criar / Editar Rotina -->
+  <div class="modal-backdrop bk-modal-rotina oculto">
+    <div class="modal-box modal-lg">
+      <header class="modal-header">
+        <h3 class="modal-title bk-modal-titulo" data-i18n="bk.modal_nova">Nova Rotina de Backup</h3>
+        <button type="button" class="btn btn-sm bk-btn-fechar-modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="bk-grid-form">
+          <div class="form-group">
+            <label class="form-label" for="bk-inp-nome" data-i18n="bk.lbl_nome">Nome da Rotina (ex: sites-e-bancos)</label>
+            <input type="text" id="bk-inp-nome" class="form-input bk-inp-nome" placeholder="ex: backup-diario" data-i18n-placeholder="bk.ph_nome">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bk-inp-destino" data-i18n="bk.lbl_destino">Pasta Local de Destino (onde salvar os .tar.gz)</label>
+            <input type="text" id="bk-inp-destino" class="form-input bk-inp-destino" value="/var/backups/meu-painel">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bk-inp-caminhos" data-i18n="bk.lbl_caminhos">Pastas e Arquivos para Backup (um caminho por linha)</label>
+          <textarea id="bk-inp-caminhos" class="form-input bk-textarea" rows="3" placeholder="/var/www&#10;/etc/nginx&#10;/home/usuario/projetos"></textarea>
+        </div>
+
+        <div class="bk-bancos-box">
+          <span class="form-label" data-i18n="bk.lbl_dumps">Incluir Dump Automático de Bancos de Dados (opcional):</span>
+          <div class="bk-checks">
+            <label class="bk-check-item">
+              <input type="checkbox" class="bk-chk-mysql"> <span data-i18n="bk.chk_mysql">MariaDB / MySQL (todos os bancos)</span>
+            </label>
+            <label class="bk-check-item">
+              <input type="checkbox" class="bk-chk-pg"> <span data-i18n="bk.chk_pg">PostgreSQL (todos os bancos)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Cópia Remota / Nuvem via rclone -->
+        <div class="bk-nuvem-box">
+          <div class="bk-nuvem-topo">
+            <span class="form-label" data-i18n="bk.lbl_rclone">Cópia Remota / Nuvem via rclone (opcional):</span>
+            <button type="button" class="btn btn-sm bk-btn-config-rclone" title="Abrir configuração interativa do rclone no Terminal Web" data-i18n-title="bk.tip_rclone">
+              <i class="fa-solid fa-cloud"></i> <span data-i18n="bk.btn_rclone">Configurar / Instalar rclone</span>
+            </button>
+          </div>
+          <p class="bk-ajuda-nuvem texto-muted" data-i18n="bk.ajuda_rclone">Se você já configurou um remoto no rclone (ex: Google Drive, OneDrive, S3), escolha-o abaixo para enviar uma cópia automática após gerar o arquivo local.</p>
+          <div class="bk-grid-form">
+            <div class="form-group">
+              <label class="form-label" for="bk-sel-remote" data-i18n="bk.lbl_remoto">Remoto Configurado</label>
+              <select id="bk-sel-remote" class="form-select bk-sel-remote">
+                <option value="" data-i18n="bk.opt_sem_nuvem">Não enviar para nuvem (apenas local)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bk-inp-remote-pasta" data-i18n="bk.lbl_pasta_nuvem">Pasta na Nuvem</label>
+              <input type="text" id="bk-inp-remote-pasta" class="form-input bk-inp-remote-pasta" value="Backup_Servidor" placeholder="ex: Backup_Servidor/diario">
+            </div>
+          </div>
+        </div>
+
+        <div class="bk-grid-form">
+          <div class="form-group">
+            <label class="form-label" for="bk-sel-agenda" data-i18n="bk.lbl_freq">Frequência de Agendamento (Cron)</label>
+            <select id="bk-sel-agenda" class="form-select bk-sel-agenda">
+              <option value="manual" data-i18n="bk.opt_ag_manual">Somente Manual (sem agendamento)</option>
+              <option value="0 3 * * *" data-i18n="bk.opt_ag_diario">Todo dia às 03:00</option>
+              <option value="0 */6 * * *" data-i18n="bk.opt_ag_6h">A cada 6 horas</option>
+              <option value="0 2 * * 0" data-i18n="bk.opt_ag_semanal">Semanal (Domingo às 02:00)</option>
+              <option value="0 4 1 * *" data-i18n="bk.opt_ag_mensal">Mensal (Dia 1 às 04:00)</option>
+              <option value="custom" data-i18n="bk.opt_ag_custom">Personalizado (Expressão Cron)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bk-inp-retencao" data-i18n="bk.lbl_retencao">Retenção Local (manter últimos N arquivos)</label>
+            <input type="number" id="bk-inp-retencao" class="form-input bk-inp-retencao" min="1" max="100" value="7">
+          </div>
+        </div>
+
+        <div class="form-group bk-grupo-cron-custom oculto">
+          <label class="form-label" for="bk-inp-cron" data-i18n="bk.lbl_cron_custom">Expressão Cron (minuto hora dia mês semana)</label>
+          <input type="text" id="bk-inp-cron" class="form-input bk-inp-cron" placeholder="0 3 * * *">
+        </div>
+
+        <p class="bk-modal-feedback texto-erro oculto"></p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm bk-btn-fechar-rodape" data-i18n="bk.btn_cancelar">Cancelar</button>
+        <button type="button" class="btn btn-sm btn-primary bk-btn-salvar">
+          <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="bk.btn_salvar">Salvar Rotina</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Log de Execução -->
+  <div class="modal-backdrop bk-modal-log oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title" data-i18n="bk.modal_log_titulo">Resultado da Execução do Backup</h3>
+        <button type="button" class="btn btn-sm bk-btn-fechar-log">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <pre class="bk-log-saida"></pre>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm btn-primary bk-btn-fechar-log-rodape" data-i18n="bk.btn_fechar">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Template Linha Rotina -->
+  <template class="tpl-bk-rotina">
+    <tr>
+      <td class="col-st"><span class="bk-dot"></span></td>
+      <td class="col-nome bk-rot-nome"></td>
+      <td class="col-origem bk-rot-origem"></td>
+      <td class="col-agenda bk-rot-agenda"></td>
+      <td class="col-acoes">
+        <div class="bk-grupo-btns">
+          <button type="button" class="btn btn-sm btn-primary bk-btn-rodar-agora" title="Executar Backup Agora" data-i18n-title="bk.tip_rodar">
+            <i class="fa-solid fa-play"></i>
+          </button>
+          <button type="button" class="btn btn-sm bk-btn-editar" title="Editar Rotina" data-i18n-title="bk.tip_editar">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+          <button type="button" class="btn btn-sm bk-btn-pausar" title="Ativar/Pausar Agendamento" data-i18n-title="bk.tip_pausar">
+            <i class="fa-solid fa-clock"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-danger bk-btn-excluir" title="Excluir Rotina" data-i18n-title="bk.tip_excluir">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Template Linha Arquivo -->
+  <template class="tpl-bk-arquivo">
+    <tr>
+      <td class="col-arq-nome bk-arq-nome"></td>
+      <td class="col-arq-data bk-arq-data"></td>
+      <td class="col-arq-tam bk-arq-tam"></td>
+      <td class="col-arq-acoes">
+        <div class="bk-grupo-btns">
+          <button type="button" class="btn btn-sm bk-btn-restaurar" title="Abrir comando de restauração no Terminal Web" data-i18n-title="bk.tip_restaurar">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-danger bk-btn-del-arq" title="Apagar arquivo de backup" data-i18n-title="bk.tip_del_arq">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</article>

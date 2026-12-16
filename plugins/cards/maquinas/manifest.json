@@ -1,0 +1,16 @@
+{
+  "id": "maquinas",
+  "nome": "Máquinas na Rede",
+  "descricao": "Descoberta de dispositivos e servidores na rede local via ARP Scan, com detecção de fabricante, status online e ping rápido.",
+  "icone": "fa-solid fa-computer",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 30,
+  "scripts": [
+    "listar.sh",
+    "pingar.sh"
+  ],
+  "dependencias": [
+    "arp-scan"
+  ]
+}

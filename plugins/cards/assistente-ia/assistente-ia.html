@@ -1,0 +1,83 @@
+<article class="card card-assistente-ia">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-robot"></i>
+      <div>
+        <span data-i18n="ai.titulo">Assistente IA</span>
+        <div class="ai-subtitulo-header">
+          <span class="ai-provedor-atual">Ollama Local (qwen2.5:1.5b)</span>
+        </div>
+      </div>
+    </div>
+    <div class="ai-acoes-header">
+      <button type="button" class="btn btn-sm btn-ghost ai-btn-limpar" title="Limpar conversa" data-i18n-title="ai.tip_limpar">
+        <i class="fa-solid fa-eraser"></i>
+      </button>
+      <button type="button" class="btn btn-sm btn-ghost ai-btn-config" title="Configurar provedor de IA" data-i18n-title="ai.tip_config">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="card-body ai-corpo">
+    <div class="ai-mensagens" aria-live="polite">
+      <div class="ai-msg ai-msg-bot">
+        <div class="ai-msg-conteudo" data-i18n="ai.boas_vindas">Olá! Sou o assistente integrado do Caramello. Pergunte como realizar tarefas nos cards da interface ou peça comandos Linux para o seu servidor Debian.</div>
+      </div>
+    </div>
+
+    <div class="ai-sugestoes">
+      <button type="button" class="ai-chip" data-pergunta-key="ai.chip_fw_perg" data-pergunta="Como crio uma regra no card Firewall para liberar a porta 8080 apenas para a rede local 192.168.1.0/24?" data-i18n="ai.chip_fw_lbl">Liberar porta local</button>
+      <button type="button" class="ai-chip" data-pergunta-key="ai.chip_disco_perg" data-pergunta="Como monto uma particao permanentemente no boot usando o card Discos & Particoes?" data-i18n="ai.chip_disco_lbl">Montar disco no boot</button>
+      <button type="button" class="ai-chip" data-pergunta-key="ai.chip_caminhos_perg" data-pergunta="Onde ficam salvos os logs de auditoria e certificados TLS do Meu Painel?" data-i18n="ai.chip_caminhos_lbl">Caminhos do sistema</button>
+    </div>
+
+    <form class="ai-form-chat">
+      <input type="text" class="form-input ai-input-pergunta" placeholder="Ex: Como criar uma regra no Firewall..." data-i18n-placeholder="ai.ph_pergunta" required autocomplete="off">
+      <button type="submit" class="btn btn-primary ai-btn-enviar" title="Enviar pergunta" data-i18n-title="ai.tip_enviar">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <div class="modal-overlay ai-modal-config oculto">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 data-i18n="ai.modal_titulo">Configurar Assistente IA</h3>
+        <button type="button" class="btn btn-sm btn-ghost ai-fechar-config">&times;</button>
+      </div>
+      <form class="modal-body ai-form-config">
+        <div class="form-group">
+          <label data-i18n="ai.lbl_provedor">Provedor de IA</label>
+          <select class="form-select ai-select-provedor">
+            <option value="ollama" data-i18n="ai.opt_ollama">Ollama Local (100% Gratuito / Offline)</option>
+            <option value="gemini" data-i18n="ai.opt_gemini">Google Gemini API (Tier Gratuito AI Studio)</option>
+            <option value="openai_compat" data-i18n="ai.opt_openai">OpenAI / DeepSeek / Groq (Compatível)</option>
+          </select>
+        </div>
+
+        <div class="form-group ai-grupo-endpoint">
+          <label data-i18n="ai.lbl_endpoint">URL do Endpoint API</label>
+          <input type="text" class="form-input ai-input-endpoint" placeholder="http://127.0.0.1:11434">
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="ai.lbl_modelo">Nome do Modelo</label>
+          <input type="text" class="form-input ai-input-modelo" placeholder="qwen2.5:1.5b" required>
+        </div>
+
+        <div class="form-group ai-grupo-apikey oculto">
+          <label data-i18n="ai.lbl_apikey">Chave de API (API Key)</label>
+          <input type="password" class="form-input ai-input-apikey" placeholder="Cole sua API Key aqui" data-i18n-placeholder="ai.ph_apikey" autocomplete="off">
+        </div>
+
+        <div class="ai-config-dica texto-muted" data-i18n="ai.dica_modal">O manual completo da interface do Caramello é injetado automaticamente em todas as consultas. Na primeira consulta via Ollama em CPU, o carregamento do modelo pode levar até 60–90 segundos.</div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary ai-fechar-config" data-i18n="ai.btn_cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-primary" data-i18n="ai.btn_salvar">Salvar Configuração</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</article>

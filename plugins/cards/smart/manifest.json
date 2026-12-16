@@ -1,0 +1,17 @@
+{
+  "id": "smart",
+  "nome": "Saúde dos Discos (S.M.A.R.T.)",
+  "descricao": "Monitoramento de saúde S.M.A.R.T., temperatura, horas de uso, atributos detalhados e autoteste de discos.",
+  "icone": "fa-solid fa-heart-pulse",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 52,
+  "scripts": [
+    "listar.sh",
+    "detalhes.sh",
+    "teste.sh"
+  ],
+  "dependencias": [
+    "smartctl"
+  ]
+}

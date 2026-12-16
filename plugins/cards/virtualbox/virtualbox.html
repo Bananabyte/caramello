@@ -1,0 +1,264 @@
+<article class="card card-virtualbox">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-cubes"></i>
+      <span data-i18n="vb.titulo">VirtualBox (VMs)</span>
+    </div>
+    <button type="button" class="btn btn-sm vb-btn-atualizar" title="Atualizar VMs" data-i18n-title="vb.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <div class="vb-banner-dep oculto">
+      <p class="texto-erro vb-msg-dep"></p>
+      <div class="vb-dep-acoes">
+        <button type="button" class="btn btn-sm btn-primary vb-btn-instalar-dep">
+          <i class="fa-solid fa-download"></i> <span data-i18n="vb.instalar_dep">Instalar VirtualBox</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="vb-conteudo">
+      <div class="vb-resumo">
+        <span class="badge badge-success vb-cont-ativas">0 ativas</span>
+        <span class="badge badge-muted vb-cont-paradas">0 desligadas</span>
+        <span class="texto-muted vb-usuario-info"></span>
+      </div>
+
+      <div class="vb-tabela-wrap">
+        <table class="vb-tabela">
+          <thead>
+            <tr>
+              <th class="col-status"></th>
+              <th class="col-nome" data-i18n="vb.col_vm">VM / Sistema</th>
+              <th class="col-hw" data-i18n="vb.col_hw">vCPU / RAM</th>
+              <th class="col-rede" data-i18n="vb.col_rede">Rede</th>
+              <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="vb-lista"></tbody>
+        </table>
+      </div>
+      <p class="vb-vazio texto-muted oculto" data-i18n="vb.vazio">Nenhuma VM encontrada para este usuário.</p>
+
+      <div class="vb-card-rodape">
+        <select class="form-select vb-select-usuario oculto" title="Usuário proprietário das VMs" data-i18n-title="vb.tip_usuario"></select>
+        <button type="button" class="btn btn-sm vb-btn-nova-vm">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="vb.btn_nova_vm">Nova VM</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Criar Nova VM -->
+  <div class="modal-backdrop vb-modal-criar oculto">
+    <div class="modal-box modal-lg">
+      <header class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-plus"></i> <span data-i18n="vb.modal_criar_titulo">Criar Nova Máquina Virtual</span></h3>
+        <button type="button" class="btn btn-sm vb-fechar-criar"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="modal-body">
+        <form class="vb-form-criar">
+          <div class="vb-grid-2">
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_nome">Nome da VM</label>
+              <input type="text" class="form-input vb-criar-nome" placeholder="ex: Debian13-Server" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_ostype">Tipo de Sistema Operacional</label>
+              <select class="form-select vb-criar-ostype">
+                <option value="Debian_64">Debian (64-bit)</option>
+                <option value="Ubuntu_64">Ubuntu (64-bit)</option>
+                <option value="Linux_64" data-i18n="vb.opt_os_outro_linux">Outro Linux (64-bit)</option>
+                <option value="Windows11_64">Windows 11 (64-bit)</option>
+                <option value="Windows10_64">Windows 10 (64-bit)</option>
+                <option value="Windows2022_64">Windows Server 2022 (64-bit)</option>
+                <option value="Other_64" data-i18n="vb.opt_os_outro">Outro (64-bit)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="vb-grid-3">
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_cpus">Núcleos de CPU (vCPU)</label>
+              <input type="number" class="form-input vb-criar-cpus" min="1" max="64" value="2" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_ram">Memória RAM (MB)</label>
+              <input type="number" class="form-input vb-criar-ram" min="256" max="262144" step="256" value="2048" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_disco">Disco Virtual VDI (GB)</label>
+              <input type="number" class="form-input vb-criar-disco" min="4" max="4096" value="25" required>
+            </div>
+          </div>
+
+          <div class="vb-grid-2">
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_rede">Modo de Rede</label>
+              <select class="form-select vb-criar-rede">
+                <option value="bridged" data-i18n="vb.opt_rede_bridge_desc">Placa em Modo Bridge (IP na rede local)</option>
+                <option value="nat" data-i18n="vb.opt_rede_nat_desc">NAT (Internet compartilhada)</option>
+                <option value="hostonly" data-i18n="vb.opt_rede_hostonly_desc">Host-Only (Rede interna)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_iface">Interface Física (Bridge)</label>
+              <select class="form-select vb-criar-iface"></select>
+            </div>
+          </div>
+
+          <div class="vb-grid-2">
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_iso_inst">Imagem ISO de Instalação (opcional)</label>
+              <input type="text" class="form-input vb-criar-iso" placeholder="/home/bananabyte/isos/debian.iso">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_vrde_criar">Porta VRDE / Acesso Remoto (0 = desativar)</label>
+              <input type="number" class="form-input vb-criar-vrde" min="0" max="65535" value="3389">
+            </div>
+          </div>
+
+          <p class="vb-criar-erro texto-erro oculto"></p>
+
+          <div class="vb-modal-acoes-dir">
+            <button type="button" class="btn btn-sm vb-fechar-criar" data-i18n="vb.btn_cancelar">Cancelar</button>
+            <button type="submit" class="btn btn-sm btn-primary vb-btn-submit-criar">
+              <i class="fa-solid fa-check"></i> <span data-i18n="vb.btn_criar_vm">Criar Máquina Virtual</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Configurar VM (Hardware, Snapshots, USB) -->
+  <div class="modal-backdrop vb-modal-config oculto">
+    <div class="modal-box modal-lg">
+      <header class="modal-header">
+        <h3 class="modal-title vb-cfg-titulo" data-i18n="vb.modal_cfg_titulo">Configurar VM</h3>
+        <button type="button" class="btn btn-sm vb-fechar-config"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="modal-body">
+        <div class="vb-tabs">
+          <button type="button" class="btn btn-sm vb-tab active" data-vb-tab="hardware">
+            <i class="fa-solid fa-sliders"></i> Hardware, Rede &amp; ISO
+          </button>
+          <button type="button" class="btn btn-sm vb-tab" data-vb-tab="snapshots">
+            <i class="fa-solid fa-camera"></i> Snapshots
+          </button>
+          <button type="button" class="btn btn-sm vb-tab" data-vb-tab="usb">
+            <i class="fa-brands fa-usb"></i> Dispositivos USB
+          </button>
+        </div>
+
+        <!-- Aba 1: Hardware, Rede e ISO -->
+        <div class="vb-painel" data-vb-painel="hardware">
+          <p class="texto-muted vb-aviso-ligada oculto" data-i18n="vb.aviso_ligada">Nota: Para alterar CPU, RAM ou modo de rede, desligue a VM antes. A troca de ISO funciona com a VM ligada ou desligada.</p>
+          <form class="vb-form-cfg">
+            <div class="vb-grid-3">
+              <div class="form-group">
+                <label class="form-label" data-i18n="vb.lbl_vcpus">vCPUs</label>
+                <input type="number" class="form-input vb-cfg-cpus" min="1" max="64" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="vb.lbl_ram">Memória RAM (MB)</label>
+                <input type="number" class="form-input vb-cfg-ram" min="256" max="262144" step="128" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="vb.lbl_vrde_cfg">Porta VRDE (0 = off)</label>
+                <input type="number" class="form-input vb-cfg-vrde" min="0" max="65535" value="0">
+              </div>
+            </div>
+
+            <div class="vb-grid-2">
+              <div class="form-group">
+                <label class="form-label" data-i18n="vb.lbl_rede">Modo de Rede</label>
+                <select class="form-select vb-cfg-rede">
+                  <option value="bridged">Bridge</option>
+                  <option value="nat">NAT</option>
+                  <option value="hostonly">Host-Only</option>
+                  <option value="none" data-i18n="vb.opt_rede_desconectada">Desconectada</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="vb.lbl_iface">Interface Física (Bridge)</label>
+                <select class="form-select vb-cfg-iface"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="vb.lbl_iso_cfg">Imagem ISO no Drive Óptico (deixe vazio para ejetar)</label>
+              <input type="text" class="form-input vb-cfg-iso" placeholder="/caminho/para/imagem.iso">
+            </div>
+
+            <p class="vb-cfg-feedback oculto"></p>
+
+            <div class="vb-modal-acoes-dir">
+              <button type="submit" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Salvar Configurações
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Aba 2: Snapshots -->
+        <div class="vb-painel oculto" data-vb-painel="snapshots">
+          <form class="vb-form-snap">
+            <div class="vb-snap-barra">
+              <input type="text" class="form-input vb-snap-nome" placeholder="Nome do novo snapshot (ex: Antes-Update)" required>
+              <button type="submit" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-camera"></i> Criar Snapshot
+              </button>
+            </div>
+          </form>
+          <div class="vb-lista-snaps"></div>
+        </div>
+
+        <!-- Aba 3: USB -->
+        <div class="vb-painel oculto" data-vb-painel="usb">
+          <p class="texto-muted vb-usb-nota" data-i18n="vb.nota_usb">Anexe ou remova dispositivos USB físicos conectados ao servidor diretamente na VM em execução.</p>
+          <div class="vb-lista-usb"></div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm vb-fechar-config" data-i18n="vb.btn_fechar">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Template de Linha da VM -->
+  <template class="tpl-vb-linha">
+    <tr>
+      <td class="col-status">
+        <i class="fa-solid fa-server vb-icone-status"></i>
+      </td>
+      <td class="col-nome">
+        <div class="vb-vm-nome"></div>
+        <div class="vb-vm-os"></div>
+      </td>
+      <td class="col-hw vb-cel-hw"></td>
+      <td class="col-rede vb-cel-rede"></td>
+      <td class="col-acoes">
+        <div class="vb-grupo-btns">
+          <button type="button" class="btn btn-sm vb-btn-start" title="Iniciar (Headless)" data-i18n-title="vb.tip_start">
+            <i class="fa-solid fa-play"></i>
+          </button>
+          <button type="button" class="btn btn-sm vb-btn-acpi" title="Desligar Suave (ACPI)" data-i18n-title="vb.tip_acpi">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+          <button type="button" class="btn btn-sm vb-btn-reset" title="Reiniciar" data-i18n-title="vb.tip_reset">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-danger vb-btn-poweroff" title="Forçar Desligamento" data-i18n-title="vb.tip_poweroff">
+            <i class="fa-solid fa-stop"></i>
+          </button>
+          <button type="button" class="btn btn-sm vb-btn-cfg" title="Configurar VM" data-i18n-title="vb.tip_cfg">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</article>

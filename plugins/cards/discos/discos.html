@@ -1,0 +1,169 @@
+<article class="card card-discos">
+  <header class="card-header">
+  <div class="card-title">
+    <i class="fa-solid fa-hard-drive"></i>
+    <div>
+      <span>Discos &amp; Partições</span>
+      <div class="dc-subtitulo-header">
+        <span class="dc-resumo-discos">Carregando...</span>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="btn btn-sm btn-ghost dc-btn-atualizar" title="Atualizar discos" data-i18n-title="dc.tip_atualizar">
+    <i class="fa-solid fa-rotate"></i>
+  </button>
+  </header>
+
+<div class="card-body dc-corpo">
+  <div class="dc-lista-discos"></div>
+  <div class="dc-vazio texto-muted oculto" data-i18n="dc.vazio">Nenhum disco ou partição encontrado.</div>
+  <div class="dc-feedback oculto"></div>
+
+  <div class="dc-rodape">
+    <span class="dc-rodape-status texto-muted" data-i18n="dc.fstab_ativo">fstab ativo</span>
+    <div class="dc-rodape-acoes">
+      <button type="button" class="btn btn-sm btn-secondary dc-btn-abrir-montar">
+        <i class="fa-solid fa-plus"></i>
+        <span data-i18n="dc.montar">Montar Partição</span>
+      </button>
+      <button type="button" class="btn btn-sm btn-primary dc-btn-gerenciar-discos">
+        <span data-i18n="dc.gerenciar">Gerenciar Discos</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<template class="tpl-dc-disco">
+  <div class="dc-bloco-disco">
+    <div class="dc-disco-topo">
+      <div class="dc-disco-ident">
+        <i class="fa-solid fa-hard-drive dc-disco-icone"></i>
+        <strong class="dc-disco-caminho"></strong>
+        <span class="dc-disco-modelo"></span>
+      </div>
+      <span class="dc-badge-tamanho"></span>
+    </div>
+    <div class="dc-tabela-header">
+      <span data-i18n="dc.col_part">Partição &amp; Uso</span>
+      <span data-i18n="rede.acoes">Ações</span>
+    </div>
+    <div class="dc-particoes-lista"></div>
+  </div>
+</template>
+
+<template class="tpl-dc-particao">
+  <div class="dc-particao-item">
+    <div class="dc-part-info">
+      <div class="dc-part-linha1">
+        <strong class="dc-part-nome"></strong>
+        <span class="dc-pill-fs"></span>
+        <span class="dc-pill-sistema oculto" data-i18n="dc.sistema"><i class="fa-solid fa-lock"></i> Sistema</span>
+        <span class="dc-pill-fstab oculto" title="Montagem persistente no /etc/fstab" data-i18n-title="dc.tip_fstab">fstab</span>
+      </div>
+      <div class="dc-part-linha2"></div>
+      <div class="dc-barra-wrap"><div class="dc-barra-fill"></div></div>
+    </div>
+    <div class="dc-part-acoes">
+      <button type="button" class="btn btn-sm btn-secondary dc-btn-acao-rapida"></button>
+      <button type="button" class="btn btn-sm btn-ghost dc-btn-config-part" title="Configurar partição" data-i18n-title="dc.tip_config_part">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </div>
+  </div>
+</template>
+<div class="modal-overlay dc-modal-montar oculto">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 data-i18n="dc.montar" data-i18n="dc.modal_montar_titulo">Montar Partição</h3>
+      <button type="button" class="btn btn-sm btn-ghost dc-fechar-montar">&times;</button>
+    </div>
+    <form class="modal-body dc-form-montar">
+      <div class="form-group">
+        <label data-i18n="dc.part_disp" data-i18n="dc.lbl_part_disp">Partição Disponível</label>
+        <select class="form-select dc-select-particao" required></select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="dc.ponto_mont" data-i18n="dc.lbl_ponto_mont">Ponto de Montagem (Diretório)</label>
+        <input type="text" class="form-input dc-input-ponto" placeholder="/mnt/dados" required>
+      </div>
+      <div class="form-group">
+        <label class="dc-check-label">
+          <input type="checkbox" class="dc-check-fstab" checked>
+          <span><span data-i18n="dc.chk_boot_fstab">Montar automaticamente no boot (salvar no /etc/fstab via UUID)</span></span>
+        </label>
+      </div>
+      <div class="dc-modal-erro texto-erro oculto"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary dc-fechar-montar" data-i18n="modal.layout.cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary" data-i18n="dc.montar_agora"><span data-i18n="dc.btn_montar_agora">Montar Agora</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay dc-modal-particao oculto">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Partição <span class="dc-cfg-nome"></span></h3>
+      <button type="button" class="btn btn-sm btn-ghost dc-fechar-particao">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="dc-cfg-resumo"></div>
+      <div class="dc-box-opcao">
+        <div>
+          <strong data-i18n="dc.pers_titulo">Persistência no Boot (/etc/fstab)</strong>
+          <div class="texto-muted dc-desc-pequena" data-i18n="dc.pers_desc">Monta automaticamente esta partição ao reiniciar o servidor.</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary dc-btn-toggle-fstab"><span data-i18n="dc.btn_ativar_fstab">Ativar fstab</span></button>
+      </div>
+      <div class="dc-box-perigo dc-box-formatar">
+        <div class="dc-perigo-topo">
+          <strong><i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="dc.btn_formatar">Formatar Partição</span> (Destrutivo)</strong>
+          <div class="texto-muted dc-desc-pequena" data-i18n="dc.fmt_desc">Apaga todos os dados da partição e cria um novo sistema de arquivos.</div>
+        </div>
+        <form class="dc-form-formatar">
+          <div class="dc-format-linha">
+            <select class="form-select dc-select-fs">
+              <option value="ext4" data-i18n="dc.opt_ext4">ext4 (Linux padrão)</option>
+              <option value="xfs" data-i18n="dc.opt_xfs">xfs (Alta performance)</option>
+              <option value="btrfs" data-i18n="dc.opt_btrfs">btrfs (Snapshots)</option>
+              <option value="ntfs" data-i18n="dc.opt_ntfs">ntfs (Windows)</option>
+              <option value="vfat" data-i18n="dc.opt_fat32">fat32 / vfat</option>
+              <option value="swap" data-i18n="dc.opt_swap">swap (Memória virtual)</option>
+            </select>
+            <input type="text" class="form-input dc-input-label" placeholder="Rótulo opcional" maxlength="16">
+          </div>
+          <div class="form-group">
+            <label><span data-i18n="dc.lbl_confirm_fmt_1">Digite o nome exato da partição</span> (<strong class="dc-confirm-alvo"></strong>) <span data-i18n="dc.lbl_confirm_fmt_2">para confirmar:</span></label>
+            <input type="text" class="form-input dc-input-confirmar" placeholder="Ex: sdb1" required>
+          </div>
+          <button type="submit" class="btn btn-sm btn-danger dc-btn-exec-formatar"><span data-i18n="dc.btn_formatar">Formatar Partição</span></button>
+        </form>
+      </div>
+      <div class="dc-cfg-aviso-sistema texto-muted oculto">
+        <i class="fa-solid fa-shield-halved"></i> <span data-i18n="dc.aviso_sistema">Esta partição está em uso pelo sistema operacional. Desmontagem e formatação estão bloqueadas.</span>
+      </div>
+      <div class="dc-part-erro texto-erro oculto"></div>
+      <div class="dc-part-ok texto-sucesso oculto"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay dc-modal-gerenciar oculto">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 data-i18n="dc.modal_ger_titulo">Gerenciar Discos &amp; /etc/fstab</h3>
+      <button type="button" class="btn btn-sm btn-ghost dc-fechar-gerenciar">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="texto-muted dc-desc-pequena"><span data-i18n="dc.ger_desc">Entradas persistentes configuradas atualmente em /etc/fstab:</span></p>
+      <pre class="dc-fstab-pre" data-i18n="dc.fstab_carregando">Carregando /etc/fstab...</pre>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary dc-btn-recarregar-fstab"><span data-i18n="dc.btn_recarregar">Recarregar</span></button>
+        <button type="button" class="btn btn-primary dc-fechar-gerenciar" data-i18n="dc.btn_fechar">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</article>

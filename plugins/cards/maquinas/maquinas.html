@@ -1,0 +1,77 @@
+<article class="card card-maquinas">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-computer"></i>
+      <span>Máquinas na Rede</span>
+    </div>
+    <button type="button" class="btn btn-sm maq-btn-atualizar" title="Atualizar varredura de rede" data-i18n-title="maq.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <div class="maq-banner-dep oculto">
+      <p class="texto-erro maq-msg-dep"></p>
+      <button type="button" class="btn btn-sm btn-primary maq-btn-instalar-dep">
+        <i class="fa-solid fa-terminal"></i> <span data-i18n="maq.instalar_arp">Instalar arp-scan</span>
+      </button>
+    </div>
+
+    <div class="maq-conteudo">
+      <div class="maq-resumo">
+        <span><span data-i18n="maq.hosts">Hosts encontrados:</span> <strong class="maq-total">0</strong></span>
+        <span><span data-i18n="maq.subrede">Sub-rede:</span> <strong class="maq-subrede">N/A</strong></span>
+      </div>
+
+      <div class="maq-tabela-wrap">
+        <table class="maq-tabela">
+          <thead>
+            <tr>
+              <th class="col-estado"></th>
+              <th class="col-ip" data-i18n="maq.col_ip">Endereço IP / Hostname</th>
+              <th class="col-mac" data-i18n="maq.col_mac">Endereço MAC / Fabricante</th>
+              <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="maq-lista"></tbody>
+        </table>
+      </div>
+
+      <p class="maq-vazio texto-muted oculto" data-i18n="maq.vazio">Nenhuma máquina encontrada. Clique em <span data-i18n="maq.escanear">Escanear</span> para varrer a rede.</p>
+      <p class="maq-feedback oculto"></p>
+
+      <footer class="maq-card-rodape">
+        <div class="maq-rodape-acoes">
+          <select class="form-select maq-select-iface" aria-label="Interface de rede para escanear">
+            <option value="auto" data-i18n="maq.auto_rede">Auto (Rede Local)</option>
+          </select>
+          <button type="button" class="btn btn-sm maq-btn-escanear" title="Varrer rede local" data-i18n-title="maq.tip_escanear">
+            <i class="fa-solid fa-radar"></i> <span data-i18n="maq.escanear">Escanear</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Template Linha Condensada -->
+  <template class="tpl-maq-linha">
+    <tr>
+      <td class="col-estado">
+        <i class="fa-solid fa-desktop item-icone-host"></i>
+      </td>
+      <td class="col-ip">
+        <div class="item-ip"></div>
+        <div class="item-host"></div>
+      </td>
+      <td class="col-mac">
+        <div class="item-mac"></div>
+        <div class="item-vendor"></div>
+      </td>
+      <td class="col-acoes">
+        <button type="button" class="btn btn-sm item-btn-ping" title="Testar conectividade (Ping)" data-i18n-title="maq.tip_ping">
+          <i class="fa-solid fa-satellite-dish"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+</article>

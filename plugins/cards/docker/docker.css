@@ -1,0 +1,228 @@
+.card-docker .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-docker .dk-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-docker .dk-banner-dep,
+.card-docker .dk-banner-servico {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.card-docker .dk-banner-compose {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+}
+
+.card-docker .dk-btns-distro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-docker .dk-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-docker .dk-subtitulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 8px 0 6px;
+  letter-spacing: 0.03em;
+}
+
+.card-docker .dk-secao-stacks {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.card-docker .dk-tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.card-docker .dk-tabela {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.card-docker .dk-tabela th,
+.card-docker .dk-tabela td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.card-docker .dk-tabela th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.card-docker .col-st-nome {
+  width: 37%;
+  font-weight: 600;
+}
+
+.card-docker .col-st-servicos {
+  width: 27%;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.card-docker .col-st-acoes {
+  width: 120px;
+  text-align: right;
+}
+
+.card-docker .col-status {
+  width: 24px;
+  text-align: center;
+}
+
+.card-docker .col-nome {
+  width: 30%;
+}
+
+.card-docker .col-imagem {
+  width: 24%;
+  color: var(--text-secondary);
+}
+
+.card-docker .col-recursos {
+  width: 20%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.card-docker .col-portas {
+  width: 18%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.card-docker .col-acoes {
+  width: 155px;
+  text-align: right;
+}
+
+.card-docker .dk-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.card-docker .dk-dot.ativo {
+  background: var(--success);
+}
+
+.card-docker .dk-dot.parado {
+  background: var(--text-muted);
+}
+
+.card-docker .dk-grupo-btns {
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.card-docker .dk-grupo-btns .btn {
+  padding: 4px 7px;
+}
+
+.card-docker .dk-vazio {
+  text-align: center;
+  padding: 18px 0 6px;
+  font-size: 0.9rem;
+}
+
+.card-docker .dk-card-rodape {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.card-docker .dk-rodape-acoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.card-docker .dk-templates-box {
+  margin-bottom: 12px;
+}
+
+.card-docker .dk-templates-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.card-docker .dk-textarea-yaml {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  width: 100%;
+  resize: vertical;
+}
+
+.card-docker .dk-logs-conteudo {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  max-height: 420px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0;
+}

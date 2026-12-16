@@ -1,0 +1,209 @@
+<article class="card card-rede">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-network-wired"></i>
+      <span>Rede e Interfaces</span>
+    </div>
+    <button type="button" class="btn btn-sm rede-btn-atualizar" title="Atualizar interfaces" data-i18n-title="rede.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <div class="rede-banner-dep oculto">
+      <p class="texto-erro rede-msg-dep"></p>
+      <button type="button" class="btn btn-sm btn-primary rede-btn-instalar-dep">
+        <i class="fa-solid fa-terminal"></i> <span data-i18n="rede.instalar_nm">Instalar NetworkManager</span>
+      </button>
+    </div>
+
+    <div class="rede-conteudo">
+      <div class="rede-resumo">
+        <span>Hostname: <strong class="rede-hostname">...</strong></span>
+        <span>Gateway: <strong class="rede-gateway">N/A</strong></span>
+      </div>
+
+      <div class="rede-tabela-wrap">
+        <table class="rede-tabela">
+          <thead>
+            <tr>
+              <th class="col-estado"></th>
+              <th class="col-iface">Interface</th>
+              <th class="col-ip">IPv4 / CIDR</th>
+              <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="rede-lista"></tbody>
+        </table>
+      </div>
+
+      <p class="rede-vazio texto-muted oculto" data-i18n="rede.vazio" data-i18n="rede.vazio">Nenhuma interface de rede encontrada.</p>
+      <p class="rede-feedback oculto"></p>
+
+      <footer class="rede-card-rodape">
+        <div class="rede-rodape-acoes">
+          <button type="button" class="btn btn-sm rede-btn-nova-virtual" title="Criar VLAN ou Bridge" data-i18n-title="rede.tip_nova_virtual">
+            <i class="fa-solid fa-diagram-project"></i> <span data-i18n="rede.nova_virtual">VLAN / Bridge</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Configurar Interface (IPv4 + Wi-Fi) -->
+  <div class="modal-backdrop rede-modal-ip oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title"><span data-i18n="rede.modal_cfg_titulo">Configurar Interface:</span> <span class="rede-modal-iface-nome"></span></h3>
+        <button type="button" class="btn btn-sm rede-fechar-modal-ip">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="rede-secao-wifi oculto">
+          <div class="rede-wifi-topo">
+            <span class="rede-wifi-titulo"><i class="fa-solid fa-wifi"></i> Conexão Sem Fio (Wi-Fi)</span>
+            <button type="button" class="btn btn-sm rede-btn-scan-wifi">
+              <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="rede.btn_buscar_wifi">Buscar Redes</span>
+            </button>
+          </div>
+          <p class="texto-muted rede-wifi-atual"><span data-i18n="rede.wifi_atual_lbl">Rede atual:</span> <strong class="rede-wifi-ssid-atual" data-i18n="rede.wifi_nenhuma">Nenhuma</strong></p>
+
+          <div class="rede-wifi-lista-wrap oculto">
+            <div class="rede-wifi-lista"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rede-wifi-ssid" data-i18n="rede.lbl_ssid">Nome da Rede (SSID)</label>
+            <input type="text" id="rede-wifi-ssid" class="form-input rede-input-wifi-ssid" placeholder="Nome da rede Wi-Fi">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rede-wifi-senha" data-i18n="rede.lbl_senha_wifi">Senha Wi-Fi (WPA/WPA2 — deixe vazio se aberta)</label>
+            <input type="password" id="rede-wifi-senha" class="form-input rede-input-wifi-senha" placeholder="••••••••">
+          </div>
+          <div class="rede-wifi-acoes-bar">
+            <button type="button" class="btn btn-sm btn-primary rede-btn-conectar-wifi">
+              <i class="fa-solid fa-wifi"></i> <span data-i18n="rede.btn_conectar_wifi">Conectar ao Wi-Fi</span>
+            </button>
+          </div>
+          <hr class="rede-divisor">
+        </div>
+
+        <form class="rede-form-ip">
+          <input type="hidden" class="rede-input-iface">
+          <input type="hidden" class="rede-input-con">
+
+          <div class="form-group">
+            <label class="form-label" for="rede-metodo" data-i18n="rede.lbl_metodo_ipv4">Método IPv4</label>
+            <select id="rede-metodo" class="form-select rede-select-metodo">
+              <option value="auto" data-i18n="rede.opt_dhcp">Automático (DHCP)</option>
+              <option value="manual" data-i18n="rede.opt_manual">Manual (IP Estático)</option>
+            </select>
+          </div>
+
+          <div class="rede-campos-estatico oculto">
+            <div class="form-group">
+              <label class="form-label" for="rede-ip" data-i18n="rede.lbl_ip_cidr">Endereço IP / Máscara (CIDR)</label>
+              <input type="text" id="rede-ip" class="form-input rede-input-ip" placeholder="192.168.1.50/24">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rede-gateway" data-i18n="rede.lbl_gw">Gateway Padrão</label>
+              <input type="text" id="rede-gateway" class="form-input rede-input-gateway" placeholder="192.168.1.1">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rede-dns" data-i18n="rede.lbl_dns">Servidores DNS (separados por vírgula)</label>
+            <input type="text" id="rede-dns" class="form-input rede-input-dns" placeholder="1.1.1.1,8.8.8.8">
+          </div>
+
+          <p class="texto-erro rede-modal-ip-erro oculto"></p>
+
+          <footer class="modal-footer">
+            <button type="button" class="btn btn-sm rede-fechar-modal-ip" data-i18n="rede.btn_cancelar">Cancelar</button>
+            <button type="submit" class="btn btn-sm btn-primary"><span data-i18n="rede.btn_aplicar_ip">Aplicar IP / DNS</span></button>
+          </footer>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Virtual (VLAN / Bridge) -->
+  <div class="modal-backdrop rede-modal-virtual oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title" data-i18n="rede.modal_virt_titulo">Nova Interface Virtual (VLAN / Bridge)</h3>
+        <button type="button" class="btn btn-sm rede-fechar-modal-virtual">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <form class="rede-form-virtual">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="rede-v-tipo" data-i18n="rede.lbl_virt_tipo">Tipo de Interface</label>
+            <select id="rede-v-tipo" class="form-select rede-select-virtual-tipo">
+              <option value="vlan" data-i18n="rede.opt_vlan">VLAN (802.1Q)</option>
+              <option value="bridge" data-i18n="rede.opt_bridge">Bridge (Ponte de Rede)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rede-v-nome" data-i18n="rede.lbl_virt_nome">Nome da Nova Interface</label>
+            <input type="text" id="rede-v-nome" class="form-input rede-input-virtual-nome" placeholder="vlan10 ou br0" required>
+          </div>
+
+          <div class="form-group rede-grupo-pai">
+            <label class="form-label" for="rede-v-pai" data-i18n="rede.lbl_virt_pai">Interface Física Pai</label>
+            <select id="rede-v-pai" class="form-select rede-select-virtual-pai"></select>
+          </div>
+
+          <div class="form-group rede-grupo-vlan-id">
+            <label class="form-label" for="rede-v-id" data-i18n="rede.lbl_vlan_id">ID da VLAN (1 a 4094)</label>
+            <input type="number" id="rede-v-id" class="form-input rede-input-vlan-id" min="1" max="4094" placeholder="10">
+          </div>
+
+          <p class="texto-erro rede-modal-virtual-erro oculto"></p>
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-sm rede-fechar-modal-virtual" data-i18n="rede.btn_cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-sm btn-primary"><span data-i18n="rede.btn_criar_iface">Criar Interface</span></button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Template Linha -->
+  <template class="tpl-rede-linha">
+    <tr>
+      <td class="col-estado">
+        <i class="fa-solid fa-ethernet item-icone-nic"></i>
+      </td>
+      <td class="col-iface">
+        <div class="item-iface"></div>
+        <div class="item-tipo"></div>
+      </td>
+      <td class="col-ip">
+        <div class="item-ip"></div>
+        <div class="item-subinfo"></div>
+      </td>
+      <td class="col-acoes">
+        <div class="rede-grupo-btns">
+          <button type="button" class="btn btn-sm item-btn-config" title="Configurar IP / Gateway / DNS / Wi-Fi" data-i18n-title="rede.tip_config">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <button type="button" class="btn btn-sm item-btn-toggle" title="Ativar / Desativar interface">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Template Rede Wi-Fi encontrada -->
+  <template class="tpl-rede-wifi-item">
+    <button type="button" class="rede-wifi-opcao">
+      <span class="wifi-op-ssid"></span>
+      <span class="wifi-op-meta"></span>
+    </button>
+  </template>
+</article>

@@ -1,0 +1,18 @@
+{
+  "id": "cron",
+  "nome": "Tarefas Agendadas (Cron)",
+  "descricao": "Gerenciamento visual de tarefas agendadas (crontab), frequências rápidas, ativação e remoção.",
+  "icone": "fa-solid fa-clock",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 58,
+  "scripts": [
+    "listar.sh",
+    "salvar.sh",
+    "alternar.sh",
+    "remover.sh"
+  ],
+  "dependencias": [
+    "crontab"
+  ]
+}

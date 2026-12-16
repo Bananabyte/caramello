@@ -1,0 +1,218 @@
+<article class="card card-shares">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-folder-tree"></i>
+      <span data-i18n="sh.titulo">Compartilhamentos (Samba / NFS)</span>
+    </div>
+    <button type="button" class="btn btn-sm sh-btn-atualizar" title="Atualizar compartilhamentos" data-i18n-title="sh.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <!-- Banner quando nenhum servidor está instalado -->
+    <div class="sh-banner-dep-total oculto">
+      <p class="texto-erro" data-i18n="sh.sem_dep">Nenhum servidor de arquivos (Samba ou NFS) está instalado neste sistema.</p>
+      <div class="sh-banner-botoes">
+        <button type="button" class="btn btn-sm btn-primary sh-btn-instalar-smb">
+          <i class="fa-solid fa-terminal"></i> <span data-i18n="sh.instalar_smb">Instalar Samba (SMB)</span>
+        </button>
+        <button type="button" class="btn btn-sm sh-btn-instalar-nfs">
+          <i class="fa-solid fa-terminal"></i> <span data-i18n="sh.instalar_nfs">Instalar NFS Server</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sh-conteudo">
+      <div class="sh-status-barra">
+        <div class="sh-status-item">
+          <span>Samba (SMB):</span>
+          <span class="badge badge-muted sh-badge-smb" data-i18n="sh.verificando">Verificando</span>
+          <button type="button" class="btn btn-sm sh-btn-instalar-smb-inline oculto" title="Instalar Samba" data-i18n-title="sh.tip_instalar_smb">
+            Instalar
+          </button>
+        </div>
+        <div class="sh-status-item">
+          <span>NFS Kernel:</span>
+          <span class="badge badge-muted sh-badge-nfs" data-i18n="sh.verificando">Verificando</span>
+          <button type="button" class="btn btn-sm sh-btn-instalar-nfs-inline oculto" title="Instalar NFS" data-i18n-title="sh.tip_instalar_nfs">
+            Instalar
+          </button>
+        </div>
+      </div>
+
+      <div class="sh-tabela-wrap">
+        <table class="sh-tabela">
+          <thead>
+            <tr>
+              <th class="col-proto" data-i18n="sh.col_proto">Proto</th>
+              <th class="col-info" data-i18n="sh.col_info">Compartilhamento / Diretório</th>
+              <th class="col-perm" data-i18n="sh.col_perm">Permissão</th>
+              <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="sh-lista"></tbody>
+        </table>
+      </div>
+
+      <p class="sh-vazio texto-muted oculto" data-i18n="sh.vazio">Nenhum compartilhamento Samba ou NFS configurado.</p>
+      <p class="sh-feedback oculto"></p>
+
+      <!-- Rodapé padronizado no canto inferior direito -->
+      <footer class="sh-card-rodape">
+        <div class="sh-rodape-acoes">
+          <button type="button" class="btn btn-sm sh-btn-usuario-smb" title="Configurar senha de usuário Samba" data-i18n-title="sh.tip_usr_smb">
+            <i class="fa-solid fa-user-lock"></i> <span data-i18n="sh.btn_usr_smb">Usuário SMB</span>
+          </button>
+          <button type="button" class="btn btn-sm sh-btn-novo" title="Criar novo compartilhamento" data-i18n-title="sh.tip_novo">
+            <i class="fa-solid fa-plus"></i> <span data-i18n="sh.btn_novo">Novo Share</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Criar / Editar Compartilhamento -->
+  <div class="modal-backdrop sh-modal-novo oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title sh-modal-novo-titulo" data-i18n="sh.modal_novo_titulo">Novo Compartilhamento</h3>
+        <button type="button" class="btn btn-sm sh-fechar-modal-novo">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <form class="sh-form-novo">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="sh-proto" data-i18n="sh.lbl_proto">Protocolo</label>
+            <select id="sh-proto" class="form-select sh-select-protocolo">
+              <option value="samba" data-i18n="sh.opt_proto_smb">Samba (SMB / Windows &amp; Linux)</option>
+              <option value="nfs" data-i18n="sh.opt_proto_nfs">NFS (Linux / Unix)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sh-caminho" data-i18n="sh.lbl_caminho">Caminho do Diretório no Servidor</label>
+            <input type="text" id="sh-caminho" class="form-input sh-input-caminho" placeholder="/srv/compartilhado" data-i18n-placeholder="sh.ph_caminho" required>
+          </div>
+
+          <!-- Campos Samba -->
+          <div class="sh-campos-samba">
+            <div class="form-group">
+              <label class="form-label" for="sh-smb-nome" data-i18n="sh.lbl_nome_smb">Nome do Compartilhamento (Share)</label>
+              <input type="text" id="sh-smb-nome" class="form-input sh-input-smb-nome" placeholder="arquivos" data-i18n-placeholder="sh.ph_nome_smb">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sh-smb-acesso" data-i18n="sh.lbl_acesso">Acesso / Permissão</label>
+              <select id="sh-smb-acesso" class="form-select sh-select-smb-acesso">
+                <option value="usuario_rw" data-i18n="sh.opt_smb_rw">Autenticado — Leitura e Escrita (RW)</option>
+                <option value="usuario_ro" data-i18n="sh.opt_smb_ro">Autenticado — Somente Leitura (RO)</option>
+                <option value="guest_rw" data-i18n="sh.opt_smb_guest_rw">Público (Convidado) — Leitura e Escrita</option>
+                <option value="guest_ro" data-i18n="sh.opt_smb_guest_ro">Público (Convidado) — Somente Leitura</option>
+              </select>
+            </div>
+
+            <div class="form-group sh-grupo-smb-usuarios">
+              <label class="form-label" for="sh-smb-usuarios" data-i18n="sh.lbl_usrs_perm">Usuários Permitidos (separados por vírgula)</label>
+              <input type="text" id="sh-smb-usuarios" class="form-input sh-input-smb-usuarios" placeholder="bananabyte, rachel" data-i18n-placeholder="sh.ph_usrs_perm">
+            </div>
+
+            <div class="form-group sh-grupo-smb-grupos">
+              <label class="form-label" for="sh-smb-grupos" data-i18n="sh.lbl_grupo_perm">Grupo Permitido</label>
+              <select id="sh-smb-grupos" class="form-select sh-select-smb-grupos">
+                <option value="" data-i18n="sh.opt_nenhum_grupo">Nenhum (somente usuários listados)</option>
+              </select>
+            </div>
+
+            <div class="form-group sh-grupo-smb-dono">
+              <label class="form-label" for="sh-smb-dono" data-i18n="sh.lbl_chown">Aplicar Dono/Grupo Linux na Pasta (chown opcional)</label>
+              <input type="text" id="sh-smb-dono" class="form-input sh-input-smb-dono" placeholder="ex: bananabyte:sambashare" data-i18n-placeholder="sh.ph_chown">
+            </div>
+          </div>
+
+          <!-- Campos NFS -->
+          <div class="sh-campos-nfs oculto">
+            <div class="form-group">
+              <label class="form-label" for="sh-nfs-rede" data-i18n="sh.lbl_rede_nfs">Rede ou Host Permitido (CIDR / IP)</label>
+              <input type="text" id="sh-nfs-rede" class="form-input sh-input-nfs-rede" placeholder="192.168.1.0/24">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sh-nfs-perm" data-i18n="sh.lbl_perm_nfs">Permissão NFS</label>
+              <select id="sh-nfs-perm" class="form-select sh-select-nfs-perm">
+                <option value="rw" data-i18n="sh.opt_nfs_rw">Leitura e Escrita (rw,sync,no_subtree_check)</option>
+                <option value="ro" data-i18n="sh.opt_nfs_ro">Somente Leitura (ro,sync,no_subtree_check)</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="texto-erro sh-modal-novo-erro oculto"></p>
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-sm sh-fechar-modal-novo" data-i18n="sh.btn_cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-sm btn-primary sh-btn-salvar-novo" data-i18n="sh.btn_criar">Criar Compartilhamento</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Usuário Samba -->
+  <div class="modal-backdrop sh-modal-usuario oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title" data-i18n="sh.modal_usr_titulo">Senha de Rede Samba (SMB)</h3>
+        <button type="button" class="btn btn-sm sh-fechar-modal-usuario">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <form class="sh-form-usuario">
+        <div class="modal-body">
+          <p class="texto-muted sh-dica-usuario" data-i18n="sh.dica_usr">
+            No Samba, cada pessoa entra com seu próprio usuário Linux e senha SMB individual. Para liberar um grupo inteiro, selecione o grupo na edição do compartilhamento.
+          </p>
+          <div class="form-group">
+            <label class="form-label" for="sh-smb-user" data-i18n="sh.lbl_usr_linux">Usuário Linux</label>
+            <select id="sh-smb-user" class="form-select sh-select-smb-user" required>
+              <option value="" data-i18n="sh.opt_selecione_usr">Selecione um usuário...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sh-smb-senha" data-i18n="sh.lbl_senha_smb">Senha Samba</label>
+            <input type="password" id="sh-smb-senha" class="form-input sh-input-smb-senha" minlength="4" required>
+          </div>
+          <p class="texto-erro sh-modal-usuario-erro oculto"></p>
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-sm sh-fechar-modal-usuario" data-i18n="sh.btn_cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-sm btn-primary" data-i18n="sh.btn_salvar_senha">Salvar Senha SMB</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Template de linha condensada -->
+  <template class="tpl-sh-linha">
+    <tr>
+      <td class="col-proto"><span class="badge item-proto"></span></td>
+      <td class="col-info">
+        <div class="item-nome"></div>
+        <div class="item-caminho"></div>
+      </td>
+      <td class="col-perm">
+        <div class="item-perm"></div>
+        <div class="item-detalhe-acesso"></div>
+      </td>
+      <td class="col-acoes">
+        <div class="sh-grupo-btns">
+          <button type="button" class="btn btn-sm item-btn-editar" title="Editar compartilhamento e permissões" data-i18n-title="sh.tip_editar">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-danger item-btn-remover" title="Remover compartilhamento" data-i18n-title="sh.tip_remover">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</article>

@@ -1,0 +1,26 @@
+{
+  "id": "usuarios",
+  "nome": "Usuários & Grupos",
+  "descricao": "Gerenciamento de usuários e grupos Linux, associações, permissões sudo, troca de senha e bloqueio.",
+  "icone": "fa-solid fa-users-gear",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 40,
+  "scripts": [
+    "listar.sh",
+    "criar_usuario.sh",
+    "editar_usuario.sh",
+    "alterar_senha.sh",
+    "alternar_bloqueio.sh",
+    "remover_usuario.sh",
+    "criar_grupo.sh",
+    "remover_grupo.sh",
+    "gerenciar_membro_grupo.sh"
+  ],
+  "dependencias": [
+    "useradd",
+    "usermod",
+    "chpasswd",
+    "groupadd"
+  ]
+}

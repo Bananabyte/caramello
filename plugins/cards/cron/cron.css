@@ -1,0 +1,134 @@
+.card-cron .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-cron .cr-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-cron .cr-banner-dep {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.card-cron .cr-resumo {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-cron .cr-tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.card-cron .cr-tabela {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.card-cron .cr-tabela th,
+.card-cron .cr-tabela td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.card-cron .cr-tabela th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.card-cron .col-st {
+  width: 24px;
+  text-align: center;
+}
+
+.card-cron .col-agenda {
+  width: 22%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.card-cron .col-comando {
+  width: 34%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.card-cron .col-desc {
+  width: 24%;
+  color: var(--text-secondary);
+}
+
+.card-cron .col-acoes {
+  width: 106px;
+  text-align: right;
+}
+
+.card-cron .cr-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.card-cron .cr-dot.ativo {
+  background: var(--success);
+}
+
+.card-cron .cr-dot.pausado {
+  background: var(--warning);
+}
+
+.card-cron .cr-grupo-btns {
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.card-cron .cr-grupo-btns .btn {
+  padding: 4px 7px;
+}
+
+.card-cron .cr-vazio {
+  text-align: center;
+  padding: 18px 0 6px;
+  font-size: 0.9rem;
+}
+
+.card-cron .cr-card-rodape {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.card-cron .cr-rodape-acoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}

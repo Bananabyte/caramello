@@ -1,0 +1,178 @@
+.card-shares .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-shares .sh-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-shares .sh-banner-dep-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+}
+
+.card-shares .sh-banner-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-shares .sh-status-barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+}
+
+.card-shares .sh-status-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.card-shares .sh-tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.card-shares .sh-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.85rem;
+}
+
+.card-shares .sh-tabela th,
+.card-shares .sh-tabela td {
+  padding: 0.5rem 0.4rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.card-shares .sh-tabela th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-shares .sh-tabela .col-proto {
+  width: 56px;
+}
+
+.card-shares .sh-tabela .col-info {
+  width: 44%;
+}
+
+.card-shares .sh-tabela .col-perm {
+  width: 30%;
+}
+
+.card-shares .sh-tabela .col-acoes {
+  width: 78px;
+  text-align: right;
+}
+
+.card-shares .item-nome {
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-shares .item-caminho {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  line-height: 1.2;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-shares .item-perm {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-shares .item-detalhe-acesso {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  line-height: 1.2;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-shares .sh-grupo-btns {
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.card-shares .sh-grupo-btns .btn {
+  padding: 4px 7px;
+}
+
+.card-shares .sh-vazio {
+  text-align: center;
+  padding: 1.25rem 0.5rem;
+  font-size: 0.88rem;
+}
+
+.card-shares .sh-feedback {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.card-shares .sh-dica-usuario {
+  font-size: 0.84rem;
+  margin-bottom: 0.85rem;
+}
+
+.card-shares .sh-card-rodape {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.card-shares .sh-rodape-acoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}

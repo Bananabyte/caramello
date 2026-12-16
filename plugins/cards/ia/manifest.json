@@ -1,0 +1,16 @@
+{
+  "id": "ia",
+  "nome": "IA Local (Ollama & Llama.cpp)",
+  "descricao": "Instalação e gerenciamento de motores Ollama e Llama.cpp, download/remoção de modelos locais e configuração de acesso na rede (OLLAMA_HOST).",
+  "icone": "fa-solid fa-robot",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 60,
+  "scripts": [
+    "listar.sh",
+    "servico.sh",
+    "remover_modelo.sh",
+    "config_rede.sh"
+  ],
+  "dependencias": []
+}

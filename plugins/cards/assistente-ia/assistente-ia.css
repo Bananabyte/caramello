@@ -1,0 +1,183 @@
+.card-assistente-ia .ai-subtitulo-header {
+  font-size: 0.75rem;
+  color: #34d399;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.card-assistente-ia .ai-acoes-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-assistente-ia .ai-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.card-assistente-ia .ai-mensagens {
+  background: #090b10;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+}
+
+.card-assistente-ia .ai-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 92%;
+}
+
+.card-assistente-ia .ai-msg-user {
+  align-self: flex-end;
+  background: rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: var(--text-primary);
+  padding: 8px 11px;
+  border-radius: 10px 10px 2px 10px;
+}
+
+.card-assistente-ia .ai-msg-bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px 11px;
+  border-radius: 10px 10px 10px 2px;
+  width: 100%;
+}
+
+.card-assistente-ia .ai-msg-erro {
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fca5a5;
+}
+
+.card-assistente-ia .ai-msg-conteudo p {
+  margin: 0 0 6px 0;
+}
+
+.card-assistente-ia .ai-msg-conteudo p:last-child {
+  margin-bottom: 0;
+}
+
+.card-assistente-ia .ai-code-wrap {
+  margin: 8px 0;
+  background: #05070b;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.card-assistente-ia .ai-code-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.card-assistente-ia .ai-code-acoes {
+  display: flex;
+  gap: 6px;
+}
+
+.card-assistente-ia .ai-code-btn {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.card-assistente-ia .ai-code-btn:hover {
+  background: rgba(59, 130, 246, 0.35);
+}
+
+.card-assistente-ia .ai-code-pre {
+  margin: 0;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #34d399;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.card-assistente-ia .ai-sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-assistente-ia .ai-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.73rem;
+  cursor: pointer;
+}
+
+.card-assistente-ia .ai-chip:hover {
+  color: var(--text-primary);
+  border-color: #60a5fa;
+}
+
+.card-assistente-ia .ai-form-chat {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.card-assistente-ia .ai-input-pergunta {
+  flex: 1;
+}
+
+.card-assistente-ia .ai-config-dica {
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.card-assistente-ia .modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 8, 15, 0.78);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.card-assistente-ia .modal-overlay.oculto {
+  display: none;
+}
+
+.card-assistente-ia .modal-overlay .modal-box {
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}

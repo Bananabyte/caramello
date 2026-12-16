@@ -1,0 +1,15 @@
+{
+  "id": "assistente-ia",
+  "nome": "Assistente IA",
+  "versao": "1.0.5",
+  "autor": "Meu Painel",
+  "descricao": "Chat de suporte integrado para comandos Debian e orientacao sobre os cards do Meu Painel (Ollama local, Google Gemini, Groq e DeepSeek).",
+  "icone": "fa-solid fa-robot",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 95,
+  "timeout_segundos": 120,
+  "scripts": [
+    "perguntar.sh"
+  ]
+}

@@ -1,0 +1,232 @@
+.card-bancos .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-bancos .bc-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-bancos .bc-rodape-acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.card-bancos .bc-banner-dep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+}
+
+.card-bancos .bc-banner-botoes {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.card-bancos .bc-tabela-motores {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: 0.85rem;
+}
+
+.card-bancos .bc-tabela-motores th,
+.card-bancos .bc-tabela-motores td {
+  padding: 0.42rem 0.35rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-bancos .bc-tabela-motores th {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card-bancos .col-motor-icone {
+  width: 9%;
+  text-align: center;
+}
+
+.card-bancos .item-motor-icone {
+  font-size: 1.5rem;
+  vertical-align: middle;
+}
+
+.card-bancos .item-motor-icone.status-ativo {
+  color: var(--success);
+}
+
+.card-bancos .item-motor-icone.status-inativo {
+  color: var(--text-muted);
+}
+
+.card-bancos .col-motor-srv {
+  width: 62%;
+}
+
+.card-bancos .srv-nome {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-bancos .srv-info {
+  display: block;
+  margin-top: 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  line-height: 1.2;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-bancos .col-motor-acoes {
+  width:120px;
+  text-align: right;
+  overflow: visible;
+}
+
+.card-bancos .bc-tabela,
+.card-bancos .bc-tabela-perms {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.card-bancos .bc-tabela th,
+.card-bancos .bc-tabela td,
+.card-bancos .bc-tabela-perms th,
+.card-bancos .bc-tabela-perms td {
+  padding: 0.42rem 0.35rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-bancos .bc-tabela th,
+.card-bancos .bc-tabela-perms th {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card-bancos .col-motor {
+  width: 22%;
+}
+
+.card-bancos .col-nome {
+  width: 36%;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.card-bancos .col-tam {
+  width: 18%;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.card-bancos .col-acoes {
+  width: 20%;
+  text-align: right;
+}
+
+.card-bancos .bc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.card-bancos .bc-grid-4 {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.1fr 1.1fr;
+  gap: 0.6rem;
+}
+
+.card-bancos .bc-divisor {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 1rem 0;
+}
+
+.card-bancos .bc-subtitulo {
+  margin: 0 0 0.6rem 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-bancos .bc-subtitulo-menor {
+  margin: 0.9rem 0 0.5rem 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.card-bancos .bc-edit-charset-acoes,
+.card-bancos .bc-edit-perm-acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.card-bancos .bc-nota-pgsql-charset {
+  font-size: 0.76rem;
+  margin-right: auto;
+}
+
+.card-bancos .col-perm-usr {
+  width: 28%;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.card-bancos .col-perm-host {
+  width: 22%;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.card-bancos .col-perm-priv {
+  width: 28%;
+}
+
+.card-bancos .col-perm-acoes {
+  width: 22%;
+  text-align: right;
+}
+
+.card-bancos .bc-vazio,
+.card-bancos .bc-feedback,
+.card-bancos .bc-perms-vazio,
+.card-bancos .bc-modal-edit-msg {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+}

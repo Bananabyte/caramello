@@ -1,0 +1,112 @@
+<article class="card card-smart">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <span>Saúde dos Discos (S.M.A.R.T.)</span>
+    </div>
+    <button type="button" class="btn btn-sm sm-btn-atualizar" title="Atualizar leituras">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <div class="sm-banner-dep oculto">
+      <p class="texto-erro sm-msg-dep"></p>
+      <button type="button" class="btn btn-sm btn-primary sm-btn-instalar-dep">
+        <i class="fa-solid fa-terminal"></i> <span data-i18n="sm.instalar_dep">Instalar smartmontools</span>
+      </button>
+    </div>
+
+    <div class="sm-conteudo">
+      <div class="sm-resumo">
+        <span class="badge badge-success sm-cont-saudaveis">0 saudáveis</span>
+        <span class="badge badge-muted sm-cont-alertas">0 alertas</span>
+        <span class="texto-muted sm-ultima-verif">Última verificação: agora</span>
+      </div>
+
+      <div class="sm-tabela-wrap">
+        <table class="sm-tabela">
+          <thead>
+            <tr>
+              <th class="col-disco" data-i18n="sm.col_disco">Disco</th>
+              <th class="col-modelo" data-i18n="sm.col_modelo">Modelo / Serial</th>
+              <th class="col-temp">Temp.</th>
+              <th class="col-horas" data-i18n="sm.col_horas">Horas</th>
+              <th class="col-saude" data-i18n="sm.col_saude">Saúde</th>
+              <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="sm-lista"></tbody>
+        </table>
+      </div>
+      <p class="sm-vazio texto-muted oculto" data-i18n="sm.vazio" data-i18n="sm.vazio">Nenhum disco físico encontrado.</p>
+
+      <footer class="sm-card-rodape">
+        <span class="texto-muted sm-daemon-status">SMART daemon: verificando...</span>
+        <div class="sm-rodape-acoes">
+          <button type="button" class="btn btn-sm sm-btn-teste-todos" title="Executar autoteste curto em todos os discos suportados">
+            <i class="fa-solid fa-play"></i> <span data-i18n="sm.teste">Teste Rápido</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Detalhes S.M.A.R.T. -->
+  <div class="modal-backdrop sm-modal-detalhes oculto">
+    <div class="modal-box modal-lg">
+      <header class="modal-header">
+        <h3 class="modal-title sm-modal-titulo" data-i18n="sm.modal_titulo">Atributos S.M.A.R.T.</h3>
+        <button type="button" class="btn btn-sm sm-btn-fechar-modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <pre class="sm-detalhes-conteudo"></pre>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm sm-btn-teste-curto">
+          <i class="fa-solid fa-bolt"></i> <span data-i18n="sm.btn_teste_curto">Autoteste Curto (~2 min)</span>
+        </button>
+        <button type="button" class="btn btn-sm sm-btn-teste-longo">
+          <i class="fa-solid fa-stethoscope"></i> <span data-i18n="sm.btn_teste_longo">Autoteste Completo</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary sm-btn-fechar-rodape" data-i18n="sm.btn_fechar">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Template Linha Disco -->
+  <template class="tpl-sm-linha">
+    <tr>
+      <td class="col-disco">
+        <div class="sm-disco-wrap">
+          <span class="sm-dot"></span>
+          <div class="sm-disco-info">
+            <span class="sm-disco-dev"></span>
+            <span class="sm-disco-tipo texto-muted"></span>
+          </div>
+        </div>
+      </td>
+      <td class="col-modelo">
+        <div class="sm-modelo-nome"></div>
+        <div class="sm-modelo-serial texto-muted"></div>
+      </td>
+      <td class="col-temp sm-cel-temp"></td>
+      <td class="col-horas sm-cel-horas"></td>
+      <td class="col-saude">
+        <span class="badge sm-badge-saude"></span>
+      </td>
+      <td class="col-acoes">
+        <div class="sm-grupo-btns">
+          <button type="button" class="btn btn-sm sm-btn-atributos" title="Ver atributos S.M.A.R.T. completos">
+            <i class="fa-solid fa-chart-simple"></i>
+          </button>
+          <button type="button" class="btn btn-sm sm-btn-testar" title="Iniciar autoteste curto">
+            <i class="fa-solid fa-play"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</article>

@@ -1,0 +1,243 @@
+.card-usuarios .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-usuarios .usr-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-usuarios .usr-rodape-acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.card-usuarios .usr-banner-dep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+}
+
+.card-usuarios .usr-resumo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.card-usuarios .usr-tabela,
+.card-usuarios .usr-tabela-gassoc,
+.card-usuarios .usr-tabela-grupos {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.card-usuarios .usr-tabela th,
+.card-usuarios .usr-tabela td,
+.card-usuarios .usr-tabela-gassoc th,
+.card-usuarios .usr-tabela-gassoc td,
+.card-usuarios .usr-tabela-grupos th,
+.card-usuarios .usr-tabela-grupos td {
+  padding: 0.42rem 0.35rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-usuarios .usr-tabela th,
+.card-usuarios .usr-tabela-gassoc th,
+.card-usuarios .usr-tabela-grupos th {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card-usuarios .col-status-icone {
+  width: 9%;
+  text-align: center;
+}
+
+.card-usuarios .item-status-icone {
+  font-size: 1.5rem;
+  vertical-align: middle;
+}
+
+.card-usuarios .item-status-icone.status-ativo {
+  color: var(--success);
+}
+
+.card-usuarios .item-status-icone.status-bloqueado {
+  color: var(--text-muted);
+}
+
+.card-usuarios .col-nome {
+  width: 48%;
+}
+
+.card-usuarios .item-nome {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-usuarios .item-grupos {
+  display: block;
+  margin-top: 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  line-height: 1.2;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-usuarios .col-nivel {
+  width: 19%;
+}
+
+.card-usuarios .col-acoes {
+  width: 130px;
+  text-align: right;
+  overflow: visible;
+}
+
+.card-usuarios .col-acoes .btn {
+  padding: 0.25rem 0.42rem;
+}
+
+.card-usuarios .item-btn-bloquear.estado-ativo {
+  color: var(--success);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.card-usuarios .item-btn-bloquear.estado-bloqueado {
+  color: var(--warning);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.card-usuarios .usr-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.card-usuarios .usr-check-linha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.card-usuarios .usr-check-alinhado {
+  margin-top: 1.55rem;
+}
+
+.card-usuarios .usr-check-linha .form-label {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.card-usuarios .usr-edit-shell-acoes {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card-usuarios .usr-divisor {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 0.95rem 0;
+}
+
+.card-usuarios .usr-subtitulo {
+  margin: 0 0 0.55rem 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-usuarios .col-gassoc-nome {
+  width: 50%;
+  font-family: var(--font-mono);
+}
+
+.card-usuarios .col-gassoc-tipo {
+  width: 30%;
+  color: var(--text-secondary);
+}
+
+.card-usuarios .col-gassoc-acoes {
+  width: 20%;
+  text-align: right;
+}
+
+.card-usuarios .usr-linha-assoc {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.card-usuarios .usr-linha-novo-grupo {
+  display: grid;
+  grid-template-columns: 1fr 130px auto;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.card-usuarios .col-grp-nome {
+  width: 32%;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.card-usuarios .col-grp-gid {
+  width: 16%;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.card-usuarios .col-grp-membros {
+  width: 38%;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.card-usuarios .col-grp-acoes {
+  width: 14%;
+  text-align: right;
+}
+
+.card-usuarios .usr-vazio,
+.card-usuarios .usr-feedback,
+.card-usuarios .usr-grupos-vazio,
+.card-usuarios .usr-modal-edit-msg,
+.card-usuarios .usr-modal-grupos-msg {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+}

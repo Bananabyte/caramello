@@ -5,8 +5,6 @@ meu-painel
 meu-painel-audit.log
 
 # Plugins instalados dinamicamente via interface web (.zip)
-plugins/cards/*
-!plugins/cards/.gitkeep
 
 # Arquivos temporários e pastas antigas
 OLD/

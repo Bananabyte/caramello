@@ -1,0 +1,256 @@
+<article class="card card-webserver">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-globe"></i>
+      <span data-i18n="ws.titulo">Servidores Web</span>
+    </div>
+    <button type="button" class="btn btn-sm ws-btn-atualizar" title="Atualizar servidores web" data-i18n-title="ws.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <div class="ws-conteudo">
+      <div class="ws-tabela-wrap">
+        <table class="ws-tabela">
+          <thead>
+            <tr>
+              <th class="col-estado"></th>
+              <th class="col-servidor" data-i18n="ws.col_srv_porta">Servidor / Porta</th>
+              <th class="col-info" data-i18n="ws.col_vhosts_root">VHosts / Document Root</th>
+              <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="ws-lista"></tbody>
+        </table>
+      </div>
+
+      <p class="ws-vazio texto-muted oculto"> data-i18n="ws.vazio">Nenhum servidor web instalado neste sistema. Use o botão abaixo para instalar.</p>
+      <p class="ws-feedback oculto"></p>
+
+      <footer class="ws-card-rodape">
+        <div class="ws-rodape-acoes">
+          <button type="button" class="btn btn-sm ws-btn-abrir-instalar" title="Instalar Nginx, Apache, OpenLiteSpeed ou Lighttpd" data-i18n-title="ws.tip_abrir_instalar">
+            <i class="fa-solid fa-download"></i> <span data-i18n="ws.btn_abrir_instalar">Instalar Servidor</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Instalar Servidor Web -->
+  <div class="modal-backdrop ws-modal-instalar oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title" data-i18n="ws.modal_inst_titulo">Instalar Servidor Web</h3>
+        <button type="button" class="btn btn-sm ws-fechar-modal-instalar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <p class="texto-muted ws-dica" data-i18n="ws.modal_inst_dica">Escolha o servidor web (cada um será configurado em sua própria pasta isolada em /var/www/):</p>
+        <div class="ws-lista-instaladores">
+          <div class="ws-inst-item">
+            <div>
+              <strong>Nginx</strong>
+              <div class="texto-muted ws-inst-desc" data-i18n="ws.desc_nginx">Diretório padrão: /var/www/nginx · Leve e ideal para proxy reverso.</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary ws-btn-inst" data-srv="nginx" data-i18n="ws.btn_instalar">Instalar</button>
+          </div>
+          <div class="ws-inst-item">
+            <div>
+              <strong>Apache2</strong>
+              <div class="texto-muted ws-inst-desc" data-i18n="ws.desc_apache">Diretório padrão: /var/www/apache2 · Suporte nativo a .htaccess.</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary ws-btn-inst" data-srv="apache2" data-i18n="ws.btn_instalar">Instalar</button>
+          </div>
+          <div class="ws-inst-item">
+            <div>
+              <strong>OpenLiteSpeed</strong>
+              <div class="texto-muted ws-inst-desc" data-i18n="ws.desc_ols">Diretório padrão: /usr/local/lsws/Example/html · Painel na porta 7080.</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary ws-btn-inst" data-srv="openlitespeed" data-i18n="ws.btn_instalar">Instalar</button>
+          </div>
+          <div class="ws-inst-item">
+            <div>
+              <strong>Lighttpd</strong>
+              <div class="texto-muted ws-inst-desc" data-i18n="ws.desc_lighttpd">Diretório padrão: /var/www/lighttpd · Baixíssimo consumo de memória.</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary ws-btn-inst" data-srv="lighttpd" data-i18n="ws.btn_instalar">Instalar</button>
+          </div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm ws-fechar-modal-instalar" data-i18n="ws.btn_fechar">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Configuração Completa do Servidor Web -->
+  <div class="modal-backdrop ws-modal-config oculto">
+    <div class="modal-box">
+      <header class="modal-header">
+        <h3 class="modal-title"><span data-i18n="ws.modal_cfg_titulo">Configurar:</span> <span class="ws-cfg-titulo"></span></h3>
+        <button type="button" class="btn btn-sm ws-fechar-modal-config">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <div class="ws-cfg-servico-bar">
+          <span class="ws-cfg-status-texto">Status: <strong class="ws-cfg-estado">...</strong></span>
+          <div class="ws-cfg-servico-btns">
+            <button type="button" class="btn btn-sm ws-srv-acao" data-acao="start" title="Iniciar" data-i18n-title="ws.tip_start"><i class="fa-solid fa-play"></i></button>
+            <button type="button" class="btn btn-sm ws-srv-acao" data-acao="stop" title="Parar" data-i18n-title="ws.tip_stop"><i class="fa-solid fa-stop"></i></button>
+            <button type="button" class="btn btn-sm ws-srv-acao" data-acao="restart" title="Reiniciar" data-i18n-title="ws.tip_restart"><i class="fa-solid fa-arrows-rotate"></i></button>
+            <button type="button" class="btn btn-sm ws-srv-acao" data-acao="test" title="Testar Sintaxe da Configuração" data-i18n-title="ws.tip_testar"><i class="fa-solid fa-check-double"></i> <span data-i18n="ws.btn_testar">Testar</span></button>
+            <button type="button" class="btn btn-sm ws-btn-ver-logs" title="Ver Logs de Erro e Acesso" data-i18n-title="ws.tip_ver_logs"><i class="fa-solid fa-file-lines"></i> <span data-i18n="ws.btn_logs">Logs</span></button>
+          </div>
+        </div>
+
+        <div class="ws-tabs">
+          <button type="button" class="btn btn-sm ws-tab active" data-tab="geral" data-i18n="ws.tab_geral">Porta &amp; VHost</button>
+          <button type="button" class="btn btn-sm ws-tab" data-tab="proxy" data-i18n="ws.tab_proxy">Proxy Reverso</button>
+          <button type="button" class="btn btn-sm ws-tab" data-tab="ssl" data-i18n="ws.tab_ssl">SSL / HTTPS</button>
+          <button type="button" class="btn btn-sm ws-tab" data-tab="sistema" data-i18n="ws.tab_php">PHP &amp; Remoção</button>
+        </div>
+
+        <!-- Aba 1: Porta, Document Root e Index -->
+        <form class="ws-form-geral ws-tab-painel" data-painel="geral">
+          <div class="form-group">
+            <label class="form-label" for="ws-cfg-porta" data-i18n="ws.lbl_porta">Porta de Escuta HTTP</label>
+            <input type="number" id="ws-cfg-porta" class="form-input ws-input-porta" min="1" max="65535" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ws-cfg-root" data-i18n="ws.lbl_root">Document Root (Diretório Raiz)</label>
+            <input type="text" id="ws-cfg-root" class="form-input ws-input-root" placeholder="/var/www/nginx" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ws-cfg-dominio" data-i18n="ws.lbl_dominio">Domínio / Server Name (opcional)</label>
+            <input type="text" id="ws-cfg-dominio" class="form-input ws-input-dominio" placeholder="meusite.com.br ou _">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ws-cfg-index" data-i18n="ws.lbl_index">Arquivo Padrão (DirectoryIndex)</label>
+            <input type="text" id="ws-cfg-index" class="form-input ws-input-index" placeholder="index.php index.html">
+          </div>
+
+          <div class="ws-tab-acoes">
+            <button type="submit" class="btn btn-sm btn-primary" data-i18n="ws.btn_salvar_geral">Salvar Porta e VHost</button>
+          </div>
+        </form>
+
+        <!-- Aba 2: Proxy Reverso Rápido -->
+        <form class="ws-form-proxy ws-tab-painel oculto" data-painel="proxy">
+          <p class="texto-muted ws-dica" data-i18n="ws.dica_proxy">Cria um Virtual Host apontando um domínio para uma aplicação interna (Docker, Node, Go, Ollama, etc.).</p>
+          <div class="form-group">
+            <label class="form-label" for="ws-px-dominio" data-i18n="ws.lbl_px_dominio">Domínio Público</label>
+            <input type="text" id="ws-px-dominio" class="form-input ws-input-px-dominio" placeholder="app.seudominio.com.br" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ws-px-destino" data-i18n="ws.lbl_px_destino">Destino Interno (Host:Porta)</label>
+            <input type="text" id="ws-px-destino" class="form-input ws-input-px-destino" placeholder="127.0.0.1:8080" required>
+          </div>
+          <div class="ws-tab-acoes">
+            <button type="submit" class="btn btn-sm btn-primary" data-i18n="ws.btn_criar_proxy">Criar Proxy Reverso</button>
+          </div>
+        </form>
+
+        <!-- Aba 3: SSL / HTTPS -->
+        <form class="ws-form-ssl ws-tab-painel oculto" data-painel="ssl">
+          <p class="texto-muted ws-dica" data-i18n="ws.dica_ssl">Gera certificado HTTPS gratuito via Let's Encrypt (Certbot) ou certificado local autoassinado.</p>
+          <div class="form-group">
+            <label class="form-label" for="ws-ssl-tipo" data-i18n="ws.lbl_ssl_tipo">Tipo de Certificado</label>
+            <select id="ws-ssl-tipo" class="form-select ws-select-ssl-tipo">
+              <option value="letsencrypt" data-i18n="ws.opt_ssl_le">Let's Encrypt (Domínio Público via Certbot)</option>
+              <option value="selfsigned" data-i18n="ws.opt_ssl_self">Autoassinado Local (Homelab / IP Interno)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ws-ssl-dominio" data-i18n="ws.lbl_ssl_dominio">Domínio ou IP</label>
+            <input type="text" id="ws-ssl-dominio" class="form-input ws-input-ssl-dominio" placeholder="seudominio.com.br" required>
+          </div>
+          <div class="form-group ws-grupo-ssl-email">
+            <label class="form-label" for="ws-ssl-email" data-i18n="ws.lbl_ssl_email">E-mail para Let's Encrypt</label>
+            <input type="email" id="ws-ssl-email" class="form-input ws-input-ssl-email" placeholder="admin@seudominio.com.br">
+          </div>
+          <div class="ws-tab-acoes">
+            <button type="submit" class="btn btn-sm btn-primary" data-i18n="ws.btn_config_ssl">Configurar HTTPS</button>
+          </div>
+        </form>
+
+        <!-- Aba 4: PHP-FPM & Desinstalação -->
+        <div class="ws-tab-painel oculto" data-painel="sistema">
+          <div class="ws-box-sistema">
+            <strong data-i18n="ws.lbl_php_detectado">PHP-FPM Detectado:</strong>
+            <span class="ws-php-info" data-i18n="ws.verificando">Verificando...</span>
+            <button type="button" class="btn btn-sm ws-btn-instalar-php" data-i18n="ws.btn_instalar_php">Instalar PHP-FPM</button>
+          </div>
+
+          <div class="ws-box-perigo">
+            <div>
+              <strong data-i18n="ws.lbl_desinstalar_tit">Desinstalar Servidor Web</strong>
+              <div class="texto-muted ws-inst-desc" data-i18n="ws.desc_desinstalar">Remove completamente o pacote, arquivos de serviço e configuração residual.</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger ws-btn-desinstalar" data-i18n="ws.btn_desinstalar">Desinstalar</button>
+          </div>
+        </div>
+
+        <p class="texto-erro ws-cfg-erro oculto"></p>
+        <p class="texto-sucesso ws-cfg-ok oculto"></p>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm ws-fechar-modal-config" data-i18n="ws.btn_fechar">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Logs do Servidor Web -->
+  <div class="modal-backdrop ws-modal-logs oculto">
+    <div class="modal-box modal-lg">
+      <header class="modal-header">
+        <h3 class="modal-title"><span data-i18n="ws.modal_logs_titulo">Logs:</span> <span class="ws-logs-titulo"></span></h3>
+        <button type="button" class="btn btn-sm ws-fechar-modal-logs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <pre class="ws-logs-pre"></pre>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm ws-btn-recarregar-logs"><i class="fa-solid fa-rotate"></i> <span data-i18n="ws.btn_atualizar">Atualizar</span></button>
+        <button type="button" class="btn btn-sm btn-primary ws-fechar-modal-logs" data-i18n="ws.btn_fechar">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Template de Linha Condensada -->
+  <template class="tpl-ws-linha">
+    <tr>
+      <td class="col-estado">
+        <i class="fa-solid fa-globe item-icone-ws"></i>
+      </td>
+      <td class="col-servidor">
+        <div class="item-nome"></div>
+        <div class="item-porta"></div>
+      </td>
+      <td class="col-info">
+        <div class="item-vhosts"></div>
+        <div class="item-root"></div>
+      </td>
+      <td class="col-acoes">
+        <div class="ws-grupo-btns">
+          <button type="button" class="btn btn-sm item-btn-toggle" title="Iniciar / Parar">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+          <button type="button" class="btn btn-sm item-btn-config" title="Configurar servidor web" data-i18n-title="ws.tip_config">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</article>

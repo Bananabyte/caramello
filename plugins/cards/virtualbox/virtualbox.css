@@ -1,0 +1,227 @@
+.card-virtualbox .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-virtualbox .vb-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-virtualbox .vb-banner-dep {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.card-virtualbox .vb-resumo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-virtualbox .vb-tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.card-virtualbox .vb-tabela {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.card-virtualbox .vb-tabela th,
+.card-virtualbox .vb-tabela td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.card-virtualbox .vb-tabela th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.card-virtualbox .col-status {
+  width: 28px;
+  text-align: center;
+}
+
+.card-virtualbox .col-nome {
+  width: 32%;
+}
+
+.card-virtualbox .col-hw {
+  width: 20%;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.card-virtualbox .col-rede {
+  width: 16%;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.card-virtualbox .col-acoes {
+  width: 135px;
+  text-align: right;
+  overflow: visible;
+}
+
+.card-virtualbox .vb-icone-status {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.card-virtualbox .vb-icone-status.ativa {
+  color: var(--success);
+  opacity: 1;
+}
+
+.card-virtualbox .vb-icone-status.pausada {
+  color: var(--warning);
+  opacity: 1;
+}
+
+.card-virtualbox .vb-vm-nome {
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-virtualbox .vb-vm-os {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  line-height: 1.2;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-virtualbox .vb-grupo-btns {
+  display: inline-flex;
+  gap: 3px;
+  justify-content: flex-end;
+}
+
+.card-virtualbox .vb-grupo-btns .btn {
+  padding: 4px 6px;
+}
+
+.card-virtualbox .vb-vazio {
+  text-align: center;
+  padding: 16px 0 6px;
+}
+
+.card-virtualbox .vb-card-rodape {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-virtualbox .vb-select-usuario {
+  width: auto;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+}
+
+.card-virtualbox .vb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.card-virtualbox .vb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.card-virtualbox .vb-modal-acoes-dir {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.card-virtualbox .vb-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-virtualbox .vb-tab.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.card-virtualbox .vb-aviso-ligada,
+.card-virtualbox .vb-usb-nota {
+  margin-bottom: 10px;
+}
+
+.card-virtualbox .vb-snap-barra {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-virtualbox .vb-lista-snaps,
+.card-virtualbox .vb-lista-usb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.card-virtualbox .vb-item-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  gap: 10px;
+}
+
+.card-virtualbox .vb-item-acoes {
+  display: flex;
+  gap: 6px;
+}
+
+@media (max-width: 680px) {
+  .card-virtualbox .vb-grid-2,
+  .card-virtualbox .vb-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

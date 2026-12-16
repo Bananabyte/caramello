@@ -1,0 +1,228 @@
+.card-backups .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-backups .bk-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-backups .bk-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-backups .bk-subtitulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 8px 0 6px;
+  letter-spacing: 0.03em;
+}
+
+.card-backups .bk-subtitulo-arquivos {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.card-backups .bk-tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.card-backups .bk-tabela {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.card-backups .bk-tabela th,
+.card-backups .bk-tabela td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.card-backups .bk-tabela th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.card-backups .col-st {
+  width: 22px;
+  text-align: center;
+}
+
+.card-backups .col-nome {
+  width: 24%;
+  font-weight: 600;
+}
+
+.card-backups .col-origem {
+  width: 30%;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.card-backups .col-agenda {
+  width: 22%;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.card-backups .col-acoes {
+  width: 132px;
+  text-align: right;
+}
+
+.card-backups .col-arq-nome {
+  width: 46%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.card-backups .col-arq-data {
+  width: 24%;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.card-backups .col-arq-tam {
+  width: 14%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.card-backups .col-arq-acoes {
+  width: 76px;
+  text-align: right;
+}
+
+.card-backups .bk-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.card-backups .bk-dot.ativo {
+  background: var(--success);
+}
+
+.card-backups .bk-dot.pausado {
+  background: var(--warning);
+}
+
+.card-backups .bk-grupo-btns {
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.card-backups .bk-grupo-btns .btn {
+  padding: 4px 7px;
+}
+
+.card-backups .bk-vazio-rotinas,
+.card-backups .bk-vazio-arquivos {
+  text-align: center;
+  padding: 12px 0 4px;
+  font-size: 0.85rem;
+}
+
+.card-backups .bk-card-rodape {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.card-backups .bk-rodape-acoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.card-backups .bk-grid-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card-backups .bk-textarea {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  width: 100%;
+  resize: vertical;
+}
+
+.card-backups .bk-bancos-box,
+.card-backups .bk-nuvem-box {
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.card-backups .bk-nuvem-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-backups .bk-ajuda-nuvem {
+  font-size: 0.78rem;
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.card-backups .bk-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.card-backups .bk-check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.card-backups .bk-log-saida {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  max-height: 360px;
+  overflow: auto;
+  white-space: pre-wrap;
+  margin: 0;
+}

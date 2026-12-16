@@ -1,0 +1,332 @@
+<article class="card card-bancos">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-solid fa-database"></i>
+      <span data-i18n="bc.titulo">Bancos de Dados</span>
+    </div>
+    <button type="button" class="btn btn-sm bc-btn-atualizar" title="Atualizar lista" data-i18n-title="bc.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <!-- Banner exibido se nenhum motor de banco estiver instalado -->
+    <div class="bc-banner-dep oculto">
+      <p class="texto-erro" data-i18n="bc.sem_motor">Nenhum servidor de banco de dados (MariaDB, PostgreSQL ou Redis) detectado.</p>
+      <div class="bc-banner-botoes">
+        <button type="button" class="btn btn-sm btn-primary bc-btn-instalar-mariadb">
+          <i class="fa-solid fa-terminal"></i> <span data-i18n="bc.instalar_mariadb">Instalar MariaDB</span>
+        </button>
+        <button type="button" class="btn btn-sm bc-btn-instalar-pgsql">
+          <i class="fa-solid fa-terminal"></i> <span data-i18n="bc.instalar_pgsql">Instalar PostgreSQL</span>
+        </button>
+        <button type="button" class="btn btn-sm bc-btn-instalar-redis">
+          <i class="fa-solid fa-terminal"></i> <span data-i18n="bc.instalar_redis">Instalar Redis</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bc-conteudo">
+      <!-- Tabela compacta dos servidores (MariaDB, PostgreSQL e Redis) com ícone de status à esquerda -->
+      <table class="bc-tabela-motores">
+        <thead>
+          <tr>
+            <th class="col-motor-icone" title="Status"></th>
+            <th class="col-motor-srv" data-i18n="bc.col_srv">Servidor</th>
+            <th class="col-motor-acoes" data-i18n="bc.col_ctrl">Controles</th>
+          </tr>
+        </thead>
+        <tbody class="bc-lista-motores"></tbody>
+      </table>
+
+      <!-- Tabela de bancos de dados SQL -->
+      <table class="bc-tabela">
+        <thead>
+          <tr>
+            <th class="col-motor" data-i18n="bc.col_motor">Motor</th>
+            <th class="col-nome" data-i18n="bc.col_nome">Banco de Dados</th>
+            <th class="col-tam" data-i18n="bc.col_tam">Tamanho</th>
+            <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="bc-lista"></tbody>
+      </table>
+
+      <p class="bc-vazio texto-muted oculto" data-i18n="bc.vazio">Nenhum banco de dados criado ainda.</p>
+      <p class="bc-feedback oculto"></p>
+
+      <!-- Rodapé alinhado à direita (padrão Sistema & Hardware / Usuários) -->
+      <div class="bc-rodape-acoes">
+        <button type="button" class="btn btn-sm bc-btn-novo-usuario" title="Criar usuário e permissões" data-i18n-title="bc.tip_novo_usr">
+          <i class="fa-solid fa-user-plus"></i> <span data-i18n="bc.btn_usuario">Usuário</span>
+        </button>
+        <button type="button" class="btn btn-sm bc-btn-novo-banco" title="Criar novo banco de dados" data-i18n-title="bc.tip_novo_banco">
+          <i class="fa-solid fa-database"></i> <span data-i18n="bc.btn_banco">Banco</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template de linha da tabela de servidores -->
+  <template class="tpl-bc-motor">
+    <tr>
+      <td class="col-motor-icone">
+        <i class="fa-solid fa-database item-motor-icone" title=""></i>
+      </td>
+      <td class="col-motor-srv">
+        <span class="srv-nome"></span>
+        <span class="srv-info"></span>
+      </td>
+      <td class="col-motor-acoes">
+        <button type="button" class="btn btn-sm btn-primary item-btn-instalar oculto" title="Instalar servidor" data-i18n-title="bc.tip_instalar">
+          <i class="fa-solid fa-download"></i> <span data-i18n="bc.btn_instalar">Instalar</span>
+        </button>
+        <button type="button" class="btn btn-sm item-btn-iniciar oculto" title="Iniciar serviço" data-i18n-title="bc.tip_iniciar">
+          <i class="fa-solid fa-play"></i>
+        </button>
+        <button type="button" class="btn btn-sm item-btn-reiniciar oculto" title="Reiniciar serviço" data-i18n-title="bc.tip_reiniciar">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-danger item-btn-parar oculto" title="Parar serviço" data-i18n-title="bc.tip_parar">
+          <i class="fa-solid fa-stop"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-danger item-btn-flush oculto" title="Limpar cache Redis (FLUSHALL)" data-i18n-title="bc.tip_flush">
+          <i class="fa-solid fa-broom"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Template de linha da tabela de bancos -->
+  <template class="tpl-bc-linha">
+    <tr>
+      <td><span class="badge item-motor"></span></td>
+      <td class="item-nome" title=""></td>
+      <td class="item-tam"></td>
+      <td class="col-acoes">
+        <button type="button" class="btn btn-sm item-btn-editar" title="Configurar Charset/Collation e Permissões" data-i18n-title="bc.tip_editar_banco">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-danger item-btn-remover" title="Excluir banco de dados" data-i18n-title="bc.tip_remover_banco">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Template de linha da tabela de usuários vinculados no Modal de Edição -->
+  <template class="tpl-bc-perm-linha">
+    <tr>
+      <td class="perm-usuario" title=""></td>
+      <td class="perm-host" title=""></td>
+      <td><span class="badge perm-nivel"></span></td>
+      <td class="col-perm-acoes">
+        <button type="button" class="btn btn-sm perm-btn-editar" title="Editar permissão, origem ou senha" data-i18n-title="bc.tip_editar_perm">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-danger perm-btn-revogar" title="Revogar acesso deste usuário ao banco" data-i18n-title="bc.tip_revogar">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Modal 1: Criar Banco de Dados -->
+  <div class="modal-backdrop bc-modal-banco oculto">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="bc.modal_banco_titulo">Criar Novo Banco de Dados</h3>
+        <button type="button" class="btn btn-sm bc-fechar-modal-banco" title="Fechar" data-i18n-title="bc.tip_fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="bc-form-banco">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" data-i18n="bc.lbl_motor">Motor de Banco</label>
+            <select class="form-select bc-select-banco-motor"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="bc.lbl_nome_banco">Nome do Banco de Dados</label>
+            <input type="text" class="form-input bc-input-banco-nome" placeholder="Ex: app_producao" data-i18n-placeholder="bc.ph_nome_banco" required />
+          </div>
+
+          <div class="bc-grid-2">
+            <div class="form-group">
+              <label class="form-label" data-i18n="bc.lbl_charset">Charset / Encoding</label>
+              <select class="form-select bc-select-banco-charset"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="bc.lbl_collate">Collation (Ordenação)</label>
+              <select class="form-select bc-select-banco-collate"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="bc.lbl_dono">Usuário Dono (opcional — cria e vincula automaticamente)</label>
+            <input type="text" class="form-input bc-input-banco-dono" placeholder="Ex: app_user" data-i18n-placeholder="bc.ph_dono" />
+          </div>
+
+          <div class="form-group bc-grupo-senha-dono oculto">
+            <label class="form-label" data-i18n="bc.lbl_senha_dono">Senha do Usuário Dono</label>
+            <input type="password" class="form-input bc-input-banco-senha" placeholder="Mínimo 4 caracteres" data-i18n-placeholder="bc.ph_senha_min" />
+          </div>
+
+          <p class="bc-modal-banco-erro texto-erro oculto"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn bc-fechar-modal-banco" data-i18n="bc.btn_cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-primary bc-btn-salvar-banco" data-i18n="bc.btn_criar_banco">Criar Banco</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Criar Usuário Rápido -->
+  <div class="modal-backdrop bc-modal-usuario oculto">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="bc.modal_usr_titulo">Criar Usuário / Permissões</h3>
+        <button type="button" class="btn btn-sm bc-fechar-modal-usuario" title="Fechar" data-i18n-title="bc.tip_fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="bc-form-usuario">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" data-i18n="bc.lbl_motor">Motor de Banco</label>
+            <select class="form-select bc-select-usr-motor"></select>
+          </div>
+
+          <div class="bc-grid-2">
+            <div class="form-group">
+              <label class="form-label" data-i18n="bc.lbl_nome_usr">Nome do Usuário</label>
+              <input type="text" class="form-input bc-input-usr-nome" placeholder="Ex: relatorios_user" data-i18n-placeholder="bc.ph_nome_usr" required />
+            </div>
+
+            <div class="form-group bc-grupo-usr-host">
+              <label class="form-label" data-i18n="bc.lbl_host">Origem / Host</label>
+              <input type="text" class="form-input bc-input-usr-host" value="localhost" placeholder="localhost, % ou IP" data-i18n-placeholder="bc.ph_host" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="bc.lbl_senha_usr">Senha do Usuário</label>
+            <input type="password" class="form-input bc-input-usr-senha" placeholder="Mínimo 4 caracteres" data-i18n-placeholder="bc.ph_senha_min" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="bc.lbl_acesso_banco">Conceder Acesso ao Banco</label>
+            <select class="form-select bc-select-usr-banco" required></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="bc.lbl_nivel_priv">Nível de Permissão</label>
+            <select class="form-select bc-select-usr-priv">
+              <option value="ALL" data-i18n="bc.opt_priv_all_full">Acesso Total (ALL PRIVILEGES)</option>
+              <option value="WRITE" data-i18n="bc.opt_priv_write_full">Leitura e Escrita sem Delete (SELECT, INSERT, UPDATE)</option>
+              <option value="SELECT" data-i18n="bc.opt_priv_select_full">Somente Leitura (SELECT)</option>
+            </select>
+          </div>
+
+          <p class="bc-modal-usr-erro texto-erro oculto"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn bc-fechar-modal-usuario" data-i18n="bc.btn_cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-primary bc-btn-salvar-usr" data-i18n="bc.btn_salvar_usr">Criar / Aplicar Permissões</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Editar Banco (Charset/Collation e Permissões de Usuários) -->
+  <div class="modal-backdrop bc-modal-editar oculto">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title"><span data-i18n="bc.modal_edit_titulo">Configurar Banco:</span> <span class="bc-edit-titulo"></span></h3>
+        <button type="button" class="btn btn-sm bc-fechar-modal-editar" title="Fechar" data-i18n-title="bc.tip_fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Seção 1: Charset & Collation -->
+        <form class="bc-form-edit-charset">
+          <div class="bc-grid-2">
+            <div class="form-group">
+              <label class="form-label" data-i18n="bc.lbl_charset">Charset / Encoding</label>
+              <select class="form-select bc-select-edit-charset"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="bc.lbl_collate">Collation (Ordenação)</label>
+              <select class="form-select bc-select-edit-collate"></select>
+            </div>
+          </div>
+          <div class="bc-edit-charset-acoes">
+            <span class="texto-muted bc-nota-pgsql-charset oculto" data-i18n="bc.nota_pgsql">No PostgreSQL, Encoding e Collation são fixos após a criação do banco.</span>
+            <button type="submit" class="btn btn-sm btn-primary bc-btn-salvar-charset">
+              <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="bc.btn_aplicar_charset">Aplicar Charset / Collation</span>
+            </button>
+          </div>
+        </form>
+
+        <hr class="bc-divisor" />
+
+        <!-- Seção 2: Usuários, Origem e Permissões -->
+        <h4 class="bc-subtitulo" data-i18n="bc.sub_usrs_acesso">Usuários com Acesso ao Banco</h4>
+
+        <table class="bc-tabela-perms">
+          <thead>
+            <tr>
+              <th class="col-perm-usr" data-i18n="bc.col_usr">Usuário</th>
+              <th class="col-perm-host" data-i18n="bc.col_origem">Origem</th>
+              <th class="col-perm-priv" data-i18n="bc.col_perm">Permissão</th>
+              <th class="col-perm-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="bc-lista-perms"></tbody>
+        </table>
+
+        <p class="bc-perms-vazio texto-muted oculto" data-i18n="bc.perms_vazio">Nenhum usuário vinculado a este banco.</p>
+
+        <form class="bc-form-edit-perm">
+          <h5 class="bc-subtitulo-menor bc-form-perm-titulo" data-i18n="bc.sub_conceder_acesso">Conceder ou Editar Acesso</h5>
+          <div class="bc-grid-4">
+            <div class="form-group">
+              <label class="form-label" data-i18n="bc.col_usr">Usuário</label>
+              <input type="text" class="form-input bc-input-perm-usr" placeholder="Ex: app_user" data-i18n-placeholder="bc.ph_dono" required />
+            </div>
+            <div class="form-group bc-grupo-perm-host">
+              <label class="form-label" data-i18n="bc.lbl_host">Origem / Host</label>
+              <input type="text" class="form-input bc-input-perm-host" value="localhost" placeholder="localhost ou %" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="bc.col_perm">Permissão</label>
+              <select class="form-select bc-select-perm-priv">
+                <option value="ALL" data-i18n="bc.opt_priv_all">Acesso Total (ALL)</option>
+                <option value="WRITE" data-i18n="bc.opt_priv_write">Escrita s/ Delete</option>
+                <option value="SELECT" data-i18n="bc.opt_priv_select">Somente Leitura</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="bc.lbl_senha_opt">Senha (opcional p/ editar)</label>
+              <input type="password" class="form-input bc-input-perm-senha" placeholder="Nova ou p/ criar" data-i18n-placeholder="bc.ph_senha_opt" />
+            </div>
+          </div>
+          <div class="bc-edit-perm-acoes">
+            <button type="button" class="btn btn-sm bc-btn-limpar-perm oculto" data-i18n="bc.btn_cancelar_edicao">Cancelar Edição</button>
+            <button type="submit" class="btn btn-sm btn-primary bc-btn-salvar-perm">
+              <i class="fa-solid fa-check"></i> <span data-i18n="bc.btn_salvar_perm">Salvar Permissão</span>
+            </button>
+          </div>
+        </form>
+
+        <p class="bc-modal-edit-msg oculto"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn bc-fechar-modal-editar" data-i18n="bc.btn_fechar">Fechar</button>
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,20 @@
+{
+  "id": "rede",
+  "nome": "Rede e Interfaces",
+  "descricao": "Gerenciamento de interfaces, IP estático/DHCP, gateway, DNS, Wi-Fi (scan e autenticação), VLAN e Bridge via NetworkManager.",
+  "icone": "fa-solid fa-network-wired",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 20,
+  "scripts": [
+    "listar.sh",
+    "configurar_ip.sh",
+    "criar_virtual.sh",
+    "alternar_estado.sh",
+    "escanear_wifi.sh",
+    "conectar_wifi.sh"
+  ],
+  "dependencias": [
+    "nmcli"
+  ]
+}

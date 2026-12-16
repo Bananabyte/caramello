@@ -1,0 +1,25 @@
+{
+  "id": "bancos",
+  "nome": "Bancos de Dados",
+  "descricao": "Gerenciamento de MariaDB/MySQL, PostgreSQL e Redis: status, controle de serviços, bancos (charset/collate), usuários, permissões e cache.",
+  "icone": "fa-solid fa-database",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 30,
+  "scripts": [
+    "listar.sh",
+    "servico.sh",
+    "criar_banco.sh",
+    "criar_usuario.sh",
+    "remover_banco.sh",
+    "redis_flush.sh",
+    "detalhes_banco.sh",
+    "alterar_banco.sh",
+    "remover_permissao.sh"
+  ],
+  "dependencias": [
+    "mysql",
+    "psql",
+    "redis-cli"
+  ]
+}

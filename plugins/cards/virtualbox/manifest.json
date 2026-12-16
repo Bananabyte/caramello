@@ -1,0 +1,20 @@
+{
+  "id": "virtualbox",
+  "nome": "Máquinas Virtuais (VirtualBox)",
+  "descricao": "Criação, gerenciamento e configuração de VMs VirtualBox (CPU, RAM, Disco, ISO, Rede, Snapshots e USB).",
+  "icone": "fa-solid fa-cubes",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 58,
+  "scripts": [
+    "listar.sh",
+    "criar.sh",
+    "energia.sh",
+    "configurar.sh",
+    "snapshot.sh",
+    "usb.sh"
+  ],
+  "dependencias": [
+    "VBoxManage"
+  ]
+}

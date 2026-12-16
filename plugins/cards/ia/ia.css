@@ -1,0 +1,185 @@
+.card-ia .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-ia .ia-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-ia .ia-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-ia .ia-subtitulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 6px 0 8px;
+  letter-spacing: 0.03em;
+}
+
+.card-ia .ia-subtitulo-modelos {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.card-ia .ia-motores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-ia .ia-motor-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.card-ia .ia-motor-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.card-ia .ia-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+
+.card-ia .ia-dot.ativo {
+  background: var(--success);
+}
+
+.card-ia .ia-dot.parado {
+  background: var(--warning);
+}
+
+.card-ia .ia-motor-nome {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.card-ia .ia-motor-sub {
+  font-size: 0.76rem;
+}
+
+.card-ia .ia-tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.card-ia .ia-tabela {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.card-ia .ia-tabela th,
+.card-ia .ia-tabela td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.card-ia .ia-tabela th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.card-ia .col-mod-nome {
+  width: 44%;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.card-ia .col-mod-tam {
+  width: 18%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.card-ia .col-mod-data {
+  width: 22%;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.card-ia .col-mod-acoes {
+  width: 78px;
+  text-align: right;
+}
+
+.card-ia .ia-grupo-btns {
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.card-ia .ia-grupo-btns .btn {
+  padding: 4px 7px;
+}
+
+.card-ia .ia-vazio-modelos {
+  text-align: center;
+  padding: 14px 0 4px;
+  font-size: 0.86rem;
+}
+
+.card-ia .ia-card-rodape {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.card-ia .ia-rodape-acoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.card-ia .ia-presets-box {
+  margin-bottom: 12px;
+}
+
+.card-ia .ia-presets-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.card-ia .ia-ajuda-pull {
+  font-size: 0.8rem;
+  margin: 0;
+  line-height: 1.4;
+}

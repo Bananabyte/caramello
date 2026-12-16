@@ -1,0 +1,329 @@
+.card-discos .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-discos .dc-subtitulo-header {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--success);
+  margin-top: 2px;
+}
+
+.card-discos .dc-lista-discos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-discos .dc-bloco-disco {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.card-discos .dc-disco-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-discos .dc-disco-ident {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-discos .dc-disco-icone {
+  color: var(--primary);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.card-discos .dc-disco-caminho {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.card-discos .dc-disco-modelo {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-discos .dc-badge-tamanho {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 2px 9px;
+  flex-shrink: 0;
+}
+
+.card-discos .dc-tabela-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  padding: 7px 0 4px;
+}
+
+.card-discos .dc-particoes-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-discos .dc-particao-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.card-discos .dc-particao-item:first-child {
+  border-top: none;
+}
+
+.card-discos .dc-part-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-discos .dc-part-linha1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-discos .dc-part-nome {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.card-discos .dc-pill-fs {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.card-discos .dc-pill-sistema {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--success);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.card-discos .dc-pill-fstab {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.card-discos .dc-part-linha2 {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-discos .dc-barra-wrap {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.card-discos .dc-barra-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.card-discos .dc-barra-fill.alerta {
+  background: var(--warning);
+}
+
+.card-discos .dc-barra-fill.critico {
+  background: var(--danger);
+}
+
+.card-discos .dc-part-acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.card-discos .dc-part-acoes .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.card-discos .dc-vazio {
+  text-align: center;
+  padding: 1.2rem 0.5rem;
+  font-size: 0.86rem;
+}
+
+.card-discos .dc-feedback {
+  margin-top: 10px;
+  font-size: 0.82rem;
+}
+
+.card-discos .dc-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.card-discos .dc-rodape-status {
+  font-size: 0.75rem;
+}
+
+.card-discos .dc-rodape-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.card-discos .dc-cfg-resumo {
+  padding: 8px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+
+.card-discos .dc-box-opcao,
+.card-discos .dc-box-perigo {
+  padding: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+}
+
+.card-discos .dc-box-opcao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-discos .dc-box-perigo {
+  border-color: var(--danger);
+}
+
+.card-discos .dc-perigo-topo {
+  margin-bottom: 8px;
+}
+
+.card-discos .dc-format-linha {
+  display: flex;
+  gap: 8px;
+}
+
+.card-discos .dc-desc-pequena {
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+
+.card-discos .dc-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.card-discos .dc-cfg-aviso-sistema {
+  padding: 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.card-discos .dc-fstab-pre {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.card-discos .modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 8, 15, 0.78);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.card-discos .modal-overlay.oculto {
+  display: none;
+}
+
+.card-discos .modal-overlay .modal-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}

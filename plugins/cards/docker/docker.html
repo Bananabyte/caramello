@@ -1,0 +1,220 @@
+<article class="card card-docker">
+  <header class="card-header">
+    <div class="card-title">
+      <i class="fa-brands fa-docker"></i>
+      <span data-i18n="dk.titulo">Containers Docker</span>
+    </div>
+    <button type="button" class="btn btn-sm dk-btn-atualizar" title="Atualizar lista" data-i18n-title="dk.tip_atualizar">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
+  </header>
+
+  <div class="card-body">
+    <div class="dk-banner-dep oculto">
+      <p class="texto-erro dk-msg-dep" data-i18n="dk.sem_docker">O Docker não está instalado neste servidor.</p>
+      <div class="dk-btns-distro">
+        <button type="button" class="btn btn-sm btn-primary dk-btn-inst-debian">
+          <i class="fa-solid fa-terminal"></i> Instalar (Debian / Ubuntu)
+        </button>
+        <button type="button" class="btn btn-sm dk-btn-inst-oficial">
+          <i class="fa-solid fa-cloud-arrow-down"></i> Script Oficial
+        </button>
+      </div>
+    </div>
+
+    <div class="dk-banner-servico oculto">
+      <p class="texto-erro dk-msg-servico" data-i18n="dk.daemon_parado">O serviço do Docker (daemon) parece estar parado ou inacessível.</p>
+      <button type="button" class="btn btn-sm btn-primary dk-btn-iniciar-daemon">
+        <i class="fa-solid fa-play"></i> <span data-i18n="dk.iniciar_daemon">Iniciar Serviço Docker</span>
+      </button>
+    </div>
+
+    <div class="dk-conteudo">
+      <div class="dk-resumo">
+        <span class="badge badge-success dk-cont-ativos">0 ativos</span>
+        <span class="badge badge-muted dk-cont-parados">0 parados</span>
+        <span class="badge badge-muted dk-cont-stacks">0 stacks</span>
+      </div>
+
+      <div class="dk-banner-compose oculto">
+        <span class="texto-muted" data-i18n="dk.aviso_compose">Para usar + Compose, instale o pacote docker-compose:</span>
+        <button type="button" class="btn btn-sm btn-primary dk-btn-inst-compose">
+          <i class="fa-solid fa-terminal"></i> <span data-i18n="dk.inst_compose">Instalar Docker Compose</span>
+        </button>
+      </div>
+
+      <!-- Stacks Docker Compose -->
+      <div class="dk-secao-stacks oculto">
+        <div class="dk-subtitulo" data-i18n="dk.sub_stacks">Stacks (Docker Compose)</div>
+        <div class="dk-tabela-wrap">
+          <table class="dk-tabela">
+            <thead>
+              <tr>
+                <th class="col-st-nome" data-i18n="dk.col_stack">Stack</th>
+                <th class="col-st-servicos" data-i18n="dk.col_servicos">Serviços</th>
+                <th class="col-st-acoes" data-i18n="rede.acoes">Ações</th>
+              </tr>
+            </thead>
+            <tbody class="dk-lista-stacks"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Containers -->
+      <div class="dk-subtitulo dk-subtitulo-containers">Containers</div>
+      <div class="dk-tabela-wrap">
+        <table class="dk-tabela">
+          <thead>
+            <tr>
+              <th class="col-status"></th>
+              <th class="col-nome" data-i18n="dk.col_container">Container</th>
+              <th class="col-imagem" data-i18n="dk.col_imagem">Imagem</th>
+              <th class="col-recursos" data-i18n="dk.col_cpu_ram">CPU / RAM</th>
+              <th class="col-portas" data-i18n="dk.col_portas">Portas</th>
+              <th class="col-acoes" data-i18n="rede.acoes">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="dk-lista"></tbody>
+        </table>
+      </div>
+      <p class="dk-vazio texto-muted oculto" data-i18n="dk.vazio">Nenhum container encontrado neste servidor.</p>
+
+      <footer class="dk-card-rodape">
+        <div class="dk-rodape-acoes">
+          <button type="button" class="btn btn-sm dk-btn-prune" title="Limpar containers parados e imagens sem uso" data-i18n-title="dk.tip_prune">
+            <i class="fa-solid fa-broom"></i> <span data-i18n="dk.btn_limpar">Limpar</span>
+          </button>
+          <button type="button" class="btn btn-sm dk-btn-novo-compose" title="Criar ou subir uma stack Docker Compose" data-i18n-title="dk.tip_compose">
+            <i class="fa-solid fa-layer-group"></i> <span data-i18n="dk.btn_compose">+ Compose</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Docker Compose -->
+  <div class="modal-backdrop dk-modal-compose oculto">
+    <div class="modal-box modal-lg">
+      <header class="modal-header">
+        <h3 class="modal-title dk-modal-compose-titulo" data-i18n="dk.modal_nova_stack">Nova Stack (Docker Compose)</h3>
+        <button type="button" class="btn btn-sm dk-btn-fechar-compose">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="dk-templates-box">
+          <span class="form-label" data-i18n="dk.modelos_prontos">Modelos Prontos (clique para preencher):</span>
+          <div class="dk-templates-lista">
+            <button type="button" class="btn btn-sm dk-tpl-btn" data-tpl="whoami">
+              <i class="fa-solid fa-flask"></i> <span data-i18n="dk.tpl_whoami">Teste Rápido (Whoami :8091)</span>
+            </button>
+            <button type="button" class="btn btn-sm dk-tpl-btn" data-tpl="portainer">
+              <i class="fa-brands fa-docker"></i> <span data-i18n="dk.tpl_portainer">Portainer CE (:9000)</span>
+            </button>
+            <button type="button" class="btn btn-sm dk-tpl-btn" data-tpl="openwebui">
+              <i class="fa-solid fa-robot"></i> <span data-i18n="dk.tpl_openwebui">Open WebUI / Ollama (:3080)</span>
+            </button>
+            <button type="button" class="btn btn-sm dk-tpl-btn" data-tpl="uptime">
+              <i class="fa-solid fa-heart-pulse"></i> <span data-i18n="dk.tpl_uptime">Uptime Kuma (:3001)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="dk-inp-stack-nome" data-i18n="dk.lbl_nome_stack">Nome da Stack (letras minúsculas, números e hífen)</label>
+          <input type="text" id="dk-inp-stack-nome" class="form-input dk-inp-stack-nome" placeholder="ex: teste-whoami">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="dk-inp-stack-yaml" data-i18n="dk.lbl_yaml">Conteúdo do docker-compose.yml</label>
+          <textarea id="dk-inp-stack-yaml" class="form-input dk-textarea-yaml" rows="11" spellcheck="false"></textarea>
+        </div>
+
+        <p class="dk-compose-feedback texto-erro oculto"></p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm dk-btn-fechar-compose-rodape" data-i18n="dk.btn_cancelar">Cancelar</button>
+        <button type="button" class="btn btn-sm btn-primary dk-btn-salvar-stack">
+          <i class="fa-solid fa-play"></i> <span data-i18n="dk.btn_salvar_stack">Salvar e Subir Stack</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Logs -->
+  <div class="modal-backdrop dk-modal-logs oculto">
+    <div class="modal-box modal-lg">
+      <header class="modal-header">
+        <h3 class="modal-title dk-modal-logs-titulo" data-i18n="dk.modal_logs_titulo">Logs do Container</h3>
+        <button type="button" class="btn btn-sm dk-btn-fechar-logs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <pre class="dk-logs-conteudo"></pre>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm dk-btn-recarregar-logs">
+          <i class="fa-solid fa-rotate"></i> <span data-i18n="dk.btn_atualizar_logs">Atualizar Logs</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary dk-btn-fechar-logs-rodape" data-i18n="dk.btn_fechar">Fechar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Template Stack -->
+  <template class="tpl-dk-stack">
+    <tr>
+      <td class="col-st-nome dk-st-nome"></td>
+      <td class="col-st-servicos dk-st-servicos"></td>
+      <td class="col-st-acoes">
+        <div class="dk-grupo-btns">
+          <button type="button" class="btn btn-sm dk-btn-st-up" title="Subir / Atualizar Stack (up -d)" data-i18n-title="dk.tip_st_up">
+            <i class="fa-solid fa-play"></i>
+          </button>
+          <button type="button" class="btn btn-sm dk-btn-st-editar" title="Editar docker-compose.yml" data-i18n-title="dk.tip_st_editar">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+          <button type="button" class="btn btn-sm dk-btn-st-down" title="Parar Stack (down)" data-i18n-title="dk.tip_st_down">
+            <i class="fa-solid fa-stop"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-danger dk-btn-st-rm" title="Derrubar e Remover Stack" data-i18n-title="dk.tip_st_rm">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Template Container -->
+  <template class="tpl-dk-linha">
+    <tr>
+      <td class="col-status">
+        <span class="dk-dot" title="Status"></span>
+      </td>
+      <td class="col-nome dk-cel-nome"></td>
+      <td class="col-imagem dk-cel-imagem"></td>
+      <td class="col-recursos dk-cel-recursos"></td>
+      <td class="col-portas dk-cel-portas"></td>
+      <td class="col-acoes">
+        <div class="dk-grupo-btns">
+          <button type="button" class="btn btn-sm dk-btn-start" title="Iniciar" data-i18n-title="dk.tip_start">
+            <i class="fa-solid fa-play"></i>
+          </button>
+          <button type="button" class="btn btn-sm dk-btn-stop" title="Parar" data-i18n-title="dk.tip_stop">
+            <i class="fa-solid fa-stop"></i>
+          </button>
+          <button type="button" class="btn btn-sm dk-btn-restart" title="Reiniciar" data-i18n-title="dk.tip_restart">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+          <button type="button" class="btn btn-sm dk-btn-logs" title="Ver Logs" data-i18n-title="dk.tip_logs">
+            <i class="fa-solid fa-file-lines"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-danger dk-btn-rm" title="Remover Container" data-i18n-title="dk.tip_rm">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</article>

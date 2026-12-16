@@ -1,0 +1,21 @@
+{
+  "id": "backups",
+  "nome": "Backups & Agendamento",
+  "descricao": "Programação de backups automáticos de pastas e bancos de dados, envio remoto via rclone, retenção e restauração.",
+  "icone": "fa-solid fa-box-archive",
+  "grupo": "infra",
+  "ativo_padrao": true,
+  "ordem_padrao": 65,
+  "scripts": [
+    "listar.sh",
+    "salvar_rotina.sh",
+    "executar.sh",
+    "alternar.sh",
+    "excluir_rotina.sh",
+    "excluir_arquivo.sh"
+  ],
+  "dependencias": [
+    "tar",
+    "gzip"
+  ]
+}

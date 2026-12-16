@@ -1,0 +1,261 @@
+.card-webserver .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-webserver .ws-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-webserver .ws-tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.card-webserver .ws-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.85rem;
+}
+
+.card-webserver .ws-tabela th,
+.card-webserver .ws-tabela td {
+  padding: 0.5rem 0.4rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.card-webserver .ws-tabela th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-webserver .ws-tabela .col-estado {
+  width: 32px;
+  text-align: center;
+}
+
+.card-webserver .ws-tabela .col-servidor {
+  width: 36%;
+}
+
+.card-webserver .ws-tabela .col-info {
+  width: 44%;
+}
+
+.card-webserver .ws-tabela .col-acoes {
+  width: 78px;
+  text-align: right;
+}
+
+.card-webserver .item-icone-ws {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.card-webserver .item-icone-ws.ativo {
+  color: var(--success);
+  opacity: 1;
+}
+
+.card-webserver .item-nome {
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-webserver .item-porta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  line-height: 1.2;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-webserver .item-vhosts {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-webserver .item-root {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  line-height: 1.2;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-webserver .ws-grupo-btns {
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.card-webserver .ws-grupo-btns .btn {
+  padding: 4px 7px;
+}
+
+.card-webserver .item-btn-toggle.ligado {
+  color: var(--success);
+}
+
+.card-webserver .item-btn-toggle.desligado {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.card-webserver .ws-vazio {
+  text-align: center;
+  padding: 1.25rem 0.5rem;
+  font-size: 0.88rem;
+}
+
+.card-webserver .ws-feedback {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.card-webserver .ws-card-rodape {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.card-webserver .ws-rodape-acoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.card-webserver .ws-dica {
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+
+.card-webserver .ws-lista-instaladores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-webserver .ws-inst-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.card-webserver .ws-inst-desc {
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+
+.card-webserver .ws-cfg-servico-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+}
+
+.card-webserver .ws-cfg-servico-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.card-webserver .ws-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.card-webserver .ws-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.card-webserver .ws-tab-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.card-webserver .ws-box-sistema,
+.card-webserver .ws-box-perigo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+}
+
+.card-webserver .ws-box-perigo {
+  border-color: var(--danger);
+}
+
+.card-webserver .ws-logs-pre {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  max-height: 400px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0;
+}
