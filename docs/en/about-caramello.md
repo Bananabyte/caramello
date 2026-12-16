@@ -51,14 +51,23 @@ Traditional control panels often demand heavy runtimes (Node.js, PHP, extra data
 
 Built around Titi's geometric silhouette, balancing warmth with technical clarity:
 
-* **Typography:** Primary *Noto Sans Arabic Bold* | Secondary *Noto Sans Mono Regular*
-* **Color Palette:**
-  * White — `#FFFFFF`
-  * Caramel Orange — `#D68600`
-  * Accent Blue — `#2979FF`
-  * Deep Navy — `#0B1120`
-
----
+<table>
+<td width="460px">
+<br>
+Typography:<br>
+Primary *Noto Sans Arabic Bold* <br> 
+Secondary *Noto Sans Mono Regular*<br>
+Color Palette:<br>
+White — `#FFFFFF`<br>
+Caramel Orange — `#D68600`<br>
+Accent Blue — `#2979FF`<br>
+Deep Navy — `#0B1120`<br><br>
+</td>
+<td width="400px">
+<p align="center">
+  <img src="../../system/ui/img/logo-horizontal.svg" width="360px">
+</p>
+</td>
 
 ## 6. Why It Is Worth Checking Out
 
