@@ -13,6 +13,15 @@ Mas caramelo também tem gosto de infância. Para quem cresceu entre as décadas
 
 Cachorro, doce ou lembrança: **caramelo** é uma palavra carregada de proximidade e confiança.
 
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="../titi01.jpeg" alt="Titi descansando no sofá" width="160"></td>
+    <td align="center" width="25%"><img src="../titi02.jpeg" alt="Titi de pijama amarelo" width="160"></td>
+    <td align="center" width="25%"><img src="../titi03.jpeg" alt="Titi descansando no sofá" width="160"></td>
+    <td align="center" width="25%"><img src="../titi04.jpeg" alt="Titi de pijama amarelo" width="160"></td>
+  </tr>
+</table>
+
 ---
 
 ## 2. Conheça a Titi: a inspiração por trás do mascote
