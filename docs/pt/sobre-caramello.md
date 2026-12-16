@@ -58,13 +58,14 @@ A identidade parte do desenho geométrico inspirado na Titi, equilibrando person
 <td width="460px">
 <br>
 Tipografia:
-  Primária *Noto Sans Arabic Bold*<br> 
-  Secundária *Noto Sans Mono Regular</small><br>
+<sup>  Primária *Noto Sans Arabic Bold*<br> </sup>
+<sup>  Secundária *Noto Sans Mono Regular</small><br></sup>
 Paleta Cromática:<br>
-  * Branco — `#FFFFFF`<br>
-  * Laranja Caramelo — `#D68600`<br>
-  * Azul Destaque — `#2979FF`<br>
-  * Azul-Marinho Profundo — `#0B1120`<br><br>
+<sup>Branco — `#FFFFFF`<br></sup>
+<sup>Laranja Caramelo — `#D68600`<br></sup>
+<sup>Azul Destaque — `#2979FF`<br></sup>
+<sup>Azul-Marinho Profundo — `#0B1120`<br></sup>
+<br>
 </td>
 <td width="400px">
 <p align="center">
