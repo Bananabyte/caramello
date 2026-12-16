@@ -30,6 +30,7 @@ Assim como a Titi está sempre por perto — seja acompanhando o dia a dia no so
     <td align="center" width="25%"><img src="../titi04.jpeg" alt="Titi de pijama amarelo" width="160"></td>
   </tr>
 </table>
+
 ---
 
 ## 3. comPanel: Painel e Companheiro
@@ -52,6 +53,14 @@ Painéis tradicionais de administração costumam exigir runtimes pesados (Node.
 ## 5. Identidade Visual
 
 A identidade parte do desenho geométrico inspirado na Titi, equilibrando personalidade e precisão técnica:
+
+<table>
+  <tr width="100%">
+    <td align="center" width="33%"><img src="../logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="320px"></td>
+    <td align="center" width="33%"><img src="../logo-vertical" alt="aplicação do logotipo vetical" width="320px"></td>
+
+  </tr>
+</table>
 
 * **Tipografia:** Primária *Noto Sans Arabic Bold* | Secundária *Noto Sans Mono Regular*
 * **Paleta Cromática:**
