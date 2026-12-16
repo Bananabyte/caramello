@@ -22,7 +22,6 @@
 
 ---
 <h2>Overview<br><sup>$\color{gray}{\text{Visão Geral}}$</sup></h2>
-<h2>Overview<br><sub>Visão Geral</sub></h2>
 
 <table>
   <tr>
@@ -54,6 +53,7 @@
 ---
 
 <h2>Built-in &amp; Official Modules<br><sub>Módulos Nativos &amp; Plugins Oficiais</sub></h2>
+<h2>Built-in &amp; Official Modules<br><sup>$\color{gray}{\text{Módulos Nativos &amp; Plugins Oficiais}}$</sup></h2>
 
 <table>
   <tr>
