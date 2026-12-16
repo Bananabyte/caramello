@@ -45,7 +45,7 @@ caramello/                          # Repositório principal (pasta local: ~/meu
 │   ├── empacotar-deb.sh            # Construtor do pacote oficial caramello_1.1.0_amd64.deb
 │   └── empacotar-plugins.sh        # Empacotador dos 15 plugins .zip v1.1.0 + SHA256SUMS.txt
 ├── dist/                           # Artefatos gerados (.deb e plugins-zip/, ignorados no Git)
-└── documentacao/
+└── docs/
     ├── checkpoint.md               # Histórico de progresso e estado atual (v1.1.0)
     ├── escopo.md                   # Roadmap e fases do produto
     ├── estrutura.md                # Arquitetura de pastas e responsabilidades
