@@ -19,7 +19,16 @@ The mascot and soul of **Caramello** were inspired by **Titi**, the creator's ow
 
 Just like Titi is always nearby — keeping watch from the couch overlooking the mountains or rocking her yellow robot pajamas — Caramello was designed to be that exact kind of companion on your Linux server: faithful, lightweight, vigilant, and effortless to live with. A personal story distilled into a sharp, geometric brand mark.
 
----
+<center>
+  <table>
+  <tr width="100%">
+    <td align="center" width="25%"><img src="../titi01.jpeg" width="200"></td>
+    <td align="center" width="25%"><img src="../titi02.jpeg" width="200"></td>
+    <td align="center" width="25%"><img src="../titi03.jpeg" width="200"></td>
+    <td align="center" width="25%"><img src="../titi04.jpeg" width="200"></td>
+  </tr>
+</table>
+</center>
 
 ## 3. comPanel: Panel + Companion
 
