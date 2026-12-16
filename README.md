@@ -84,15 +84,15 @@
 ---
 <h2>Quick Installation | Debian | Ubuntu<br><sup>$\color{gray}{\text{Instalação Rápida | Debian | Ubuntu}}$</sup></h2>
 
-<table width="100%" >
+<table min-width="100%" >
 
   <tr>
     <td valign="top">
       Download the latest 
       <code>.deb</code> package and optional plugin <code>.zip</code> archives from <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:
-      <pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
+      <small><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
 sudo dpkg -i caramello_1.1.0_amd64.deb
-sudo journalctl -u caramello -n 20</pre>
+sudo journalctl -u caramello -n 20</pre></small>
       Open <code>https://&lt;SERVER-IP&gt;:8080</code> and upload additional plugin <code>.zip</code> files under <strong>Plugins</strong>.
     </td>
   </tr>
