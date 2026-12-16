@@ -51,9 +51,7 @@
 </table>
 
 ---
-
-<h2>Built-in &amp; Official Modules<br><sub>Módulos Nativos &amp; Plugins Oficiais</sub></h2>
-<h2>Built-in|Official Modules<br><sup>$\color{gray}{\text{Módulos Nativos|Plugins Oficiais}}$</sup></h2>
+<h2>Built-in | Official Modules<br><sup>$\color{gray}{\text{Módulos Nativos | Plugins Oficiais}}$</sup></h2>
 
 <table>
   <tr>
@@ -84,8 +82,7 @@
 </table>
 
 ---
-
-<h2>Quick Installation (Debian / Ubuntu)<br><sub>Instalação Rápida (Debian / Ubuntu)</sub></h2>
+<h2>Quick Installation | Debian | Ubuntu<br><sup>$\color{gray}{\text{Instalação Rápida | Debian | Ubuntu}}$</sup></h2>
 
 <table>
   <tr>
@@ -111,8 +108,7 @@ sudo journalctl -u caramello -n 20</pre>
 </table>
 
 ---
-
-<h2>Documentation<br><sub>Documentação</sub></h2>
+<h2>Documentation<br><sup>$\color{gray}{\text{Documentação}}$</sup></h2>
 
 <table>
   <tr>
