@@ -1,0 +1,58 @@
+# CARAMELLO — Your best comPanel
+> **Language:** English | [Português (BR)](../pt/sobre-caramello.md)
+
+**Technology can have personality too.**
+
+---
+
+## 1. Every Brazilian Has a Story with a "Caramelo"
+
+In Brazil, the *vira-lata caramelo* (the beloved golden-caramel mixed-breed dog) is a cultural icon — friendly, resilient, present in every neighborhood, and synonymous with loyalty and warmth.
+
+At the same time, *caramelo* carries the nostalgia of homemade milk-and-sugar sweets from childhood. Whether as a loyal dog or a fond memory, the word **caramelo** stands for familiarity, affection, and trust.
+
+---
+
+## 2. Meet Titi: The Inspiration Behind the Mascot
+
+The mascot and soul of **Caramello** were inspired by **Titi**, the creator's own golden-cream mixed-breed dog.
+
+Just like Titi is always nearby — keeping watch from the couch overlooking the mountains or rocking her yellow robot pajamas — Caramello was designed to be that exact kind of companion on your Linux server: faithful, lightweight, vigilant, and effortless to live with. A personal story distilled into a sharp, geometric brand mark.
+
+---
+
+## 3. comPanel: Panel + Companion
+
+The tagline **Your best comPanel** blends *panel* and *companion*. Rather than a cold, bloated dashboard, Caramello acts as a reliable partner to manage, troubleshoot, and monitor Linux servers every day — without draining the very resources it is meant to oversee.
+
+---
+
+## 4. Why Caramello Exists & What You Gain
+
+Traditional control panels often demand heavy runtimes (Node.js, PHP, extra databases, or dozens of background services), consume hundreds of megabytes of RAM at idle, and expose broad attack surfaces. **Caramello** solves this by design:
+
+* **Ultra-Lightweight Single Go Binary (`~2.8 MB`):** Statically compiled (`CGO_ENABLED=0`) with all UI assets embedded (`//go:embed`), running with minimal CPU and memory footprint — from homelabs and Raspberry Pis to production VPS and bare-metal servers.
+* **Cryptographic Integrity & Hardening:** Every plugin `.sh`/`.py` script is verified against an **AES-256-GCM + SHA-256** encrypted vault with strict `root:root` (`0750`) ownership enforcement, paired with zero-inline CSP, `HttpOnly` sessions, CSRF tokens, IP brute-force lockout, RBAC (`Admin`, `Operator`, `Viewer`), and immutable audit logs.
+* **Modular Architecture Without Core Bloat:** 4 built-in native telemetry cards (`CPU`, `Memory`, `System`, `Live Journald Logs`) + **15 official `.zip` plugins** (`Network`, `Users`, `Disks`, `Firewall`, `Web Servers`, `Databases`, `Samba/NFS`, `Network Hosts`, `VirtualBox`, `Docker`, `S.M.A.R.T.`, `Cron`, `Backups + rclone`, `Local AI Ollama/Llama.cpp`, and `AI Assistant`).
+* **Fluid Daily Workflow:** Native bilingual UI (`EN-US` & `PT-BR`), integrated Web Terminal (PTY), collapsible sidebar with **Modal Focus Mode**, and an adaptive **4 / 6 / 8-column** grid for Full HD, 2K, and 4K monitors.
+
+---
+
+## 5. Visual Identity
+
+Built around Titi's geometric silhouette, balancing warmth with technical clarity:
+
+* **Typography:** Primary *Noto Sans Arabic Bold* | Secondary *Noto Sans Mono Regular*
+* **Color Palette:**
+  * White — `#FFFFFF`
+  * Caramel Orange — `#D68600`
+  * Accent Blue — `#2979FF`
+  * Deep Navy — `#0B1120`
+
+---
+
+## 6. Why It Is Worth Checking Out
+
+If you manage Linux servers and want an **open-source, auditable, single-binary panel** that installs in seconds via `.deb`, respects your hardware, and even includes a **bilingual AI Assistant** pre-loaded with the panel's own interface map, **Caramello** is built for you.
+
+**Caramello. Your best comPanel.**
