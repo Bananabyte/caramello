@@ -85,10 +85,7 @@
 <h2>Quick Installation | Debian | Ubuntu<br><sup>$\color{gray}{\text{Instalação Rápida | Debian | Ubuntu}}$</sup></h2>
 
 <table>
-  <tr>
-    <th width="50%">🇺🇸 English</th>
-    <th width="50%">🇧🇷 Português (BR)</th>
-  </tr>
+
   <tr>
     <td valign="top">
       Download the latest <code>.deb</code> package and optional plugin <code>.zip</code> archives from <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:
