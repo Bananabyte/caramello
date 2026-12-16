@@ -25,10 +25,10 @@ Assim como a Titi está sempre por perto — seja acompanhando o dia a dia no so
 <center>
   <table>
   <tr width="100%">
-    <td align="center" width="25%"><img src="../titi01.jpeg" alt="Titi descansando no sofá" width="160"></td>
-    <td align="center" width="25%"><img src="../titi02.jpeg" alt="Titi de pijama amarelo" width="160"></td>
-    <td align="center" width="25%"><img src="../titi03.jpeg" alt="Titi descansando no sofá" width="160"></td>
-    <td align="center" width="25%"><img src="../titi04.jpeg" alt="Titi de pijama amarelo" width="160"></td>
+    <td align="center" width="25%"><img src="../titi01.jpeg" width="200"></td>
+    <td align="center" width="25%"><img src="../titi02.jpeg" width="200"></td>
+    <td align="center" width="25%"><img src="../titi03.jpeg" width="200"></td>
+    <td align="center" width="25%"><img src="../titi04.jpeg" width="200"></td>
   </tr>
 </table>
 </center>
