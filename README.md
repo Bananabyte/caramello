@@ -20,6 +20,10 @@
   <a href="https://github.com/Bananabyte/caramello/releases">Download Releases</a>
 </p>
 
+<p align="center">
+  <img src="docs/screen01.png" alt="Caramello Dashboard Screenshot" width="960">
+</p>
+
 ---
 <h2>Overview<br><sup>$\color{gray}{\text{Visão Geral}}$</sup></h2>
 
