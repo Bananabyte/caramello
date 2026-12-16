@@ -57,7 +57,7 @@ A identidade parte do desenho geométrico inspirado na Titi, equilibrando person
 <table>
 <td width="460px">
 <br>
-Tipografia:
+Tipografia:<br>
 <sup>  Primária *Noto Sans Arabic Bold*<br> </sup>
 <sup>  Secundária *Noto Sans Mono Regular</small><br></sup>
 $\color{orange}{\text{Paleta Cromática:}}$<br>
