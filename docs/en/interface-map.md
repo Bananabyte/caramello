@@ -1,6 +1,6 @@
 # Interface Map — Caramello ("Your best companel")
 
-> **Language:** English | [Architecture Structure](structure.md)
+> **Language:** English | [Português (BR)](../pt/mapa-interface.md)
 
 ## 1. Global Layout Shell
 * **Login Screen (`/login`):**
