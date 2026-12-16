@@ -32,7 +32,6 @@ Assim como a Titi está sempre por perto — seja acompanhando o dia a dia no so
   </tr>
 </table>
 </center>
----
 
 ## 3. comPanel: Painel e Companheiro
 
