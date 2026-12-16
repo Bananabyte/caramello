@@ -54,14 +54,14 @@ Built around Titi's geometric silhouette, balancing warmth with technical clarit
 <table>
 <td width="460px">
 <br>
-Typography:<br>
-Primary *Noto Sans Arabic Bold* <br> 
-Secondary *Noto Sans Mono Regular*<br>
-$\color{orange}{\text{Color Palette:}}$<br>Color Palette:<br>
-<sup></sup>White — `#FFFFFF`<br></sup>
-Caramel Orange — `#D68600`<br>
-Accent Blue — `#2979FF`<br>
-Deep Navy — `#0B1120`<br><br>
+Typography:<br>$\color{orange}{\text{Typography:}}$<br>
+<sup>Primary: Noto Sans Arabic Bold <br> </sup>
+<sup>Secondary: Noto Sans Mono Regular<br></sup>
+$\color{orange}{\text{Color Palette:}}$<br>
+<sup>White — `#FFFFFF`<br></sup>
+<sup>Caramel Orange — `#D68600`<br></sup>
+<sup>Accent Blue — `#2979FF`<br></sup>
+<sup>Deep Navy — `#0B1120`<br><br></sup>
 </td>
 <td width="400px">
 <p align="center">
