@@ -53,15 +53,13 @@ Painéis tradicionais de administração costumam exigir runtimes pesados (Node.
 ## 5. Identidade Visual
 
 A identidade parte do desenho geométrico inspirado na Titi, equilibrando personalidade e precisão técnica:
-<center>
-<table border="0">
-  <tr width="100%">
-    <td align="center" width="50%" border="0"><img src="https://github.com/Bananabyte/caramello/blob/main/system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="320px"></td>
-    <td align="center" width="50%" border="0"><img src="../../system/ui/img/logo-vertical.svg" alt="aplicação do logotipo vetical" width="320px"></td>
 
-  </tr>
-</table>
-</center>
+<p align="center">
+  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="320px">
+  <img src="../../system/ui/img/logo-vertical.svg" alt="aplicação do logotipo vetical" width="320px">
+</p>
+
+
 
 * **Tipografia:** Primária *Noto Sans Arabic Bold* | Secundária *Noto Sans Mono Regular*
 * **Paleta Cromática:**
