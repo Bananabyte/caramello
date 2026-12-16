@@ -56,8 +56,8 @@ A identidade parte do desenho geométrico inspirado na Titi, equilibrando person
 
 <table>
   <tr width="100%">
-    <td align="center" width="33%"><img src="./system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="320px"></td>
-    <td align="center" width="33%"><img src="../../system/ui/img/logo-vertical" alt="aplicação do logotipo vetical" width="320px"></td>
+    <td align="center" width="33%"><img src="https://github.com/Bananabyte/caramello/blob/main/system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="320px"></td>
+    <td align="center" width="33%"><img src="./../system/ui/img/logo-vertical" alt="aplicação do logotipo vetical" width="320px"></td>
 
   </tr>
 </table>
