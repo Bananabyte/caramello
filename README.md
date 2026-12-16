@@ -21,13 +21,13 @@
 </p>
 
 ---
-
+<h2>Overview<br><sup>$\color{gray}{\text{Visão Geral}}$</sup></h2>
 <h2>Overview<br><sub>Visão Geral</sub></h2>
 
 <table>
   <tr>
-    <th width="50%">🇺🇸 English</th>
-    <th width="50%">🇧🇷 Português (BR)</th>
+    <th width="50%">🇺🇸 <br> English</th>
+    <th width="50%">🇧🇷 <br> Português (BR)</th>
   </tr>
   <tr>
     <td valign="top">
