@@ -55,18 +55,22 @@ Painéis tradicionais de administração costumam exigir runtimes pesados (Node.
 
 A identidade parte do desenho geométrico inspirado na Titi, equilibrando personalidade e precisão técnica:
 
-<p align="center">
-  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="420px">
-</p>
-
-
-
+<table>
+<td>
 * **Tipografia:** Primária *Noto Sans Arabic Bold* | Secundária *Noto Sans Mono Regular*
 * **Paleta Cromática:**
   * Branco — `#FFFFFF`
   * Laranja Caramelo — `#D68600`
   * Azul Destaque — `#2979FF`
   * Azul-Marinho Profundo — `#0B1120`
+</td>
+<td>
+<p align="center">
+  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="420px">
+</p>
+</td>
+</table>
+
 
 ---
 
