@@ -1,0 +1,142 @@
+<p align="center">
+  <img src="system/ui/img/logo-horizontal.svg" alt="Caramello — Your best companel" width="340">
+</p>
+
+<p align="center">
+  <strong>Lightweight, secure, single-binary Go administration and monitoring panel for Linux servers.</strong><br>
+  <sub>Painel leve, seguro e modular em binário único Go para administração e monitoramento de servidores Linux.</sub>
+</p>
+
+<p align="center">
+  <img src="https://shields.io" alt="Version v1.1.0">
+  <img src="https://shields.io" alt="Go Static Binary">
+  <img src="https://shields.io" alt="Linux">
+  <img src="https://shields.io" alt="i18n">
+</p>
+
+<p align="center">
+  <a href="docs/en/checkpoint.md">English Docs</a> •
+  <a href="docs/pt/checkpoint.md">Documentação (PT-BR)</a> •
+  <a href="https://github.com">Download Releases</a>
+</p>
+
+---
+
+<h2>Overview<br><sub>Visão Geral</sub></h2>
+
+<table>
+  <tr>
+    <th width="50%">🇺🇸 English</th>
+    <th width="50%">🇧🇷 Português (BR)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <strong>Caramello</strong> (<em>"Your best companel"</em>) is a modular Linux server control panel compiled into a single static Go binary (<code>~2.8 MB</code>) with a zero-framework HTML5, CSS3, and native JavaScript ES Modules frontend.
+      <ul>
+        <li><strong>Zero Runtime Bloat:</strong> Embedded UI assets (<code>//go:embed</code>), native HTTPS/TLS, and <code>systemd</code> integration.</li>
+        <li><strong>Cryptographic Plugin Security:</strong> Every <code>.sh</code> and <code>.py</code> script is verified against an <strong>AES-256-GCM + SHA-256</strong> vault with strict <code>root:root</code> (<code>0750</code>) ownership.</li>
+        <li><strong>Strict Web Hardening:</strong> Zero-inline CSP, <code>HttpOnly</code> sessions, CSRF tokens, IP brute-force lockout, RBAC (<code>Admin</code>, <code>Operator</code>, <code>Viewer</code>), and audit logs.</li>
+        <li><strong>Responsive &amp; Compact UI:</strong> Native <code>EN-US</code> / <code>PT-BR</code> localization, collapsible sidebar with <strong>Modal Focus Mode</strong>, integrated <strong>Web Terminal (PTY)</strong>, and adaptive <strong>4 / 6 / 8-column</strong> grid.</li>
+      </ul>
+    </td>
+    <td valign="top">
+      <strong>Caramello</strong> (<em>"Your best companel"</em>) é um painel modular de administração de servidores Linux compilado em binário único Go (<code>~2,8 MB</code>) com frontend puro em HTML5, CSS3 e JavaScript ES Modules (zero frameworks).
+      <ul>
+        <li><strong>Zero Dependências Pesadas:</strong> Interface embutida (<code>//go:embed</code>), HTTPS/TLS nativo e integração <code>systemd</code>.</li>
+        <li><strong>Segurança Criptográfica de Plugins:</strong> Todo script <code>.sh</code> e <code>.py</code> é validado contra um cofre <strong>AES-256-GCM + SHA-256</strong> com posse estrita <code>root:root</code> (<code>0750</code>).</li>
+        <li><strong>Blindagem Web Estrita:</strong> CSP sem código inline, sessões <code>HttpOnly</code>, tokens CSRF, bloqueio contra força bruta, RBAC (<code>Admin</code>, <code>Operador</code>, <code>Leitor</code>) e auditoria.</li>
+        <li><strong>Interface Responsiva &amp; Compacta:</strong> Tradução nativa <code>EN-US</code> / <code>PT-BR</code>, sidebar retrátil com <strong>Modo Foco em Modal</strong>, <strong>Terminal Web (PTY)</strong> e grid adaptativo de <strong>4 / 6 / 8 colunas</strong>.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+<h2>Built-in &amp; Official Modules<br><sub>Módulos Nativos &amp; Plugins Oficiais</sub></h2>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>🇺🇸 Module (EN)</th>
+    <th>🇧🇷 Módulo (PT-BR)</th>
+    <th>Summary / Resumo</th>
+  </tr>
+  <tr><td><code>cpu</code></td><td><strong>Processor (CPU)</strong></td><td><strong>Processador (CPU)</strong></td><td>Real-time core load &amp; load average / Carga em tempo real por núcleo</td></tr>
+  <tr><td><code>memoria</code></td><td><strong>Memory (RAM)</strong></td><td><strong>Memória (RAM)</strong></td><td>Physical RAM &amp; Swap usage / Uso de RAM física e Swap</td></tr>
+  <tr><td><code>sistema</code></td><td><strong>System &amp; Hardware</strong></td><td><strong>Sistema &amp; Hardware</strong></td><td>OS, kernel, uptime &amp; hardware / SO, kernel, tempo ligado e hardware</td></tr>
+  <tr><td><code>logs</code></td><td><strong>System Logs (Journald)</strong></td><td><strong>Logs do Sistema (Journald)</strong></td><td>Live SSE log stream &amp; <code>.txt</code> export / Stream SSE ao vivo e exportação <code>.txt</code></td></tr>
+  <tr><td><code>rede</code></td><td><strong>Network &amp; Interfaces</strong></td><td><strong>Rede e Interfaces</strong></td><td>IPv4, DNS, Wi-Fi, VLAN &amp; Bridge / IPv4, DNS, Wi-Fi, VLAN e Bridge</td></tr>
+  <tr><td><code>usuarios</code></td><td><strong>Users &amp; Groups</strong></td><td><strong>Usuários &amp; Grupos</strong></td><td>Linux users, groups &amp; <code>sudo</code> / Usuários Linux, grupos e <code>sudo</code></td></tr>
+  <tr><td><code>discos</code></td><td><strong>Disks &amp; Partitions</strong></td><td><strong>Discos &amp; Partições</strong></td><td><code>/etc/fstab</code> UUID mounts &amp; SWAP / Montagens UUID no <code>/etc/fstab</code> e SWAP</td></tr>
+  <tr><td><code>firewall</code></td><td><strong>Firewall</strong></td><td><strong>Firewall</strong></td><td>UFW &amp; Firewalld rule manager / Gerenciador de regras UFW e Firewalld</td></tr>
+  <tr><td><code>webserver</code></td><td><strong>Web Servers</strong></td><td><strong>Servidores Web</strong></td><td>Nginx, Apache, OLS, Lighttpd &amp; SSL / Nginx, Apache, OLS, Lighttpd e SSL</td></tr>
+  <tr><td><code>bancos</code></td><td><strong>Databases</strong></td><td><strong>Bancos de Dados</strong></td><td>MariaDB/MySQL, PostgreSQL &amp; Redis / MariaDB/MySQL, PostgreSQL e Redis</td></tr>
+  <tr><td><code>shares</code></td><td><strong>File Shares</strong></td><td><strong>Compartilhamentos</strong></td><td>Samba (SMB/CIFS) &amp; NFS exports / Compartilhamentos Samba e NFS</td></tr>
+  <tr><td><code>maquinas</code></td><td><strong>Network Hosts</strong></td><td><strong>Máquinas na Rede</strong></td><td>ARP LAN scanner &amp; ICMP ping / Varredura ARP local e ping ICMP</td></tr>
+  <tr><td><code>virtualbox</code></td><td><strong>Virtual Machines</strong></td><td><strong>Máquinas Virtuais</strong></td><td>VirtualBox headless, snapshots &amp; USB / VirtualBox headless, snapshots e USB</td></tr>
+  <tr><td><code>docker</code></td><td><strong>Docker Containers</strong></td><td><strong>Containers Docker</strong></td><td>Compose stacks, containers &amp; logs / Stacks Compose, containers e logs</td></tr>
+  <tr><td><code>smart</code></td><td><strong>Disk Health</strong></td><td><strong>Saúde dos Discos</strong></td><td>S.M.A.R.T. health &amp; self-tests / Diagnóstico S.M.A.R.T. e autotestes</td></tr>
+  <tr><td><code>cron</code></td><td><strong>Scheduled Tasks</strong></td><td><strong>Tarefas Agendadas</strong></td><td>Crontab presets &amp; schedules / Agendamentos Crontab e atalhos</td></tr>
+  <tr><td><code>backups</code></td><td><strong>Backups &amp; Snapshots</strong></td><td><strong>Backups &amp; Agendamento</strong></td><td><code>.tar.gz</code>, DB dumps &amp; <code>rclone</code> / Rotinas <code>.tar.gz</code>, dumps e <code>rclone</code></td></tr>
+  <tr><td><code>ia</code></td><td><strong>Local AI</strong></td><td><strong>IA Local</strong></td><td>Ollama, Llama.cpp &amp; GPU models / Ollama, Llama.cpp e modelos GPU</td></tr>
+  <tr><td><code>assistente-ia</code></td><td><strong>AI Assistant</strong></td><td><strong>Assistente IA</strong></td><td>Bilingual multi-provider AI chat / Chat técnico bilíngue multi-provedor</td></tr>
+</table>
+
+---
+
+<h2>Quick Installation (Debian / Ubuntu)<br><sub>Instalação Rápida (Debian / Ubuntu)</sub></h2>
+
+<table>
+  <tr>
+    <th width="50%">🇺🇸 English</th>
+    <th width="50%">🇧🇷 Português (BR)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      Download the latest <code>.deb</code> package and optional plugin <code>.zip</code> archives from <a href="https://github.com">Releases</a>:
+      <pre lang="bash">wget https://github.com
+sudo dpkg -i caramello_1.1.0_amd64.deb
+sudo journalctl -u caramello -n 20</pre>
+      Open <code>https://&lt;SERVER-IP&gt;:8080</code> and upload additional plugin <code>.zip</code> files under <strong>Plugins</strong>.
+    </td>
+    <td valign="top">
+      Baixe o pacote <code>.deb</code> mais recente e os pacotes <code>.zip</code> opcionais em <a href="https://github.com">Releases</a>:
+      <pre lang="bash">wget https://github.com
+sudo dpkg -i caramello_1.1.0_amd64.deb
+sudo journalctl -u caramello -n 20</pre>
+      Acesse <code>https://&lt;IP-DO-SERVIDOR&gt;:8080</code> e envie os arquivos <code>.zip</code> de plugins em <strong>Plugins</strong>.
+    </td>
+  </tr>
+</table>
+
+---
+
+<h2>Documentation<br><sub>Documentação</sub></h2>
+
+<table>
+  <tr>
+    <th width="50%">🇺🇸 English (<code>docs/en/</code>)</th>
+    <th width="50%">🇧🇷 Português (BR) (<code>docs/pt/</code>)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <ul>
+        <li><a href="docs/en/checkpoint.md">Project Checkpoint</a></li>
+        <li><a href="docs/en/scope.md">Project Scope &amp; Roadmap</a></li>
+        <li><a href="docs/en/structure.md">Directory Structure</a></li>
+        <li><a href="docs/en/plugin-guide.md">Plugin Development Guide</a></li>
+        <li><a href="docs/en/interface-map.md">Interface Map</a></li>
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        <li><a href="docs/pt/checkpoint.md">Checkpoint do Projeto</a></li>
+        <li><a href="docs/pt/escopo.md">Escopo &amp; Roadmap</a></li>
+        <li><a href="docs/pt/estrutura.md">Estrutura de Diretórios</a></li>
+        <li><a href="docs/pt/guia-plugins.md">Guia de Desenvolvimento de Plugins</a></li>
+        <li><a href="docs/pt/mapa-interface.md">Mapa da Interface</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
