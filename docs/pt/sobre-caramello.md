@@ -13,14 +13,7 @@ Mas caramelo também tem gosto de infância. Para quem cresceu entre as décadas
 
 Cachorro, doce ou lembrança: **caramelo** é uma palavra carregada de proximidade e confiança.
 
-<table>
-  <tr>
-    <td align="center" width="25%"><img src="../titi01.jpeg" alt="Titi descansando no sofá" width="160"></td>
-    <td align="center" width="25%"><img src="../titi02.jpeg" alt="Titi de pijama amarelo" width="160"></td>
-    <td align="center" width="25%"><img src="../titi03.jpeg" alt="Titi descansando no sofá" width="160"></td>
-    <td align="center" width="25%"><img src="../titi04.jpeg" alt="Titi de pijama amarelo" width="160"></td>
-  </tr>
-</table>
+
 
 ---
 
@@ -29,7 +22,14 @@ Cachorro, doce ou lembrança: **caramelo** é uma palavra carregada de proximida
 O personagem e a alma do **Caramello** foram inspirados na **Titi**, a vira-lata caramelo (de pelagem creme-dourada e olhar atento) do próprio criador do painel.
 
 Assim como a Titi está sempre por perto — seja acompanhando o dia a dia no sofá com a serra ao fundo ou tirando onda de pijama amarelo —, o Caramello nasceu para ser exatamente isso no servidor: um companheiro fiel, leve, vigilante e fácil de conviver. Uma referência pessoal que ganhou forma em um símbolo geométrico, expressivo e cheio de personalidade.
-
+<table>
+  <tr width="100%">
+    <td align="center" width="25%"><img src="../titi01.jpeg" alt="Titi descansando no sofá" width="160"></td>
+    <td align="center" width="25%"><img src="../titi02.jpeg" alt="Titi de pijama amarelo" width="160"></td>
+    <td align="center" width="25%"><img src="../titi03.jpeg" alt="Titi descansando no sofá" width="160"></td>
+    <td align="center" width="25%"><img src="../titi04.jpeg" alt="Titi de pijama amarelo" width="160"></td>
+  </tr>
+</table>
 ---
 
 ## 3. comPanel: Painel e Companheiro
