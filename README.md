@@ -90,14 +90,14 @@
     <th width="50%">🇧🇷 Português (BR)</th>
   </tr>
   <tr>
-    <td valign="top">
+    <td width="50%" valign="top">
       Download the latest <code>.deb</code> package and optional plugin <code>.zip</code> archives from <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:
       <pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
 sudo dpkg -i caramello_1.1.0_amd64.deb
 sudo journalctl -u caramello -n 20</pre>
       Open <code>https://&lt;SERVER-IP&gt;:8080</code> and upload additional plugin <code>.zip</code> files under <strong>Plugins</strong>.
     </td>
-    <td valign="top">
+    <td width="50%" valign="top">
       Baixe o pacote <code>.deb</code> mais recente e os pacotes <code>.zip</code> opcionais em <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:
       <pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
 sudo dpkg -i caramello_1.1.0_amd64.deb
