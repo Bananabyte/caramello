@@ -57,8 +57,8 @@ Built around Titi's geometric silhouette, balancing warmth with technical clarit
 Typography:<br>
 Primary *Noto Sans Arabic Bold* <br> 
 Secondary *Noto Sans Mono Regular*<br>
-Color Palette:<br>
-White — `#FFFFFF`<br>
+$\color{orange}{\text{Color Palette:}}$<br>Color Palette:<br>
+<sup></sup>White — `#FFFFFF`<br></sup>
 Caramel Orange — `#D68600`<br>
 Accent Blue — `#2979FF`<br>
 Deep Navy — `#0B1120`<br><br>
