@@ -58,8 +58,8 @@ A identidade parte do desenho geométrico inspirado na Titi, equilibrando person
 <td width="460px">
 <br>
 Tipografia:<br>
-<sup>  Primária *Noto Sans Arabic Bold*<br> </sup>
-<sup>  Secundária *Noto Sans Mono Regular</small><br></sup>
+<sup>  Primária: Noto Sans Arabic Bold<br> </sup>
+<sup>  Secundária: Noto Sans Mono Regular</small><br></sup>
 $\color{orange}{\text{Paleta Cromática:}}$<br>
 <sup>Branco — `#FFFFFF`<br></sup>
 <sup>Laranja Caramelo — `#D68600`<br></sup>
