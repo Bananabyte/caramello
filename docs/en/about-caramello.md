@@ -68,6 +68,9 @@ $\color{orange}{\text{Color Palette:}}$<br>
   <img src="../../system/ui/img/logo-horizontal.svg" width="360px">
 </p>
 </td>
+</table>
+
+---
 
 ## 6. Why It Is Worth Checking Out
 
