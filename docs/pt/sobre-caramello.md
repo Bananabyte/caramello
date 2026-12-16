@@ -68,7 +68,7 @@ Paleta Cromática:<br>
 </td>
 <td width="250px">
 <p align="center">
-  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" min-width="220px">
+  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="240px">
 </p>
 </td>
 </table>
