@@ -81,4 +81,4 @@ $\color{orange}{\text{Paleta Cromática:}}$<br>
 
 Se você administra servidores Linux (Debian, Ubuntu ou derivados) e procura uma ferramenta **open-source, auditável, rápida de instalar via `.deb`**, que respeita o seu hardware e ainda traz um **Assistente IA bilíngue** que conhece cada tela do próprio painel, o **Caramello** foi feito para você.
 
-**Caramello. Your best comPanel.**
+<h1>**Caramello. Your best comPanel.**</h1>
