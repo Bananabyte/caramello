@@ -27,8 +27,8 @@
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  --sidebar-width-collapsed: 64px;
-  --sidebar-width-expanded: 220px;
+  --sidebar-width-collapsed: 44px;
+  --sidebar-width-expanded: 240px;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
@@ -575,7 +575,7 @@ body {
    Identidade Visual — Caramello ("Your best companel")
    ========================================================================== */
 .caramello-logo-topbar {
-  height: 34px;
+  height: 48px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -589,5 +589,18 @@ body {
   object-fit: contain;
 }
 
-.seletor-idioma-caramello { width: auto !important; min-width: 82px; height: 31px; padding: 2px 8px; font-size: 0.78rem; }
+.seletor-idioma-caramello { width: auto !important; min-width: 82px; height: 34px; padding: 2px 8px; font-size: 0.78rem; }
 .login-idioma-barra { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+
+.topbar-acoes .btn,
+.topbar-acoes .seletor-idioma-caramello {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.topbar-acoes .seletor-idioma-caramello {
+  margin-left: 14px;
+  padding: 0 10px;
+}
