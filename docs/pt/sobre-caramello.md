@@ -66,9 +66,9 @@ Paleta Cromática:<br>
   * Azul Destaque — `#2979FF`<br>
   * Azul-Marinho Profundo — `#0B1120`<br><br>
 </td>
-<td width="250px">
+<td width="400px">
 <p align="center">
-  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="240px">
+  <img src="../../system/ui/img/logo-horizontal.svg" alt="aplicação do logotipo horizontal" width="360px">
 </p>
 </td>
 </table>
