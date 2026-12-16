@@ -53,7 +53,7 @@ Built around Titi's geometric silhouette, balancing warmth with technical clarit
 
 <table>
 <td width="460px">
-<br>
+<br><br>
 Typography:<br>$\color{orange}{\text{Typography:}}$<br>
 <sup>Primary: Noto Sans Arabic Bold <br> </sup>
 <sup>Secondary: Noto Sans Mono Regular<br></sup>
