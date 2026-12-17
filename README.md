@@ -95,9 +95,9 @@
     <td width="100%" valign="top">
       Download the latest 
       <code>.deb</code> package and optional plugin <code>.zip</code> archives from <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:
-      <small><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
+      <sup><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
 sudo dpkg -i caramello_1.1.0_amd64.deb
-sudo journalctl -u caramello -n 20</pre></small>
+sudo journalctl -u caramello -n 20</pre></sup>
       <p>Open <code>https://&lt;SERVER-IP&gt;:8080</code> and upload additional plugin <code>.zip</code> files under <strong>Plugins</strong>.</p>
     </td>
   </tr>
@@ -106,9 +106,9 @@ sudo journalctl -u caramello -n 20</pre></small>
     <tr>
     <td width="100%" valign="top">
       Baixe o pacote <code>.deb</code> mais recente e os pacotes <code>.zip</code> opcionais em <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:
-      <small><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
+      <sup><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
 sudo dpkg -i caramello_1.1.0_amd64.deb
-sudo journalctl -u caramello -n 20</pre></small>
+sudo journalctl -u caramello -n 20</pre></sup>
       <p>Acesse <code>https://&lt;IP-DO-SERVIDOR&gt;:8080</code> e envie os arquivos <code>.zip</code> de plugins em <strong>Plugins</strong>.</p>
     </td>
   </tr>
