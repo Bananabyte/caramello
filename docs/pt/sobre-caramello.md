@@ -3,7 +3,7 @@
 
 **Tecnologia também pode ter personalidade.**
 
-
+<p></p>
 
 ## 1. Todo brasileiro tem uma história com um Caramelo
 
@@ -33,13 +33,13 @@ Assim como a Titi está sempre por perto — seja acompanhando o dia a dia no so
 </table>
 </center>
 
-
+<p></p>
 
 ## 3. comPanel: Painel e Companheiro
 
 A assinatura **Your best comPanel** une *panel* (painel) e *companion* (companheiro). Mais do que uma tela fria cheia de gráficos, a proposta é oferecer um parceiro confiável para administrar, diagnosticar e monitorar servidores Linux no dia a dia — sem burocracia e sem consumir os recursos da máquina que ele deveria proteger.
 
-
+<p></p>
 
 ## 4. Por que o Caramello existe e quais ganhos ele entrega?
 
@@ -50,7 +50,7 @@ Painéis tradicionais de administração costumam exigir runtimes pesados (Node.
 * **Modularidade Sem Inflar o Núcleo:** 4 cards nativos de telemetria (`CPU`, `Memória`, `Sistema`, `Logs ao vivo`) + **15 plugins oficiais** instaláveis via `.zip` sob demanda (`Rede`, `Usuários`, `Discos`, `Firewall`, `Web Servers`, `Bancos de Dados`, `Samba/NFS`, `Máquinas na Rede`, `VirtualBox`, `Docker`, `S.M.A.R.T.`, `Cron`, `Backups + rclone`, `IA Local Ollama/Llama.cpp` e `Assistente IA`).
 * **Produtividade & Experiência Fluida:** Interface bilíngue nativa (`PT-BR` e `EN-US`), Terminal Web integrado (PTY), barra lateral retrátil com **Modo Foco em Modal** e grid responsivo adaptável a telas Full HD, 2K e 4K.
 
-
+<p></p>
 
 ## 5. Identidade Visual
 
@@ -76,7 +76,7 @@ $\color{orange}{\text{Paleta Cromática:}}$<br>
 </td>
 </table>
 
-
+<p></p>
 ## 6. Por que vale a pena dar uma olhada?
 
 Se você administra servidores Linux (Debian, Ubuntu ou derivados) e procura uma ferramenta **open-source, auditável, rápida de instalar via `.deb`**, que respeita o seu hardware e ainda traz um **Assistente IA bilíngue** que conhece cada tela do próprio painel, o **Caramello** foi feito para você.
