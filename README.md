@@ -28,13 +28,13 @@
   <img src="docs/screen01.png" alt="Caramello Dashboard Screenshot" width="960">
 </p>
 
----
+
 <h2>Overview<br><sup>$\color{gray}{\text{Visão Geral}}$</sup></h2>
 
 <table>
   <tr>
-    <th width="50%">🇺🇸 <br> English</th>
-    <th width="50%">🇧🇷 <br> Português (BR)</th>
+    <th width="50%">English 🇺🇸</th>
+    <th width="50%">Português 🇧🇷</th>
   </tr>
   <tr>
     <td valign="top">
@@ -58,7 +58,7 @@
   </tr>
 </table>
 
----
+
 <h2>Built-in | Official Modules<br><sup>$\color{gray}{\text{Módulos Nativos | Plugins Oficiais}}$</sup></h2>
 
 <table>
@@ -89,7 +89,7 @@
   <tr><td><code>assistente-ia</code></td><td><strong>AI Assistant</strong></td><td><strong>Assistente IA</strong></td><td>Bilingual multi-provider AI chat / Chat técnico bilíngue multi-provedor</td></tr>
 </table>
 
----
+
 <h2>Quick Installation | Debian | Ubuntu<br><sup>$\color{gray}{\text{Instalação Rápida | Debian | Ubuntu}}$</sup></h2>
 
 <h4>English 🇺🇸</h4>
@@ -108,7 +108,7 @@
         sudo journalctl -u caramello -n 20</pre></sup>
       Acesse <code>https://&lt;IP-DO-SERVIDOR&gt;:8080</code> e envie os arquivos <code>.zip</code> de plugins em <strong>Plugins</strong>.
     
----
+
 <h2>License &amp; Credits<br><sup>$\color{gray}{\text{Licença e Créditos}}$</sup></h2>
 
 <h4>English 🇺🇸</h4>
@@ -126,7 +126,7 @@
     </ul>
 
 
----
+
 <h2>Sponsors &amp; Hall of Fame<br><sup> $\color{gray}{\text{Patrocinadores | Hall da Fama}}$ </sup></h2>
 
 <h4>English 🇺🇸</h4>
@@ -142,7 +142,7 @@
         <li><strong>Hall da Fama (Apoiadores $100+):</strong> <em>Seja o primeiro apoiador a ter seu nome, arroba ou empresa em destaque bem aqui!</em></li>
       </ul>
 
----
+
 <h2>Documentation<br><sup>$\color{gray}{\text{Documentação}}$</sup></h2>
 
 <h4>English 🇺🇸 (<code>docs/en/</code>)</h4>
