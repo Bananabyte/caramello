@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="system/ui/img/logo-horizontal.svg" alt="Caramello — Your best companel" width="340">
+  <img src="system/ui/img/logo-horizontal.svg" alt="Caramello — Your best companel" width="400">
 </p>
 
 <p align="center">
