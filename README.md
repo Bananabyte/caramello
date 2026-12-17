@@ -171,7 +171,7 @@ sudo journalctl -u caramello -n 20</pre></sup>
 ---
 <h2>Documentation<br><sup>$\color{gray}{\text{Documentação}}$</sup></h2>
 
-<table>
+<table width="100%">
   <tr>
     <th width="50%">🇺🇸 English (EN)(<code>docs/en/</code>)</th>
     <th width="50%">🇧🇷 Português (BR) (<code>docs/pt/</code>)</th>
