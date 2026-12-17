@@ -26,6 +26,7 @@ Just like Titi is always nearby — keeping watch from the couch overlooking the
     <td align="center" width="25%"><img src="../titi02.jpeg" width="200"></td>
     <td align="center" width="25%"><img src="../titi03.jpeg" width="200"></td>
     <td align="center" width="25%"><img src="../titi04.jpeg" width="200"></td>
+    <td align="center" width="25%"><img src="../titi05.jpeg" width="200"></td>
   </tr>
 </table>
 </center>
