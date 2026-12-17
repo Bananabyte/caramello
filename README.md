@@ -177,10 +177,10 @@ sudo journalctl -u caramello -n 20</pre></sup>
   </tr>
   <tr>
     <td valign="top" width="100%">
-        <a href="docs/en/about-caramello.md">About Caramello &amp; Titi (Manifesto)</a></li>
-        <a href="docs/en/checkpoint.md">Project Checkpoint</a></li>
-        <a href="docs/en/scope.md">Project Scope &amp; Roadmap</a></li>
-        <a href="docs/en/structure.md">Directory Structure</a><br>
+        <a href="docs/en/about-caramello.md">About Caramello &amp; Titi (Manifesto)</a></br>
+        <a href="docs/en/checkpoint.md">Project Checkpoint</a></br>
+        <a href="docs/en/scope.md">Project Scope &amp; Roadmap</a></br>
+        <a href="docs/en/structure.md">Directory Structure</a></br>
         <a href="docs/en/plugin-guide.md">Plugin Development Guide</a></br>
         <a href="docs/en/interface-map.md">Interface Map</a></br>
     </td>
