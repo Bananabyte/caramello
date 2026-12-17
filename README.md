@@ -30,14 +30,8 @@
 
 
 <h2>Overview<br><sup>$\color{gray}{\text{Visão Geral}}$</sup></h2>
-
-<table>
-  <tr>
-    <th width="50%">English 🇺🇸</th>
-    <th width="50%">Português 🇧🇷</th>
-  </tr>
-  <tr>
-    <td valign="top">
+    <h4>English 🇺🇸</h4>
+    
       <strong>Caramello</strong> (<em>"Your best companel"</em>) is a modular Linux server control panel compiled into a single static Go binary (<code>~2.8 MB</code>) with a zero-framework HTML5, CSS3, and native JavaScript ES Modules frontend.
       <ul>
         <li><strong>Zero Runtime Bloat:</strong> Embedded UI assets (<code>//go:embed</code>), native HTTPS/TLS, and <code>systemd</code> integration.</li>
@@ -45,19 +39,15 @@
         <li><strong>Strict Web Hardening:</strong> Zero-inline CSP, <code>HttpOnly</code> sessions, CSRF tokens, IP brute-force lockout, RBAC (<code>Admin</code>, <code>Operator</code>, <code>Viewer</code>), and audit logs.</li>
         <li><strong>Responsive &amp; Compact UI:</strong> Native <code>EN-US</code> / <code>PT-BR</code> localization, collapsible sidebar with <strong>Modal Focus Mode</strong>, integrated <strong>Web Terminal (PTY)</strong>, and adaptive <strong>4 / 6 / 8-column</strong> grid.</li>
       </ul>
-    </td>
-    <td valign="top">
+  <h4>Português 🇧🇷</h4>
       <strong>Caramello</strong> (<em>"Your best companel"</em>) é um painel modular de administração de servidores Linux compilado em binário único Go (<code>~2,8 MB</code>) com frontend puro em HTML5, CSS3 e JavaScript ES Modules (zero frameworks).
       <ul>
         <li><strong>Zero Dependências Pesadas:</strong> Interface embutida (<code>//go:embed</code>), HTTPS/TLS nativo e integração <code>systemd</code>.</li>
         <li><strong>Segurança Criptográfica de Plugins:</strong> Todo script <code>.sh</code> e <code>.py</code> é validado contra um cofre <strong>AES-256-GCM + SHA-256</strong> com posse estrita <code>root:root</code> (<code>0750</code>).</li>
         <li><strong>Blindagem Web Estrita:</strong> CSP sem código inline, sessões <code>HttpOnly</code>, tokens CSRF, bloqueio contra força bruta, RBAC (<code>Admin</code>, <code>Operador</code>, <code>Leitor</code>) e auditoria.</li>
-        <li><strong>Interface Responsiva &amp; Compacta:</strong> Tradução nativa <code>EN-US</code> / <code>PT-BR</code>, sidebar retrátil com <strong>Modo Foco em Modal</strong>, <strong>Terminal Web (PTY)</strong> e grid adaptativo de <strong>4 / 6 / 8 colunas</strong>.</li>
+        <li><strong>Interface Responsiva &amp; Compacta:</strong> Tradução nativa <code>EN-US</code> / <code>PT-BR</code>, sidebar retrátil com <strong>Modo Foco em Modal</strong>, <strong>Terminal Web (PTY)</strong> e grid adaptativo de <strong>4 / 6 / 8         colunas</strong>.</li>
       </ul>
-    </td>
-  </tr>
-</table>
-
+  
 
 <h2>Built-in | Official Modules<br><sup>$\color{gray}{\text{Módulos Nativos | Plugins Oficiais}}$</sup></h2>
 
