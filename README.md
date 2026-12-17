@@ -173,9 +173,9 @@ sudo journalctl -u caramello -n 20</pre></sup>
 
 <table width="100%">
   <tr>
-    <th>🇺🇸 English (EN)(<code>docs/en/</code>)</th>
+    <th width="100%">>🇺🇸 English (EN)(<code>docs/en/</code>)</th>
   </tr>
-  <tr>
+  <tr width="100%">>
     <td valign="top" width="100%">
         <a href="docs/en/about-caramello.md">About Caramello &amp; Titi (Manifesto)</a></br>
         <a href="docs/en/checkpoint.md">Project Checkpoint</a></br>
@@ -186,8 +186,8 @@ sudo journalctl -u caramello -n 20</pre></sup>
     </td>
   </tr>
   
-  <tr> 
-    <th>🇧🇷 Português (BR) (<code>docs/pt/</code>)</th>
+  <tr width="100%">> 
+    <th width="100%">>🇧🇷 Português (BR) (<code>docs/pt/</code>)</th>
   </tr>
   <tr>
    <td valign="top" width="100%">    
