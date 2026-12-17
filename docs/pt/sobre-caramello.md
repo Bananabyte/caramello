@@ -35,6 +35,8 @@ Assim como a Titi está sempre por perto — seja acompanhando o dia a dia no so
 </table>
 </center>
 
+---
+
 ## 3. comPanel: Painel e Companheiro
 
 A assinatura **Your best comPanel** une *panel* (painel) e *companion* (companheiro). Mais do que uma tela fria cheia de gráficos, a proposta é oferecer um parceiro confiável para administrar, diagnosticar e monitorar servidores Linux no dia a dia — sem burocracia e sem consumir os recursos da máquina que ele deveria proteger.
