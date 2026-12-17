@@ -145,28 +145,18 @@ sudo journalctl -u caramello -n 20</pre></sup>
 ---
 <h2>Sponsors &amp; Hall of Fame<br><sup> $\color{gray}{\text{Patrocinadores | Hall da Fama}}$ </sup></h2>
 
-<table>
-  <tr>
-    <th width="50%">🇺🇸 <br> English</th>
-    <th width="50%">🇧🇷 <br> Português (BR)</th>
-  </tr>
-  <tr>
-    <td valign="top">
+<h4>English 🇺🇸</h4>
       <strong>Support Caramello's development!</strong> Your sponsorship directly funds dedicated bare-metal test hardware, electricity bills, Titi's treats, and the upcoming <strong>Zero-Trust Multi-Server (v1.2.0)</strong> release.
       <ul>
         <li><a href="https://github.com"><strong>Become a Sponsor on GitHub Sponsors</strong></a> (One-time tiers from <strong>$2</strong> to <strong>$100</strong>).</li>
         <li><strong>Hall of Fame ($100+ Backers):</strong> <em>Be the first supporter to have your name, handle, or company featured right here!</em></li>
       </ul>
-    </td>
-    <td valign="top">
+    <h4>Português 🇧🇷</h4>
       <strong>Apoie o desenvolvimento do Caramello!</strong> Seu patrocínio financia diretamente hardware dedicado para testes, a conta de luz, os petiscos da Titi e o desenvolvimento do <strong>Modo Multi-Servidor Zero-Trust (v1.2.0)</strong>.
       <ul>
         <li><a href="https://github.com"><strong>Seja um Patrocinador no GitHub Sponsors</strong></a> (Apoios únicos de <strong>$2</strong> a <strong>$100</strong>).</li>
         <li><strong>Hall da Fama (Apoiadores $100+):</strong> <em>Seja o primeiro apoiador a ter seu nome, arroba ou empresa em destaque bem aqui!</em></li>
       </ul>
-    </td>
-  </tr>
-</table>
 
 ---
 <h2>Documentation<br><sup>$\color{gray}{\text{Documentação}}$</sup></h2>
