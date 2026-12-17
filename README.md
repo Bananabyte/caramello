@@ -30,8 +30,7 @@
 
 
 <h2>Overview<br><sup>$\color{gray}{\text{Visão Geral}}$</sup></h2>
-    <h4>English 🇺🇸</h4>
-    
+    <h4>English 🇺🇸</h4>    
       <strong>Caramello</strong> (<em>"Your best companel"</em>) is a modular Linux server control panel compiled into a single static Go binary (<code>~2.8 MB</code>) with a zero-framework HTML5, CSS3, and native JavaScript ES Modules frontend.
       <ul>
         <li><strong>Zero Runtime Bloat:</strong> Embedded UI assets (<code>//go:embed</code>), native HTTPS/TLS, and <code>systemd</code> integration.</li>
