@@ -152,6 +152,14 @@
 
 <h2>Updates<br><sup>$\color{gray}{\text{Atualizações}}$</sup></h2>
 <h4>Security (v1.1.1)</h4>
-- **SAST/SCA:** GitHub CodeQL + Dependabot enabled; Critical/High command and path injection alerts mitigated.
-- **Secrets Vault:** AI Assistant API keys are stored in the AES-256-GCM vault (`/var/lib/meu-painel/integridade.enc`), never in browser `localStorage`.
-- **Web Terminal:** authenticated `admin`-only PTY shell with `TerminalHabilitado` policy, CSRF, IP allowlist, TLS, and audit logging (`CAT=TERMINAL`, `ACAO=EXEC`).
+<ul>
+  <li>SAST/SCA: GitHub CodeQL + Dependabot enabled; Critical/High command and path injection alerts mitigated.</li>
+  <li>Secrets Vault: AI Assistant API keys are stored in the AES-256-GCM vault (`/var/lib/meu-painel/integridade.enc`), never in browser `localStorage`.</li>
+  <li>Web Terminal: authenticated `admin`-only PTY shell with `TerminalHabilitado` policy, CSRF, IP allowlist, TLS, and audit logging (`CAT=TERMINAL`, `ACAO=EXEC`).</li>
+</ul>
+
+
+
+
+
+
