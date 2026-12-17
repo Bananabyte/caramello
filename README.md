@@ -28,7 +28,7 @@
   <img src="docs/screen01.png" alt="Caramello Dashboard Screenshot" width="960">
 </p>
 
-
+<p><br></p>
 <h2>Overview<br><sup>$\color{gray}{\text{Visão Geral}}$</sup></h2>
     <h4>English 🇺🇸</h4>    
       <strong>Caramello</strong> (<em>"Your best companel"</em>) is a modular Linux server control panel compiled into a single static Go binary (<code>~2.8 MB</code>) with a zero-framework HTML5, CSS3, and native JavaScript ES Modules frontend.
@@ -47,7 +47,7 @@
         <li><strong>Interface Responsiva &amp; Compacta:</strong> Tradução nativa <code>EN-US</code> / <code>PT-BR</code>, sidebar retrátil com <strong>Modo Foco em Modal</strong>, <strong>Terminal Web (PTY)</strong> e grid adaptativo de <strong>4 / 6 / 8         colunas</strong>.</li>
       </ul>
   
-
+<p><br></p>
 <h2>Built-in | Official Modules<br><sup>$\color{gray}{\text{Módulos Nativos | Plugins Oficiais}}$</sup></h2>
 
 <table>
@@ -78,7 +78,7 @@
   <tr><td><code>assistente-ia</code></td><td><strong>AI Assistant</strong></td><td><strong>Assistente IA</strong></td><td>Bilingual multi-provider AI chat / Chat técnico bilíngue multi-provedor</td></tr>
 </table>
 
-
+<p><br></p>
 <h2>Quick Installation | Debian | Ubuntu<br><sup>$\color{gray}{\text{Instalação Rápida | Debian | Ubuntu}}$</sup></h2>
 
 <h4>English 🇺🇸</h4>
@@ -97,7 +97,7 @@
         sudo journalctl -u caramello -n 20</pre></sup>
       Acesse <code>https://&lt;IP-DO-SERVIDOR&gt;:8080</code> e envie os arquivos <code>.zip</code> de plugins em <strong>Plugins</strong>.
     
-
+<p><br></p>
 <h2>License &amp; Credits<br><sup>$\color{gray}{\text{Licença e Créditos}}$</sup></h2>
 
 <h4>English 🇺🇸</h4>
@@ -115,7 +115,7 @@
     </ul>
 
 
-
+<p><br></p>
 <h2>Sponsors &amp; Hall of Fame<br><sup> $\color{gray}{\text{Patrocinadores | Hall da Fama}}$ </sup></h2>
 
 <h4>English 🇺🇸</h4>
@@ -131,7 +131,7 @@
         <li><strong>Hall da Fama (Apoiadores $100+):</strong> <em>Seja o primeiro apoiador a ter seu nome, arroba ou empresa em destaque bem aqui!</em></li>
       </ul>
 
-
+<p><br></p>
 <h2>Documentation<br><sup>$\color{gray}{\text{Documentação}}$</sup></h2>
 
 <h4>English 🇺🇸 (<code>docs/en/</code>)</h4>
