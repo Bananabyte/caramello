@@ -146,7 +146,7 @@ sudo journalctl -u caramello -n 20</pre></small>
 </table>
 
 ---
-<h2>License &amp; Credits<br>$\color{gray}{\text{Licença e Créditos}}$</sup></h2>
+<h2>License &amp; Credits<br><sup>$\color{gray}{\text{Licença e Créditos}}$</sup></h2>
 
 <table>
   <tr>
