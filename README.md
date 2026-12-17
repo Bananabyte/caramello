@@ -171,32 +171,21 @@ sudo journalctl -u caramello -n 20</pre></sup>
 ---
 <h2>Documentation<br><sup>$\color{gray}{\text{Documentação}}$</sup></h2>
 
-<table width="100%">
-  <tr>
-    <th width="100%">>🇺🇸 English (EN)(<code>docs/en/</code>)</th>
-  </tr>
-  <tr width="100%">>
-    <td valign="top" width="100%">
+<h3>🇺🇸 English (EN)(<code>docs/en/</code>)</h3>
+        </br>
         <a href="docs/en/about-caramello.md">About Caramello &amp; Titi (Manifesto)</a></br>
         <a href="docs/en/checkpoint.md">Project Checkpoint</a></br>
         <a href="docs/en/scope.md">Project Scope &amp; Roadmap</a></br>
         <a href="docs/en/structure.md">Directory Structure</a></br>
         <a href="docs/en/plugin-guide.md">Plugin Development Guide</a></br>
         <a href="docs/en/interface-map.md">Interface Map</a></br>
-    </td>
-  </tr>
-  
-  <tr width="100%">> 
-    <th width="100%">>🇧🇷 Português (BR) (<code>docs/pt/</code>)</th>
-  </tr>
-  <tr>
-   <td valign="top" width="100%">    
+    
+  <h3>🇧🇷 Português (BR) (<code>docs/pt/</code>)</h3>
+        </br>
         <a href="docs/pt/sobre-caramello.md">Sobre o Caramello &amp; a Titi (Manifesto)</a></br>
         <a href="docs/pt/checkpoint.md">Checkpoint do Projeto</a></br>
         <a href="docs/pt/escopo.md">Escopo &amp; Roadmap</a></br>
         <a href="docs/pt/estrutura.md">Estrutura de Diretórios</a></br>
         <a href="docs/pt/guia-plugins.md">Guia de Desenvolvimento de Plugins</a></br>
         <a href="docs/pt/mapa-interface.md">Mapa da Interface</a></br>
-    </td>
-  </tr>
-</table>
+
