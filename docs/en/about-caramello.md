@@ -3,7 +3,7 @@
 
 **Technology can have personality too.**
 
----
+<p><br></p>
 
 ## 1. Every Brazilian Has a Story with a "Caramelo"
 
@@ -11,7 +11,7 @@ In Brazil, the *vira-lata caramelo* (the beloved golden-caramel mixed-breed dog)
 
 At the same time, *caramelo* carries the nostalgia of homemade milk-and-sugar sweets from childhood. Whether as a loyal dog or a fond memory, the word **caramelo** stands for familiarity, affection, and trust.
 
----
+<p><br></p>
 
 ## 2. Meet Titi: The Inspiration Behind the Mascot
 
@@ -32,11 +32,13 @@ Just like Titi is always nearby — keeping watch from the couch overlooking the
 </table>
 </center>
 
+<p><br></p>
+
 ## 3. comPanel: Panel + Companion
 
 The tagline **Your best comPanel** blends *panel* and *companion*. Rather than a cold, bloated dashboard, Caramello acts as a reliable partner to manage, troubleshoot, and monitor Linux servers every day — without draining the very resources it is meant to oversee.
 
----
+<p><br></p>
 
 ## 4. Why Caramello Exists & What You Gain
 
@@ -47,7 +49,7 @@ Traditional control panels often demand heavy runtimes (Node.js, PHP, extra data
 * **Modular Architecture Without Core Bloat:** 4 built-in native telemetry cards (`CPU`, `Memory`, `System`, `Live Journald Logs`) + **15 official `.zip` plugins** (`Network`, `Users`, `Disks`, `Firewall`, `Web Servers`, `Databases`, `Samba/NFS`, `Network Hosts`, `VirtualBox`, `Docker`, `S.M.A.R.T.`, `Cron`, `Backups + rclone`, `Local AI Ollama/Llama.cpp`, and `AI Assistant`).
 * **Fluid Daily Workflow:** Native bilingual UI (`EN-US` & `PT-BR`), integrated Web Terminal (PTY), collapsible sidebar with **Modal Focus Mode**, and an adaptive **4 / 6 / 8-column** grid for Full HD, 2K, and 4K monitors.
 
----
+<p><br></p>
 
 ## 5. Visual Identity
 
@@ -72,7 +74,7 @@ $\color{orange}{\text{Color Palette:}}$<br>
 </td>
 </table>
 
----
+<p><br></p>
 
 ## 6. Why It Is Worth Checking Out
 
