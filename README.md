@@ -98,15 +98,15 @@
       <sup><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
         sudo dpkg -i caramello_1.1.0_amd64.deb
         sudo journalctl -u caramello -n 20</pre></sup>
-      <p>Open <code>https://&lt;SERVER-IP&gt;:8080</code> and upload additional plugin <code>.zip</code> files under <strong>Plugins</strong>.</p>
+      <br>Open <code>https://&lt;SERVER-IP&gt;:8080</code> and upload additional plugin <code>.zip</code> files under <strong>Plugins</strong>.<br>
 
 <h4>Português 🇧🇷</h4>      
-      <br>Baixe o pacote 
-      <code>.deb</code> mais recente e os pacotes <code>.zip</code> opcionais em <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:<br>
+      <p>Baixe o pacote 
+      <code>.deb</code> mais recente e os pacotes <code>.zip</code> opcionais em <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:</p>p
       <sup><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
         sudo dpkg -i caramello_1.1.0_amd64.deb
         sudo journalctl -u caramello -n 20</pre></sup>
-      <p>Acesse <code>https://&lt;IP-DO-SERVIDOR&gt;:8080</code> e envie os arquivos <code>.zip</code> de plugins em <strong>Plugins</strong>.</p>
+      <br>Acesse <code>https://&lt;IP-DO-SERVIDOR&gt;:8080</code> e envie os arquivos <code>.zip</code> de plugins em <strong>Plugins</strong>.<br>
     
 ---
 <h2>License &amp; Credits<br><sup>$\color{gray}{\text{Licença e Créditos}}$</sup></h2>
