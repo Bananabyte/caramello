@@ -150,7 +150,7 @@
         <a href="docs/pt/estrutura.md">Estrutura de Diretórios</a></br>
         <a href="docs/pt/guia-plugins.md">Guia de Desenvolvimento de Plugins</a></br>
         <a href="docs/pt/mapa-interface.md">Mapa da Interface</a></br>
-
+<p><br></p>
 <h2>Updates<br><sup>$\color{gray}{\text{Atualizações}}$</sup></h2>
 <h4>Security (v1.1.1) 🇺🇸</h4>
 <ul>
