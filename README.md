@@ -174,7 +174,6 @@ sudo journalctl -u caramello -n 20</pre></sup>
 <table width="100%">
   <tr>
     <th>🇺🇸 English (EN)(<code>docs/en/</code>)</th>
-    <th>🇧🇷 Português (BR) (<code>docs/pt/</code>)</th>
   </tr>
   <tr>
     <td valign="top" width="100%">
@@ -185,6 +184,16 @@ sudo journalctl -u caramello -n 20</pre></sup>
         <li><a href="docs/en/structure.md">Directory Structure</a></li>
         <li><a href="docs/en/plugin-guide.md">Plugin Development Guide</a></li>
         <li><a href="docs/en/interface-map.md">Interface Map</a></li>
+      </ul>
+    </td>
+  </tr>
+  
+  <tr> 
+    <th>🇧🇷 Português (BR) (<code>docs/pt/</code>)</th>
+  </tr>
+  <tr>
+   <td valign="top" width="100%">
+      <ul>       
         <li><a href="docs/pt/sobre-caramello.md">Sobre o Caramello &amp; a Titi (Manifesto)</a></li>
         <li><a href="docs/pt/checkpoint.md">Checkpoint do Projeto</a></li>
         <li><a href="docs/pt/escopo.md">Escopo &amp; Roadmap</a></li>
