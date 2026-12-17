@@ -152,11 +152,17 @@
         <a href="docs/pt/mapa-interface.md">Mapa da Interface</a></br>
 
 <h2>Updates<br><sup>$\color{gray}{\text{Atualizações}}$</sup></h2>
-<h4>Security (v1.1.1)</h4>
+<h4>Security (v1.1.1) 🇺🇸</h4>
 <ul>
   <li>SAST/SCA: GitHub CodeQL + Dependabot enabled; Critical/High command and path injection alerts mitigated.</li>
   <li>Secrets Vault: AI Assistant API keys are stored in the AES-256-GCM vault (`/var/lib/meu-painel/integridade.enc`), never in browser `localStorage`.</li>
   <li>Web Terminal: authenticated `admin`-only PTY shell with `TerminalHabilitado` policy, CSRF, IP allowlist, TLS, and audit logging (`CAT=TERMINAL`, `ACAO=EXEC`).</li>
+</ul>
+<h4>Segurança (v1.1.1) 🇧🇷</h4>
+<ul>
+  <li>SAST/SCA: GitHub CodeQL + Dependabot ativados; alertas Critical/High de command e path injection mitigados.</li>
+  <li>Cofre de Segredos: chaves de API do Assistente IA ficam no cofre AES-256-GCM (`/var/lib/meu-painel/integridade.enc`), nunca no `localStorage` do navegador.</li>
+  <li>Terminal Web: shell PTY autenticado exclusivo para `admin`, com política `TerminalHabilitado`, CSRF, allowlist de IPs, TLS e registro de auditoria (`CAT=TERMINAL`, `ACAO=EXEC`).</li>
 </ul>
 
 
