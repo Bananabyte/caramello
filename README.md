@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.1.0-f59e0b?style=flat-square" alt="Version v1.1.1">
+  <img src="https://img.shields.io/badge/version-v1.1.1-f59e0b?style=flat-square" alt="Version v1.1.1">
   <img src="https://img.shields.io/badge/Go-Static_Binary-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go Static Binary">
   <img src="https://img.shields.io/badge/Platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux">
   <img src="https://img.shields.io/badge/i18n-EN%20%7C%20PT--BR-3b82f6?style=flat-square" alt="i18n">
