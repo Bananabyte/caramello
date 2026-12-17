@@ -92,30 +92,21 @@
 ---
 <h2>Quick Installation | Debian | Ubuntu<br><sup>$\color{gray}{\text{Instalação Rápida | Debian | Ubuntu}}$</sup></h2>
 
-<table width="100%" >
-  <tr>
-    <td width="100%" valign="top">
+<h4>English 🇺🇸</h4>
       Download the latest 
       <code>.deb</code> package and optional plugin <code>.zip</code> archives from <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:<br>
       <sup><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
         sudo dpkg -i caramello_1.1.0_amd64.deb
         sudo journalctl -u caramello -n 20</pre></sup>
       <p>Open <code>https://&lt;SERVER-IP&gt;:8080</code> and upload additional plugin <code>.zip</code> files under <strong>Plugins</strong>.</p>
-    </td>
-  </tr>
-</table>
-<table width="100%" >
-    <tr>
-    <td width="100%" valign="top">
+
+<h4>Português 🇧🇷</h4>      
       Baixe o pacote <code>.deb</code> mais recente e os pacotes <code>.zip</code> opcionais em <a href="https://github.com/Bananabyte/caramello/releases">Releases</a>:<br>
       <sup><pre lang="bash">wget https://github.com/Bananabyte/caramello/releases/download/v1.1.0/caramello_1.1.0_amd64.deb
-sudo dpkg -i caramello_1.1.0_amd64.deb
-sudo journalctl -u caramello -n 20</pre></sup>
+        sudo dpkg -i caramello_1.1.0_amd64.deb
+        sudo journalctl -u caramello -n 20</pre></sup>
       <p>Acesse <code>https://&lt;IP-DO-SERVIDOR&gt;:8080</code> e envie os arquivos <code>.zip</code> de plugins em <strong>Plugins</strong>.</p>
-    </td>
-  </tr>
-</table>
-
+    
 ---
 <h2>License &amp; Credits<br><sup>$\color{gray}{\text{Licença e Créditos}}$</sup></h2>
 
@@ -151,7 +142,7 @@ sudo journalctl -u caramello -n 20</pre></sup>
         <li><a href="https://github.com"><strong>Become a Sponsor on GitHub Sponsors</strong></a> (One-time tiers from <strong>$2</strong> to <strong>$100</strong>).</li>
         <li><strong>Hall of Fame ($100+ Backers):</strong> <em>Be the first supporter to have your name, handle, or company featured right here!</em></li>
       </ul>
-    <h4>Português 🇧🇷</h4>
+<h4>Português 🇧🇷</h4>
       <strong>Apoie o desenvolvimento do Caramello!</strong> Seu patrocínio financia diretamente hardware dedicado para testes, a conta de luz, os petiscos da Titi e o desenvolvimento do <strong>Modo Multi-Servidor Zero-Trust (v1.2.0)</strong>.<br>
       <ul>
         <li><a href="https://github.com"><strong>Seja um Patrocinador no GitHub Sponsors</strong></a> (Apoios únicos de <strong>$2</strong> a <strong>$100</strong>).</li>
