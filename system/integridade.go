@@ -11,6 +11,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"syscall"
 )
@@ -30,6 +31,13 @@ var (
 	mapaHashes       = make(map[string]string)
 	chaveMestre      []byte
 )
+
+// caminhoDentroDeBaseInteg verifica se alvo está dentro de base (com separador normalizado).
+func caminhoDentroDeBaseInteg(base, alvo string) bool {
+	baseLimpa := filepath.Clean(base)
+	alvoLimpo := filepath.Clean(alvo)
+	return alvoLimpo == baseLimpa || strings.HasPrefix(alvoLimpo, baseLimpa+string(os.PathSeparator))
+}
 
 // InicializarIntegridade carrega ou cria a chave AES-256 do servidor, lê o cofre criptografado
 // e garante o baseline de integridade para os plugins existentes em disco.
@@ -75,10 +83,20 @@ func InicializarIntegridade() error {
 		if m.Nativo {
 			continue
 		}
+		if !regexIDCard.MatchString(m.ID) {
+			continue
+		}
 		for _, script := range m.Scripts {
+			if !regexNomeScript.MatchString(script) {
+				continue
+			}
 			chaveItem := m.ID + "/" + script
 			if _, existe := mapaHashes[chaveItem]; !existe {
-				caminho := filepath.Join(DiretorioPluginsExternos, m.ID, "scripts", script)
+				baseDir := filepath.Join(DiretorioPluginsExternos, m.ID, "scripts")
+				caminho := filepath.Join(baseDir, filepath.Base(script))
+				if !caminhoDentroDeBaseInteg(baseDir, caminho) {
+					continue
+				}
 				if h, err := calcularSHA256Arquivo(caminho); err == nil {
 					_ = blindarPermissoesScript(caminho)
 					mapaHashes[chaveItem] = h
@@ -98,6 +116,10 @@ func InicializarIntegridade() error {
 func RegistrarIntegridadePlugin(cardID string, scripts []string) error {
 	integridadeMutex.Lock()
 	defer integridadeMutex.Unlock()
+
+	if !regexIDCard.MatchString(cardID) {
+		return fmt.Errorf("cardID inválido: %q", cardID)
+	}
 
 	prefixo := cardID + "/"
 	for k := range mapaHashes {
@@ -123,7 +145,14 @@ func RegistrarIntegridadePlugin(cardID string, scripts []string) error {
 	})
 
 	for _, script := range scripts {
-		caminho := filepath.Join(dirPlugin, "scripts", script)
+		if !regexNomeScript.MatchString(script) {
+			continue
+		}
+		baseDir := filepath.Join(dirPlugin, "scripts")
+		caminho := filepath.Join(baseDir, filepath.Base(script))
+		if !caminhoDentroDeBaseInteg(baseDir, caminho) {
+			continue
+		}
 		if _, err := os.Stat(caminho); err != nil {
 			continue
 		}
@@ -149,6 +178,10 @@ func RemoverIntegridadePlugin(cardID string) error {
 	integridadeMutex.Lock()
 	defer integridadeMutex.Unlock()
 
+	if !regexIDCard.MatchString(cardID) {
+		return fmt.Errorf("cardID inválido: %q", cardID)
+	}
+
 	prefixo := cardID + "/"
 	for k := range mapaHashes {
 		if len(k) >= len(prefixo) && k[:len(prefixo)] == prefixo {
@@ -165,6 +198,14 @@ func RemoverIntegridadePlugin(cardID string) error {
 
 // ValidarIntegridadeScript verifica dono root, permissões seguras (sem escrita para outros) e hash SHA-256 antes da execução.
 func ValidarIntegridadeScript(ip, cardID, nomeScript, caminhoScript string) error {
+	if !regexIDCard.MatchString(cardID) || !regexNomeScript.MatchString(nomeScript) {
+		return fmt.Errorf("cardID ou nome de script inválido")
+	}
+	baseDir := filepath.Join(DiretorioPluginsExternos, cardID, "scripts")
+	if !caminhoDentroDeBaseInteg(baseDir, caminhoScript) {
+		return fmt.Errorf("caminho de script fora do diretório permitido")
+	}
+
 	info, err := os.Stat(caminhoScript)
 	if err != nil {
 		return fmt.Errorf("script inacessível: %w", err)

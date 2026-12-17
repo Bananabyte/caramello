@@ -54,6 +54,13 @@ type ResultadoScript struct {
 	CodigoRet int    `json:"codigo_ret"`
 }
 
+// caminhoDentroDeBase verifica se alvo está dentro de base (com separador normalizado).
+func caminhoDentroDeBase(base, alvo string) bool {
+	baseLimpa := filepath.Clean(base)
+	alvoLimpo := filepath.Clean(alvo)
+	return alvoLimpo == baseLimpa || strings.HasPrefix(alvoLimpo, baseLimpa+string(os.PathSeparator))
+}
+
 // ExecutarScriptPlugin executa um script declarado no manifest.json de um plugin,
 // validando sua integridade criptográfica (SHA-256) e injetando parâmetros higienizados.
 func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]string) (*ResultadoScript, error) {
@@ -79,7 +86,17 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		return nil, fmt.Errorf("script %q não está declarado no manifest.json do card %q", nomeScript, cardID)
 	}
 
-	caminhoScript, _ := filepath.Abs(filepath.Join(DiretorioPluginsExternos, cardID, "scripts", nomeScript))
+	// Valida cardID e monta o caminho garantindo que não saia do diretório do plugin
+	if !regexIDCard.MatchString(cardID) {
+		return nil, fmt.Errorf("ID de card inválido: %q", cardID)
+	}
+	baseScripts := filepath.Join(DiretorioPluginsExternos, cardID, "scripts")
+	caminhoScript, _ := filepath.Abs(filepath.Join(baseScripts, filepath.Base(nomeScript)))
+	if !caminhoDentroDeBase(baseScripts, caminhoScript) {
+		RegistrarAuditoria(ip, "SEGURANCA", "BLOQUEIO_CAMINHO", fmt.Sprintf("Caminho fora do diretório permitido: %s/%s", cardID, nomeScript))
+		return nil, fmt.Errorf("caminho de script fora do diretório permitido")
+	}
+
 	info, err := os.Stat(caminhoScript)
 	if err != nil || info.IsDir() {
 		return nil, fmt.Errorf("arquivo de script não encontrado em %s", caminhoScript)
@@ -186,7 +203,8 @@ func LerArquivoPermitido(caminho string) (string, error) {
 
 	permitido := false
 	for _, prefixo := range diretoriosLeitura {
-		if limpo == prefixo || strings.HasPrefix(limpo, prefixo) {
+		prefixoLimpo := filepath.Clean(prefixo)
+		if limpo == prefixoLimpo || strings.HasPrefix(limpo, prefixoLimpo+string(os.PathSeparator)) {
 			permitido = true
 			break
 		}
