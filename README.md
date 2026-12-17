@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/Go-Static_Binary-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go Static Binary">
   <img src="https://img.shields.io/badge/Platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux">
   <img src="https://img.shields.io/badge/i18n-EN%20%7C%20PT--BR-3b82f6?style=flat-square" alt="i18n">
+  <img src="https://img.shields.io/badge/License-Apache_2.0-D22128?style=flat-square" alt="License Apache 2.0">
 </p>
 
 <p align="center">
