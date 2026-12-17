@@ -1,7 +1,7 @@
 # CARAMELLO — Your best comPanel
 > **Language:** English | [Português (BR)](../pt/sobre-caramello.md)
 
-**Technology can have personality too.**
+**$\color{#ff9900}{\text{Technology can have personality too.}}$**
 
 <p><br></p>
 
