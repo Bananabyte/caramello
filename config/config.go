@@ -36,11 +36,19 @@ type PoliticasSeguranca struct {
 	TerminalHabilitado    bool     `json:"terminal_habilitado"`
 }
 
+// ConfigIA guarda apenas metadados (sem a API Key; a chave fica no cofre AES-256-GCM).
+type ConfigIA struct {
+	Provedor string `json:"provedor"`
+	Endpoint string `json:"endpoint"`
+	Modelo   string `json:"modelo"`
+}
+
 type Configuracao struct {
 	Porta          int                `json:"porta"`
 	SenhaHash      string             `json:"senha_hash,omitempty"`
 	Usuarios       []UsuarioPainel    `json:"usuarios"`
 	Seguranca      PoliticasSeguranca `json:"seguranca"`
+	IA             ConfigIA           `json:"ia"`
 	PermitirPAM    bool               `json:"permitir_pam"`
 	Layout         LayoutDashboard    `json:"layout"`
 	PrimeiroAcesso bool               `json:"-"`
@@ -48,10 +56,10 @@ type Configuracao struct {
 }
 
 var (
-	atual          *Configuracao
-	mu             sync.RWMutex
-	regexUsername  = regexp.MustCompile(`^[a-z0-9._-]{3,32}$`)
-	perfisValidos  = map[string]bool{"admin": true, "operador": true, "leitor": true}
+	atual         *Configuracao
+	mu            sync.RWMutex
+	regexUsername = regexp.MustCompile(`^[a-z0-9._-]{3,32}$`)
+	perfisValidos = map[string]bool{"admin": true, "operador": true, "leitor": true}
 )
 
 func politicasPadrao() PoliticasSeguranca {
@@ -61,6 +69,14 @@ func politicasPadrao() PoliticasSeguranca {
 		ExpiracaoInatividadeM: 60,
 		IPsPermitidos:         []string{},
 		TerminalHabilitado:    true,
+	}
+}
+
+func iaPadrao() ConfigIA {
+	return ConfigIA{
+		Provedor: "ollama",
+		Endpoint: "http://127.0.0.1:11434",
+		Modelo:   "qwen2.5:1.5b",
 	}
 }
 
@@ -90,6 +106,7 @@ func Carregar() (*Configuracao, error) {
 				},
 			},
 			Seguranca:   politicasPadrao(),
+			IA:          iaPadrao(),
 			PermitirPAM: false,
 			Layout: LayoutDashboard{
 				Metricas: []string{"cpu", "memoria", "sistema", "discos"},
@@ -145,6 +162,11 @@ func Carregar() (*Configuracao, error) {
 		cfg.Seguranca.IPsPermitidos = []string{}
 	}
 
+	if cfg.IA.Provedor == "" {
+		cfg.IA = iaPadrao()
+		precisaSalvar = true
+	}
+
 	if cfg.Layout.Metricas == nil {
 		cfg.Layout.Metricas = []string{}
 	}
@@ -168,12 +190,48 @@ func Obter() Configuracao {
 	mu.RLock()
 	defer mu.RUnlock()
 	if atual == nil {
-		return Configuracao{Porta: 8080, Seguranca: politicasPadrao()}
+		return Configuracao{Porta: 8080, Seguranca: politicasPadrao(), IA: iaPadrao()}
 	}
 	copia := *atual
 	copia.Usuarios = append([]UsuarioPainel(nil), atual.Usuarios...)
 	copia.Seguranca.IPsPermitidos = append([]string(nil), atual.Seguranca.IPsPermitidos...)
 	return copia
+}
+
+// ObterIA retorna os metadados de configuração da IA (nunca a API Key).
+func ObterIA() ConfigIA {
+	mu.RLock()
+	defer mu.RUnlock()
+	if atual == nil || atual.IA.Provedor == "" {
+		return iaPadrao()
+	}
+	return atual.IA
+}
+
+// SalvarConfigIA atualiza provedor, endpoint e modelo da IA.
+// A API Key não é passada aqui: ela vive no cofre AES-256-GCM (system/integridade.go).
+func SalvarConfigIA(nova ConfigIA) error {
+	nova.Provedor = strings.TrimSpace(nova.Provedor)
+	nova.Endpoint = strings.TrimSpace(nova.Endpoint)
+	nova.Modelo = strings.TrimSpace(nova.Modelo)
+
+	if nova.Provedor != "ollama" && nova.Provedor != "gemini" && nova.Provedor != "openai_compat" {
+		return fmt.Errorf("provedor inválido (use ollama, gemini ou openai_compat)")
+	}
+	if nova.Modelo == "" {
+		return fmt.Errorf("o nome do modelo é obrigatório")
+	}
+	if nova.Provedor != "ollama" && nova.Endpoint == "" {
+		return fmt.Errorf("o endpoint é obrigatório para provedores remotos")
+	}
+
+	mu.Lock()
+	defer mu.Unlock()
+	if atual == nil {
+		return fmt.Errorf("configuração não inicializada")
+	}
+	atual.IA = nova
+	return salvarSemLock(atual)
 }
 
 func AtualizarLayout(novoLayout LayoutDashboard) error {

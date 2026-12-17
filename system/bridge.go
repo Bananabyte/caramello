@@ -14,7 +14,7 @@ import (
 
 const (
 	TimeoutScriptPadrao = 30 * time.Second
-	TamanhoMaxLeitura   = 1024 * 1024 // 1 MB
+	TamanhoMaxLeitura   = 1024 * 1024
 )
 
 var (
@@ -46,7 +46,6 @@ var (
 	}
 )
 
-// ResultadoScript padroniza a resposta de execução de scripts dos plugins.
 type ResultadoScript struct {
 	OK        bool   `json:"ok"`
 	Saida     string `json:"saida"`
@@ -54,15 +53,12 @@ type ResultadoScript struct {
 	CodigoRet int    `json:"codigo_ret"`
 }
 
-// caminhoDentroDeBase verifica se alvo está dentro de base (com separador normalizado).
 func caminhoDentroDeBase(base, alvo string) bool {
 	baseLimpa := filepath.Clean(base)
 	alvoLimpo := filepath.Clean(alvo)
 	return alvoLimpo == baseLimpa || strings.HasPrefix(alvoLimpo, baseLimpa+string(os.PathSeparator))
 }
 
-// ExecutarScriptPlugin executa um script declarado no manifest.json de um plugin,
-// validando sua integridade criptográfica (SHA-256) e injetando parâmetros higienizados.
 func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]string) (*ResultadoScript, error) {
 	manifesto, existe := ObterManifesto(cardID)
 	if !existe {
@@ -73,7 +69,6 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		return nil, fmt.Errorf("nome de script inválido: %q", nomeScript)
 	}
 
-	// Verifica se o script está explicitamente autorizado no manifest.json do plugin
 	autorizado := false
 	for _, s := range manifesto.Scripts {
 		if s == nomeScript {
@@ -86,15 +81,14 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		return nil, fmt.Errorf("script %q não está declarado no manifest.json do card %q", nomeScript, cardID)
 	}
 
-	// Valida cardID e monta o caminho garantindo que não saia do diretório do plugin
 	if !regexIDCard.MatchString(cardID) {
-		return nil, fmt.Errorf("ID de card inválido: %q", cardID)
+    	return nil, fmt.Errorf("ID de card inválido: %q", cardID)
 	}
-	baseScripts := filepath.Join(DiretorioPluginsExternos, cardID, "scripts")
+	baseScripts, _ := filepath.Abs(filepath.Join(DiretorioPluginsExternos, cardID, "scripts"))
 	caminhoScript, _ := filepath.Abs(filepath.Join(baseScripts, filepath.Base(nomeScript)))
 	if !caminhoDentroDeBase(baseScripts, caminhoScript) {
-		RegistrarAuditoria(ip, "SEGURANCA", "BLOQUEIO_CAMINHO", fmt.Sprintf("Caminho fora do diretório permitido: %s/%s", cardID, nomeScript))
-		return nil, fmt.Errorf("caminho de script fora do diretório permitido")
+    	RegistrarAuditoria(ip, "SEGURANCA", "BLOQUEIO_CAMINHO", fmt.Sprintf("Caminho fora do diretório permitido: %s/%s", cardID, nomeScript))
+    	return nil, fmt.Errorf("caminho de script fora do diretório permitido")
 	}
 
 	info, err := os.Stat(caminhoScript)
@@ -102,12 +96,20 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		return nil, fmt.Errorf("arquivo de script não encontrado em %s", caminhoScript)
 	}
 
-	// Validação obrigatória de integridade (SHA-256 + dono root + chmod 0750)
 	if err := ValidarIntegridadeScript(ip, cardID, nomeScript, caminhoScript); err != nil {
 		return nil, err
 	}
 
-	// Ambiente mínimo e controlado (impede herança de variáveis sensíveis ou LD_PRELOAD)
+	// Injeção da API Key do cofre para o card Assistente IA (nunca vem do frontend).
+	if cardID == "assistente-ia" && nomeScript == "perguntar.sh" {
+		if chave, err := LerSegredoCofre("ia:apikey"); err == nil && chave != "" {
+			if params == nil {
+				params = make(map[string]string)
+			}
+			params["APIKEY"] = chave
+		}
+	}
+
 	env := []string{
 		"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
 		"LANG=C.UTF-8",
@@ -125,13 +127,11 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 			return nil, fmt.Errorf("parâmetro %q excede o limite de 512 caracteres", chave)
 		}
 
-		// Bloqueia metacaracteres de injeção de shell e bytes nulos
 		if regexCaracteresMal.MatchString(valor) {
 			RegistrarAuditoria(ip, "SEGURANCA", "BLOQUEIO_INJECTION", fmt.Sprintf("Caracteres suspeitos em %s/%s (%s)", cardID, nomeScript, chaveUpper))
 			return nil, fmt.Errorf("parâmetro %q contém caracteres não permitidos", chave)
 		}
 
-		// Proteção contra manipulação acidental de pontos de montagem críticos do sistema
 		valorLimpo := filepath.Clean(strings.TrimSpace(valor))
 		if caminhosCriticosBloqueados[valorLimpo] {
 			RegistrarAuditoria(ip, "SEGURANCA", "BLOQUEIO_CAMINHO_CRITICO", fmt.Sprintf("Alvo protegido %q em %s/%s", valorLimpo, cardID, nomeScript))
@@ -141,8 +141,7 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		env = append(env, fmt.Sprintf("PARAM_%s=%s", chaveUpper, valor))
 		env = append(env, fmt.Sprintf("%s=%s", chaveUpper, valor))
 
-		// Oculta senhas no log de auditoria
-		if strings.Contains(chaveUpper, "SENHA") || strings.Contains(chaveUpper, "PASS") || strings.Contains(chaveUpper, "TOKEN") {
+		if strings.Contains(chaveUpper, "SENHA") || strings.Contains(chaveUpper, "PASS") || strings.Contains(chaveUpper, "TOKEN") || strings.Contains(chaveUpper, "APIKEY") {
 			resumoAudit = append(resumoAudit, chaveUpper+"=***")
 		} else {
 			resumoAudit = append(resumoAudit, fmt.Sprintf("%s=%q", chaveUpper, valor))
@@ -174,7 +173,6 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 		}
 	}
 
-	// Registra auditoria para scripts que não sejam apenas de leitura
 	if !strings.HasPrefix(nomeScript, "listar") && !strings.HasPrefix(nomeScript, "status") {
 		RegistrarAuditoria(ip, "PLUGIN:"+cardID, nomeScript, strings.Join(resumoAudit, ", "))
 	}
@@ -194,7 +192,6 @@ func ExecutarScriptPlugin(ip, cardID, nomeScript string, params map[string]strin
 	return res, nil
 }
 
-// LerArquivoPermitido lê arquivos apenas de caminhos autorizados na allowlist do sistema.
 func LerArquivoPermitido(caminho string) (string, error) {
 	limpo := filepath.Clean(caminho)
 	if !strings.HasPrefix(limpo, "/") {

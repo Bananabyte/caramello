@@ -1,7 +1,6 @@
 export async function iniciarCard(elementoCard, Painel) {
   const CARD_ID = "assistente-ia";
   const tr = (k, fb) => window.Painel?.t?.(k, fb) || fb;
-  const STORAGE_KEY = "meu_painel_ai_cfg_v2";
 
   const lblProvedor = elementoCard.querySelector(".ai-provedor-atual");
   const boxMensagens = elementoCard.querySelector(".ai-mensagens");
@@ -40,22 +39,27 @@ export async function iniciarCard(elementoCard, Painel) {
     }
   };
 
-  function carregarConfig() {
+  let cfg = {
+    provedor: "ollama",
+    endpoint: DEFAULTS.ollama.endpoint,
+    modelo: DEFAULTS.ollama.modelo,
+    tem_apikey: false
+  };
+
+  async function carregarConfigBackend() {
     try {
-      const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (salvo && salvo.provedor && DEFAULTS[salvo.provedor]) {
-        return salvo;
+      const res = await Painel.fetchAPI("/api/ia/config");
+      if (res && res.ok) {
+        cfg = {
+          provedor: res.provedor || "ollama",
+          endpoint: res.endpoint || DEFAULTS.ollama.endpoint,
+          modelo: res.modelo || DEFAULTS.ollama.modelo,
+          tem_apikey: !!res.tem_apikey
+        };
       }
     } catch (_) {}
-    return {
-      provedor: "ollama",
-      endpoint: DEFAULTS.ollama.endpoint,
-      modelo: DEFAULTS.ollama.modelo,
-      apikey: ""
-    };
+    atualizarSubtitulo();
   }
-
-  let cfg = carregarConfig();
 
   function atualizarSubtitulo() {
     const info = DEFAULTS[cfg.provedor] || DEFAULTS.ollama;
@@ -66,6 +70,12 @@ export async function iniciarCard(elementoCard, Painel) {
     const p = selectProvedor.value;
     grupoApikey.classList.toggle("oculto", p === "ollama");
     grupoEndpoint.classList.toggle("oculto", p === "gemini");
+    if (p !== "ollama") {
+      inputApikey.value = "";
+      inputApikey.placeholder = cfg.tem_apikey
+        ? tr("ai.ph_apikey_salva", "Chave salva no cofre (deixe em branco para manter)")
+        : tr("ai.ph_apikey", "Cole sua API Key aqui");
+    }
   }
 
   function escapeHtml(str) {
@@ -202,7 +212,6 @@ export async function iniciarCard(elementoCard, Painel) {
         PROVEDOR: cfg.provedor,
         ENDPOINT: cfg.endpoint,
         MODELO: cfg.modelo,
-        APIKEY: cfg.apikey || "",
         PERGUNTA: pergunta,
         IDIOMA: document.documentElement.lang || localStorage.getItem("caramello_idioma") || "pt-BR"
       });
@@ -244,7 +253,7 @@ export async function iniciarCard(elementoCard, Painel) {
     selectProvedor.value = cfg.provedor;
     inputEndpoint.value = cfg.endpoint;
     inputModelo.value = cfg.modelo;
-    inputApikey.value = cfg.apikey || "";
+    inputApikey.value = "";
     atualizarCamposModal();
     modalConfig.classList.remove("oculto");
   });
@@ -259,18 +268,36 @@ export async function iniciarCard(elementoCard, Painel) {
 
   btnsFecharConfig.forEach((b) => b.addEventListener("click", () => modalConfig.classList.add("oculto")));
 
-  formConfig?.addEventListener("submit", (e) => {
+  formConfig?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    cfg = {
-      provedor: selectProvedor.value,
-      endpoint: inputEndpoint.value.trim(),
-      modelo: inputModelo.value.trim(),
-      apikey: inputApikey.value.trim()
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-    atualizarSubtitulo();
-    modalConfig.classList.add("oculto");
+    const novaChave = inputApikey.value.trim();
+    try {
+      const res = await Painel.fetchAPI("/api/ia/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          provedor: selectProvedor.value,
+          endpoint: inputEndpoint.value.trim(),
+          modelo: inputModelo.value.trim(),
+          apikey: novaChave
+        })
+      });
+      if (!res || !res.ok) {
+        alert(res?.erro || tr("ai.erro_salvar", "Falha ao salvar configuração."));
+        return;
+      }
+      if (novaChave) {
+        cfg.tem_apikey = true;
+      }
+      cfg.provedor = selectProvedor.value;
+      cfg.endpoint = inputEndpoint.value.trim();
+      cfg.modelo = inputModelo.value.trim();
+      atualizarSubtitulo();
+      modalConfig.classList.add("oculto");
+    } catch (_) {
+      alert(tr("ai.erro_salvar", "Falha ao salvar configuração."));
+    }
   });
 
-  atualizarSubtitulo();
+  await carregarConfigBackend();
 }

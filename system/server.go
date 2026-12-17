@@ -98,6 +98,10 @@ func IniciarServidor(embedUI fs.FS, embedCards fs.FS, registrarNativos RotasExtr
 	mux.HandleFunc("GET /api/bridge/arquivo", handleLerArquivo)
 	mux.HandleFunc("GET /api/dependencias", handleVerificarDependencias)
 
+	// 8. API do Assistente de IA
+	mux.HandleFunc("GET /api/ia/config", handleObterConfigIA)
+	mux.HandleFunc("POST /api/ia/config", handleSalvarConfigIA)
+
 	if registrarNativos != nil {
 		registrarNativos(mux)
 	}
@@ -542,6 +546,62 @@ func servirArquivoEmbed(w http.ResponseWriter, r *http.Request, sistema fs.FS, c
 	}
 
 	_, _ = w.Write(dados)
+}
+
+func handleObterConfigIA(w http.ResponseWriter, r *http.Request) {
+	cfgIA := config.ObterIA()
+	chave, _ := LerSegredoCofre("ia:apikey")
+	responderJSON(w, http.StatusOK, map[string]any{
+		"ok":         true,
+		"provedor":   cfgIA.Provedor,
+		"endpoint":   cfgIA.Endpoint,
+		"modelo":     cfgIA.Modelo,
+		"tem_apikey": chave != "",
+	})
+}
+
+func handleSalvarConfigIA(w http.ResponseWriter, r *http.Request) {
+	ip := config.ExtrairIP(r)
+	sessao, ok := config.ObterSessao(r)
+	if !ok {
+		responderJSON(w, http.StatusUnauthorized, map[string]any{"ok": false, "erro": "Não autenticado"})
+		return
+	}
+	if sessao.Perfil == "leitor" {
+		responderJSON(w, http.StatusForbidden, map[string]any{"ok": false, "erro": "Perfil Somente Leitura não pode alterar configurações de IA"})
+		return
+	}
+
+	var req struct {
+		Provedor string `json:"provedor"`
+		Endpoint string `json:"endpoint"`
+		Modelo   string `json:"modelo"`
+		APIKey   string `json:"apikey"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 8*1024)).Decode(&req); err != nil {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": "JSON inválido"})
+		return
+	}
+
+	if err := config.SalvarConfigIA(config.ConfigIA{
+		Provedor: req.Provedor,
+		Endpoint: req.Endpoint,
+		Modelo:   req.Modelo,
+	}); err != nil {
+		responderJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "erro": err.Error()})
+		return
+	}
+
+	if strings.TrimSpace(req.APIKey) != "" {
+		if err := SalvarSegredoCofre("ia:apikey", strings.TrimSpace(req.APIKey)); err != nil {
+			responderJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "erro": "Falha ao salvar chave no cofre"})
+			return
+		}
+		RegistrarAuditoria(ip, "IA", "APIKEY_ATUALIZADA", fmt.Sprintf("Usuário '%s' atualizou a API Key do Assistente IA no cofre", sessao.Username))
+	}
+
+	RegistrarAuditoria(ip, "IA", "CONFIG_ATUALIZADA", fmt.Sprintf("Usuário '%s' atualizou config IA (provedor=%s, modelo=%s)", sessao.Username, req.Provedor, req.Modelo))
+	responderJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 
 func responderJSON(w http.ResponseWriter, status int, payload any) {

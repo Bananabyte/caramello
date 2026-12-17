@@ -23,24 +23,30 @@ const (
 )
 
 type cofreIntegridade struct {
-	Hashes map[string]string `json:"hashes"` // chave: "cardID/script.sh" -> valor: sha256 hex
+	Hashes   map[string]string `json:"hashes"`
+	Segredos map[string]string `json:"segredos,omitempty"`
 }
 
 var (
 	integridadeMutex sync.RWMutex
 	mapaHashes       = make(map[string]string)
+	mapaSegredos     = make(map[string]string)
 	chaveMestre      []byte
 )
 
-// caminhoDentroDeBaseInteg verifica se alvo está dentro de base (com separador normalizado).
 func caminhoDentroDeBaseInteg(base, alvo string) bool {
 	baseLimpa := filepath.Clean(base)
 	alvoLimpo := filepath.Clean(alvo)
 	return alvoLimpo == baseLimpa || strings.HasPrefix(alvoLimpo, baseLimpa+string(os.PathSeparator))
 }
 
-// InicializarIntegridade carrega ou cria a chave AES-256 do servidor, lê o cofre criptografado
-// e garante o baseline de integridade para os plugins existentes em disco.
+func caminhoCofreAtivo() string {
+	if os.Geteuid() == 0 {
+		return ArquivoCofreHashes
+	}
+	return filepath.Join(".meu-painel-sec", "integridade.enc")
+}
+
 func InicializarIntegridade() error {
 	integridadeMutex.Lock()
 	defer integridadeMutex.Unlock()
@@ -72,12 +78,16 @@ func InicializarIntegridade() error {
 			return fmt.Errorf("cofre de integridade corrompido ou adulterado: %w", err)
 		}
 		var cofre cofreIntegridade
-		if err := json.Unmarshal(jsonPlano, &cofre); err == nil && cofre.Hashes != nil {
-			mapaHashes = cofre.Hashes
+		if err := json.Unmarshal(jsonPlano, &cofre); err == nil {
+			if cofre.Hashes != nil {
+				mapaHashes = cofre.Hashes
+			}
+			if cofre.Segredos != nil {
+				mapaSegredos = cofre.Segredos
+			}
 		}
 	}
 
-	// Garante registro inicial dos plugins já presentes em disco no primeiro boot
 	alterado := false
 	for _, m := range ListarCards() {
 		if m.Nativo {
@@ -92,8 +102,8 @@ func InicializarIntegridade() error {
 			}
 			chaveItem := m.ID + "/" + script
 			if _, existe := mapaHashes[chaveItem]; !existe {
-				baseDir := filepath.Join(DiretorioPluginsExternos, m.ID, "scripts")
-				caminho := filepath.Join(baseDir, filepath.Base(script))
+				baseDir, _ := filepath.Abs(filepath.Join(DiretorioPluginsExternos, m.ID, "scripts"))
+				caminho, _ := filepath.Abs(filepath.Join(baseDir, filepath.Base(script)))
 				if !caminhoDentroDeBaseInteg(baseDir, caminho) {
 					continue
 				}
@@ -112,7 +122,6 @@ func InicializarIntegridade() error {
 	return nil
 }
 
-// RegistrarIntegridadePlugin blinda permissões (root:root 0750) e grava o SHA-256 de todos os scripts no cofre AES-256-GCM.
 func RegistrarIntegridadePlugin(cardID string, scripts []string) error {
 	integridadeMutex.Lock()
 	defer integridadeMutex.Unlock()
@@ -128,7 +137,7 @@ func RegistrarIntegridadePlugin(cardID string, scripts []string) error {
 		}
 	}
 
-	dirPlugin := filepath.Join(DiretorioPluginsExternos, cardID)
+	dirPlugin, _ := filepath.Abs(filepath.Join(DiretorioPluginsExternos, cardID))
 	_ = filepath.WalkDir(dirPlugin, func(caminho string, d os.DirEntry, err error) error {
 		if err != nil {
 			return nil
@@ -148,8 +157,8 @@ func RegistrarIntegridadePlugin(cardID string, scripts []string) error {
 		if !regexNomeScript.MatchString(script) {
 			continue
 		}
-		baseDir := filepath.Join(dirPlugin, "scripts")
-		caminho := filepath.Join(baseDir, filepath.Base(script))
+		baseDir, _ := filepath.Abs(filepath.Join(dirPlugin, "scripts"))
+		caminho, _ := filepath.Abs(filepath.Join(baseDir, filepath.Base(script)))
 		if !caminhoDentroDeBaseInteg(baseDir, caminho) {
 			continue
 		}
@@ -166,14 +175,9 @@ func RegistrarIntegridadePlugin(cardID string, scripts []string) error {
 		mapaHashes[cardID+"/"+script] = h
 	}
 
-	arqCofre := ArquivoCofreHashes
-	if os.Geteuid() != 0 {
-		arqCofre = filepath.Join(".meu-painel-sec", "integridade.enc")
-	}
-	return salvarCofreLocked(arqCofre)
+	return salvarCofreLocked(caminhoCofreAtivo())
 }
 
-// RemoverIntegridadePlugin apaga os hashes de um plugin desinstalado e atualiza o cofre criptografado.
 func RemoverIntegridadePlugin(cardID string) error {
 	integridadeMutex.Lock()
 	defer integridadeMutex.Unlock()
@@ -189,36 +193,30 @@ func RemoverIntegridadePlugin(cardID string) error {
 		}
 	}
 
-	arqCofre := ArquivoCofreHashes
-	if os.Geteuid() != 0 {
-		arqCofre = filepath.Join(".meu-painel-sec", "integridade.enc")
-	}
-	return salvarCofreLocked(arqCofre)
+	return salvarCofreLocked(caminhoCofreAtivo())
 }
 
-// ValidarIntegridadeScript verifica dono root, permissões seguras (sem escrita para outros) e hash SHA-256 antes da execução.
 func ValidarIntegridadeScript(ip, cardID, nomeScript, caminhoScript string) error {
 	if !regexIDCard.MatchString(cardID) || !regexNomeScript.MatchString(nomeScript) {
 		return fmt.Errorf("cardID ou nome de script inválido")
 	}
-	baseDir := filepath.Join(DiretorioPluginsExternos, cardID, "scripts")
-	if !caminhoDentroDeBaseInteg(baseDir, caminhoScript) {
+	baseDir, _ := filepath.Abs(filepath.Join(DiretorioPluginsExternos, cardID, "scripts"))
+	caminhoAbs, _ := filepath.Abs(caminhoScript)
+	if !caminhoDentroDeBaseInteg(baseDir, caminhoAbs) {
 		return fmt.Errorf("caminho de script fora do diretório permitido")
 	}
 
-	info, err := os.Stat(caminhoScript)
+	info, err := os.Stat(caminhoAbs)
 	if err != nil {
 		return fmt.Errorf("script inacessível: %w", err)
 	}
 
-	// 1. Verifica permissão de escrita para grupo/outros (bloqueia 0777 ou 0775)
 	perm := info.Mode().Perm()
 	if perm&0022 != 0 {
 		RegistrarAuditoria(ip, "SEGURANCA", "PERMISSAO_INSEGURA", fmt.Sprintf("Script %s/%s com permissão aberta (%04o)", cardID, nomeScript, perm))
 		return fmt.Errorf("execução bloqueada: permissões inseguras (%04o) em %s", perm, nomeScript)
 	}
 
-	// 2. Quando rodando como root, exige que o script pertença exclusivamente a root (UID 0)
 	if os.Geteuid() == 0 {
 		if stat, ok := info.Sys().(*syscall.Stat_t); ok && stat.Uid != 0 {
 			RegistrarAuditoria(ip, "SEGURANCA", "DONO_INVALIDO", fmt.Sprintf("Script %s/%s pertence ao UID %d (esperado root)", cardID, nomeScript, stat.Uid))
@@ -226,7 +224,6 @@ func ValidarIntegridadeScript(ip, cardID, nomeScript, caminhoScript string) erro
 		}
 	}
 
-	// 3. Verifica hash SHA-256 contra o cofre criptografado AES-256-GCM
 	chaveItem := cardID + "/" + nomeScript
 	integridadeMutex.RLock()
 	hashEsperado, registrado := mapaHashes[chaveItem]
@@ -237,7 +234,7 @@ func ValidarIntegridadeScript(ip, cardID, nomeScript, caminhoScript string) erro
 		return fmt.Errorf("execução bloqueada: script %q não possui assinatura de integridade registrada", nomeScript)
 	}
 
-	hashAtual, err := calcularSHA256Arquivo(caminhoScript)
+	hashAtual, err := calcularSHA256Arquivo(caminhoAbs)
 	if err != nil {
 		return fmt.Errorf("falha ao verificar integridade de %s: %w", nomeScript, err)
 	}
@@ -248,6 +245,29 @@ func ValidarIntegridadeScript(ip, cardID, nomeScript, caminhoScript string) erro
 	}
 
 	return nil
+}
+
+func SalvarSegredoCofre(chave, valor string) error {
+	integridadeMutex.Lock()
+	defer integridadeMutex.Unlock()
+	if chaveMestre == nil {
+		return fmt.Errorf("cofre de integridade não inicializado")
+	}
+	mapaSegredos[chave] = valor
+	return salvarCofreLocked(caminhoCofreAtivo())
+}
+
+func LerSegredoCofre(chave string) (string, error) {
+	integridadeMutex.RLock()
+	defer integridadeMutex.RUnlock()
+	if chaveMestre == nil {
+		return "", fmt.Errorf("cofre de integridade não inicializado")
+	}
+	valor, existe := mapaSegredos[chave]
+	if !existe {
+		return "", nil
+	}
+	return valor, nil
 }
 
 func blindarPermissoesScript(caminho string) error {
@@ -280,7 +300,7 @@ func carregarOuGerarChave(caminho string) ([]byte, error) {
 	if dados, err := os.ReadFile(caminho); err == nil && len(dados) == 32 {
 		return dados, nil
 	}
-	chave := make([]byte, 32) // AES-256
+	chave := make([]byte, 32)
 	if _, err := rand.Read(chave); err != nil {
 		return nil, fmt.Errorf("falha ao gerar chave criptográfica: %w", err)
 	}
@@ -294,7 +314,10 @@ func salvarCofreLocked(caminho string) error {
 	if len(chaveMestre) != 32 {
 		return fmt.Errorf("chave mestra de integridade não inicializada")
 	}
-	jsonPlano, err := json.Marshal(cofreIntegridade{Hashes: mapaHashes})
+	jsonPlano, err := json.Marshal(cofreIntegridade{
+		Hashes:   mapaHashes,
+		Segredos: mapaSegredos,
+	})
 	if err != nil {
 		return err
 	}
