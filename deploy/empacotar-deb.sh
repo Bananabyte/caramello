@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP="caramello"
-VERSAO="1.1.0"
+VERSAO="1.1.1"
 ARQ="amd64"
 PKG_DIR="dist/${APP}_${VERSAO}_${ARQ}"
 PLUGINS_BASE="rede usuarios discos firewall"
@@ -65,7 +65,7 @@ sleep 1
 
 IP_LOCAL=$(hostname -I | awk '{print $1}')
 echo "=================================================================="
-echo " Caramello v1.1.0 — Your best companel instalado e ativo!"
+echo " Caramello v1.1.1 — Your best companel instalado e ativo!"
 echo " Acesse: https://${IP_LOCAL:-localhost}:8080"
 echo " Veja a senha inicial gerada com: sudo journalctl -u caramello -n 20"
 echo "=================================================================="

@@ -21,5 +21,6 @@
     "mysql",
     "psql",
     "redis-cli"
-  ]
+  ],
+  "versao": "1.1.1"
 }

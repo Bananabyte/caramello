@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSAO="1.1.0"
+VERSAO="1.1.1"
 OUT_DIR="dist/plugins-zip"
 
 rm -rf "${OUT_DIR}"

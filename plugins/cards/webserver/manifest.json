@@ -15,5 +15,6 @@
     "logs.sh",
     "desinstalar.sh"
   ],
-  "dependencias": []
+  "dependencias": [],
+  "versao": "1.1.1"
 }

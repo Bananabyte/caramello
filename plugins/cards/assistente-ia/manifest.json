@@ -1,7 +1,7 @@
 {
   "id": "assistente-ia",
   "nome": "Assistente IA",
-  "versao": "1.0.5",
+  "versao": "1.1.1",
   "autor": "Meu Painel",
   "descricao": "Chat de suporte integrado para comandos Debian e orientacao sobre os cards do Meu Painel (Ollama local, Google Gemini, Groq e DeepSeek).",
   "icone": "fa-solid fa-robot",

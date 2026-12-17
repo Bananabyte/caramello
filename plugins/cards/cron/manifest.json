@@ -14,5 +14,6 @@
   ],
   "dependencias": [
     "crontab"
-  ]
+  ],
+  "versao": "1.1.1"
 }

@@ -12,5 +12,6 @@
   ],
   "dependencias": [
     "arp-scan"
-  ]
+  ],
+  "versao": "1.1.1"
 }

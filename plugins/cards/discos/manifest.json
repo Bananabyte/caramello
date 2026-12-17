@@ -1,7 +1,7 @@
 {
   "id": "discos",
   "nome": "Discos & Partições",
-  "versao": "1.1.0",
+  "versao": "1.1.1",
   "autor": "Meu Painel",
   "descricao": "Gerenciamento de discos físicos, partições, montagem persistente via UUID no /etc/fstab, ativação de SWAP e formatação segura.",
   "icone": "fa-solid fa-hard-drive",

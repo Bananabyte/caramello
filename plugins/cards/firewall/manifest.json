@@ -17,5 +17,6 @@
   "dependencias": [
     "ufw",
     "firewall-cmd"
-  ]
+  ],
+  "versao": "1.1.1"
 }

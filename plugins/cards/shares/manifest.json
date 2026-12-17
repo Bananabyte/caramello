@@ -17,5 +17,6 @@
   "dependencias": [
     "smbd",
     "exportfs"
-  ]
+  ],
+  "versao": "1.1.1"
 }

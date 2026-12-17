@@ -22,5 +22,6 @@
     "usermod",
     "chpasswd",
     "groupadd"
-  ]
+  ],
+  "versao": "1.1.1"
 }
