@@ -22,12 +22,12 @@ Just like Titi is always nearby — keeping watch from the couch overlooking the
 <center>
   <table>
   <tr width="100%">
-    <td align="center" width="20%"><img src="../titi01.jpeg" width="120"></td>
-    <td align="center" width="20%"><img src="../titi02.jpeg" width="120"></td>
-    <td align="center" width="20%"><img src="../titi03.jpeg" width="120"></td>
-    <td align="center" width="20%"><img src="../titi04.jpeg" width="120"></td>
-    <td align="center" width="20%"><img src="../titi05.jpeg" width="120"></td>
-    <td align="center" width="20%"><img src="../titi06.jpeg" width="120"></td>
+    <td align="center" width="16%"><img src="../titi01.jpeg" width="150"></td>
+    <td align="center" width="16%"><img src="../titi02.jpeg" width="150"></td>
+    <td align="center" width="16%"><img src="../titi03.jpeg" width="150"></td>
+    <td align="center" width="16%"><img src="../titi04.jpeg" width="150"></td>
+    <td align="center" width="16%"><img src="../titi05.jpeg" width="150"></td>
+    <td align="center" width="16%"><img src="../titi06.jpeg" width="150"></td>
   </tr>
 </table>
 </center>
