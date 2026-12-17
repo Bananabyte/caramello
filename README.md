@@ -64,8 +64,8 @@
 <table>
   <tr>
     <th>ID</th>
-    <th>🇺🇸 Module (EN)</th>
-    <th>🇧🇷 Módulo (PT-BR)</th>
+    <th>Module 🇺🇸</th>
+    <th>Módulo 🇧🇷</th>
     <th>Summary / Resumo</th>
   </tr>
   <tr><td><code>cpu</code></td><td><strong>Processor (CPU)</strong></td><td><strong>Processador (CPU)</strong></td><td>Real-time core load &amp; load average / Carga em tempo real por núcleo</td></tr>
@@ -111,28 +111,20 @@
 ---
 <h2>License &amp; Credits<br><sup>$\color{gray}{\text{Licença e Créditos}}$</sup></h2>
 
-<table>
-  <tr>
-    <th width="50%">🇺🇸 <br> English</th>
-    <th width="50%">🇧🇷 <br> Português (BR)</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      <ul>
+<h4>English 🇺🇸</h4>
+    <ul>
         <li><strong>Open-Source Core:</strong> Licensed under the <a href="LICENSE">Apache License 2.0</a> — the Caramello core will always remain free and open-source.</li>
         <li><strong>Commercial Plugins &amp; Contributions:</strong> Third-party developers are free to create and commercialize proprietary or open-source plugins (<a href="CONTRIBUTING.md">Contributing Guide</a>).</li>
-        <li><strong>Attribution &amp; AI Partnership:</strong> Created by <strong>Marco Valadares (Bananabyte)</strong> (<code>marco@bananabyte.com.br</code> — Teresópolis, RJ, Brazil), inspired by <strong>Titi</strong>, in partnership with <strong>AI (Google Gemini)</strong>. See <a href="NOTICE">NOTICE</a> for mandatory attribution terms.</li>
-      </ul>
-    </td>
-    <td valign="top">
+        <li><strong>Attribution &amp; AI Partnership:</strong> Created by <strong>Marco Valadares (Bananabyte)</strong> (<code>marco@bananabyte.com.br</code> — Teresópolis, RJ, Brazil), inspired by <strong>Titi</strong>, in partnership with <strong>AI (Google Gemini)         </strong>. See <a href="NOTICE">NOTICE</a> for mandatory attribution terms.</li>
+    </ul>
+
+<h4>Português 🇧🇷</h4>
       <ul>
         <li><strong>Núcleo Open-Source:</strong> Licenciado sob a <a href="LICENSE">Apache License 2.0</a> — o núcleo do Caramello permanecerá sempre livre e de código aberto.</li>
         <li><strong>Plugins Comerciais &amp; Contribuições:</strong> Desenvolvedores terceiros têm total liberdade para criar e comercializar plugins proprietários ou abertos (<a href="CONTRIBUTING.md">Guia de Contribuição</a>).</li>
-        <li><strong>Atribuição &amp; Parceria com IA:</strong> Criado por <strong>Marco Valadares (Bananabyte)</strong> (<code>marco@bananabyte.com.br</code> — Teresópolis, RJ, Brazil), inspirado na <strong>Titi</strong>, em parceria com <strong>IA (Google Gemini)</strong>. Veja o arquivo <a href="NOTICE">NOTICE</a> para os termos obrigatórios de crédito.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+        <li><strong>Atribuição &amp; Parceria com IA:</strong> Criado por <strong>Marco Valadares (Bananabyte)</strong> (<code>marco@bananabyte.com.br</code> — Teresópolis, RJ, Brazil), inspirado na <strong>Titi</strong>, em parceria com <strong>IA (Google Gemini)            </strong>. Veja o arquivo <a href="NOTICE">NOTICE</a> para os termos obrigatórios de crédito.</li>
+    </ul>
+
 
 ---
 <h2>Sponsors &amp; Hall of Fame<br><sup> $\color{gray}{\text{Patrocinadores | Hall da Fama}}$ </sup></h2>
