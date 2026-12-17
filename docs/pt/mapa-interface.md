@@ -32,7 +32,7 @@
   * *Usuários do Painel:* Cria, edita ou exclui contas do painel e níveis RBAC (`Admin`, `Operador`, `Leitor`).
   * *Políticas de Defesa:* Configura limites de tentativas contra força bruta, lista de IPs/CIDRs permitidos, ativação do Terminal Web e desbloqueio de IPs banidos.
   * *Auditoria:* Visualizador filtrável em tempo real dos eventos de autenticação e segurança.
-* **Terminal Web (`#terminal-container`):** Shell PTY interativo como `root` com atalhos rápidos de instalação.
+* **Terminal Web (`#terminal-container`):** Shell PTY interativo como `root` com atalhos rápidos de instalação. Acesso restrito ao perfil `admin`, condicionado à flag `TerminalHabilitado` nas Políticas de Defesa, com auditoria de cada comando executado (`CAT=TERMINAL`, `ACAO=EXEC`). Os alertas de command/path injection do CodeQL são aceitos por design (ver relatório de auditoria).
 
 ---
 
@@ -45,10 +45,10 @@
 6. **Bancos de Dados (`bancos`):** Controle de serviço MariaDB/MySQL, PostgreSQL e Redis, criação de bancos (Charset/Collation), privilégios de usuários e `FLUSHALL` no Redis.
 7. **Compartilhamentos (`shares`):** Exportações Samba (SMB/CIFS) e NFS, permissões por usuário/grupo e senhas de rede `smbpasswd`.
 8. **Máquinas na Rede (`maquinas`):** Varredura ARP local (`arp-scan`), identificação de MAC/fabricante e ping ICMP rápido.
-9. **Máquinas Virtuais (`virtualbox`):** Controle de energia headless do VirtualBox, ajustes de vCPU/RAM/Rede/ISO, snapshots e passthrough de dispositivos USB.
+9. **Máquinas Virtuais (`virtualbox`):** Controle de energia headless do VirtualBox, ajustes de vCPU/RAM/Rede/ISO, snapshots e passthrough de dispositivos USB. *(Requer VT-x/AMD-V exposto ao host/VM.)*
 10. **Containers Docker (`docker`):** Stacks Docker Compose (criar/editar/subir/parar/remover), ciclo de vida de containers, uso de CPU/RAM em tempo real, logs e limpeza (`prune`).
 11. **Saúde dos Discos (`smart`):** Temperatura S.M.A.R.T., horas ligado, modal de atributos detalhados e autotestes curto/completo.
 12. **Tarefas Agendadas (`cron`):** Gerenciamento do `crontab` com frequências pré-definidas, pausar/ativar e expressões personalizadas.
 13. **Backups & Agendamento (`backups`):** Rotinas automatizadas `.tar.gz`, dumps de MariaDB/PostgreSQL, retenção local e sincronização na nuvem via `rclone`.
 14. **IA Local (`ia`):** Instalação e controle de Ollama e Llama.cpp, detecção de GPU NVIDIA, download de modelos e exposição de rede (`OLLAMA_HOST`).
-15. **Assistente IA (`assistente-ia`):** Assistente técnico bilíngue (`pt-BR` / `en-US`) multi-provedor (Ollama, Gemini, OpenAI/Groq/DeepSeek) com botões de copiar e executar no terminal.
+15. **Assistente IA (`assistente-ia`):** Assistente técnico bilíngue (`pt-BR` / `en-US`) multi-provedor (Ollama, Gemini, OpenAI/Groq/DeepSeek) com botões de copiar e executar no terminal. As chaves de API ficam no cofre AES-256-GCM do backend, nunca no `localStorage`.

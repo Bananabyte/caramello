@@ -29,6 +29,11 @@ O **Caramello** é um painel leve, seguro e modular de administração e monitor
 * Grid responsivo de 4 / 6 / 8 colunas na seção de Infraestrutura (Full HD / 2K / 4K), sidebar compacta (`44px` recolhida / `240px` expandida) e Assistente IA bilíngue (`PARAM_IDIOMA`).
 * *Pendente opcional:* Flag `--dev` no executável Go para desenvolvimento local.
 
-### Fase 6 — Modo Multi-Servidor / Cluster (`v1.2.0` — Planejado — Modelo Open Core)
+### Fase 6 — Auditoria de Segurança & Gestão de Segredos (`v1.1.x` — Concluída)
+* **SAST/SCA:** GitHub CodeQL e Dependabot ativados; alertas Critical e High de command/path injection mitigados em `bridge.go` e `integridade.go`.
+* **Cofre de API Key da IA:** Chaves do Assistente movidas do `localStorage` para o cofre AES-256-GCM do backend, com endpoints `/api/ia/config` e mascaramento no log de auditoria (`APIKEY=***`).
+* **Alertas do Terminal:** Alertas restantes do CodeQL em `system/terminal/terminal.go` acompanhados como decisão de produto (terminal root autenticado por design vs. allowlist/sandbox).
+
+### Fase 7 — Modo Multi-Servidor / Cluster (`v1.2.0` — Planejado — Modelo Open Core)
 * **Licenciamento Open Core:** Núcleo single-server e os 15 plugins oficiais permanecem abertos à comunidade; módulo Multi-Servidor distribuído sob licença comercial / BSL.
 * **Arquitetura Zero-Trust:** Descoberta passiva na LAN via `mDNS` (`_caramello._tcp`), pareamento por token temporário de uso único com *TLS Certificate Pinning*, seletor de nós no cabeçalho superior (sem barra lateral extra) e proxy reverso HTTPS autenticado com propagação de RBAC e auditoria.

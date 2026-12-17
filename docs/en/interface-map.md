@@ -32,7 +32,7 @@
   * *Panel Users:* Create, edit, or delete panel accounts and RBAC roles (`Admin`, `Operator`, `Viewer`).
   * *Defense Policies:* Configure brute-force lockout thresholds, IP/CIDR allowlists, Web Terminal toggle, and unblock banned IPs.
   * *Audit Log:* Real-time filterable viewer of security and authentication events.
-* **Web Terminal (`#terminal-container`):** Interactive root PTY shell with quick-install command shortcuts.
+* **Web Terminal (`#terminal-container`):** Interactive `root` PTY shell with quick installation shortcuts. Restricted to the `admin` profile, gated by the `TerminalHabilitado` flag in Defense Policies, with every executed command recorded in the audit log (`CAT=TERMINAL`, `ACAO=EXEC`). CodeQL command/path injection alerts are accepted by design (see security audit report).
 
 ---
 
@@ -45,10 +45,10 @@
 6. **Databases (`bancos`):** MariaDB/MySQL, PostgreSQL, and Redis service control, database creation (Charset/Collation), user privileges, and Redis `FLUSHALL`.
 7. **File Shares (`shares`):** Samba (SMB/CIFS) and NFS exports, user/group permissions, and `smbpasswd` management.
 8. **Network Hosts (`maquinas`):** Local ARP network scanner (`arp-scan`), MAC/vendor identification, and quick ICMP ping.
-9. **Virtual Machines (`virtualbox`):** VirtualBox headless power control, vCPU/RAM/Network/ISO settings, snapshots, and USB device passthrough.
+9. **Virtual Machines (`virtualbox`):** VirtualBox headless power control, vCPU/RAM/Network/ISO adjustments, snapshots, and USB device passthrough. *(Requires VT-x/AMD-V exposed to the host/VM.)*
 10. **Docker Containers (`docker`):** Docker Compose stacks (create/edit/up/down/remove), container lifecycle, live CPU/RAM stats, logs, and system prune.
 11. **Disk Health (`smart`):** S.M.A.R.T. temperature, power-on hours, detailed attributes modal, and short/extended self-tests.
 12. **Scheduled Tasks (`cron`):** Crontab management with quick frequency presets, pause/resume toggle, and custom expressions.
 13. **Backups & Snapshots (`backups`):** Automated `.tar.gz` routines, MariaDB/PostgreSQL dumps, retention policies, and cloud sync via `rclone`.
 14. **Local AI (`ia`):** Ollama & Llama.cpp installation/service control, NVIDIA GPU detection, model pulls, and `OLLAMA_HOST` network exposure.
-15. **AI Assistant (`assistente-ia`):** Bilingual (`pt-BR` / `en-US`) multi-provider technical assistant (Ollama, Gemini, OpenAI/Groq/DeepSeek) with copy and run-in-terminal actions.
+15. **AI Assistant (`assistente-ia`):** Bilingual technical assistant (`pt-BR` / `en-US`) multi-provider (Ollama, Gemini, OpenAI/Groq/DeepSeek) with copy and run-in-terminal buttons. API keys are stored in the backend AES-256-GCM vault, never in `localStorage`.

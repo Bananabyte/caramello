@@ -46,9 +46,17 @@ caramello/                          # Repositório principal (pasta local: ~/meu
 │   └── empacotar-plugins.sh        # Empacotador dos 15 plugins .zip v1.1.0 + SHA256SUMS.txt
 ├── dist/                           # Artefatos gerados (.deb e plugins-zip/, ignorados no Git)
 └── docs/
-    ├── checkpoint.md               # Histórico de progresso e estado atual (v1.1.0)
-    ├── escopo.md                   # Roadmap e fases do produto
-    ├── estrutura.md                # Arquitetura de pastas e responsabilidades
-    ├── guia-plugins.md             # Especificação oficial para criação de plugins
-    └── mapa-interface.md           # Mapa esquemático de botões e modais da UI
-```
+    ├── pt/
+    │   ├── checkpoint.md           # Histórico de progresso e estado atual (v1.1.0 / v1.1.x)
+    │   ├── escopo.md               # Roadmap e fases do produto
+    │   ├── estrutura.md            # Arquitetura de pastas e responsabilidades
+    │   ├── guia-plugins.md         # Especificação oficial para criação de plugins
+    │   ├── mapa-interface.md       # Mapa esquemático de botões e modais da UI
+    │   └── relatorio-auditoria-seguranca.md  # Relatório SAST/SCA (CodeQL + Dependabot)
+    └── en/
+        ├── checkpoint.md           # Progress history and current state
+        ├── scope.md                # Roadmap and product phases
+        ├── structure.md            # Folder architecture and responsibilities
+        ├── plugin-guide.md         # Official plugin development specification
+        ├── interface-map.md        # Schematic map of UI buttons and modals
+        └── security-audit-report.md # SAST/SCA audit report (CodeQL + Dependabot)
