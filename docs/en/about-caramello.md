@@ -80,4 +80,4 @@ $\color{orange}{\text{Color Palette:}}$<br>
 
 If you manage Linux servers and want an **open-source, auditable, single-binary panel** that installs in seconds via `.deb`, respects your hardware, and even includes a **bilingual AI Assistant** pre-loaded with the panel's own interface map, **Caramello** is built for you.
 
-<h1>Caramello. $\color{#2979FF}{\text{Your best}}$ $\color{#FFFFFF}{\text{comPanel.}}$</h1>
+<h1>$\color{#ff9900}{\text{Caramello.}}$ $\color{#2979FF}{\text{Your best}}$ $\color{#FFFFFF}{\text{comPanel.}}$</h1>
