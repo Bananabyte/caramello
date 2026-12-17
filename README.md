@@ -173,7 +173,7 @@ sudo journalctl -u caramello -n 20</pre></small>
 </table>
 
 ---
-<h2>Sponsors &amp; Hall of Fame<br><sup>$\color{gray}{\text{Patrocinadores &amp; Hall da Fama}}$</sup></h2>
+<h2>Sponsors &amp; Hall of Fame<br><sup> $\color{gray}{\text{Patrocinadores | Hall da Fama}}$ </sup></h2>
 
 <table>
   <tr>
