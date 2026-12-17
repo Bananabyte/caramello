@@ -171,7 +171,7 @@ sudo journalctl -u caramello -n 20</pre></sup>
 ---
 <h2>Documentation<br><sup>$\color{gray}{\text{Documentação}}$</sup></h2>
 
-<h3>🇺🇸 English (EN)(<code>docs/en/</code>)</h3>
+<h4>English 🇺🇸 (<code>docs/en/</code>)</h4>
         <a href="docs/en/about-caramello.md">About Caramello &amp; Titi (Manifesto)</a></br>
         <a href="docs/en/checkpoint.md">Project Checkpoint</a></br>
         <a href="docs/en/scope.md">Project Scope &amp; Roadmap</a></br>
@@ -179,7 +179,7 @@ sudo journalctl -u caramello -n 20</pre></sup>
         <a href="docs/en/plugin-guide.md">Plugin Development Guide</a></br>
         <a href="docs/en/interface-map.md">Interface Map</a></br>
     
-  <h4>🇧🇷 Português (BR) (<code>docs/pt/</code>)</h4>
+  <h4>Português 🇧🇷 (<code>docs/pt/</code>)</h4>
         <a href="docs/pt/sobre-caramello.md">Sobre o Caramello &amp; a Titi (Manifesto)</a></br>
         <a href="docs/pt/checkpoint.md">Checkpoint do Projeto</a></br>
         <a href="docs/pt/escopo.md">Escopo &amp; Roadmap</a></br>
