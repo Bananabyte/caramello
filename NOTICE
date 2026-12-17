@@ -1,0 +1,30 @@
+Caramello — "Your best comPanel"
+Copyright 2026 Marco Valadares (Bananabyte) <marco@bananabyte.com.br>
+Location: Teresópolis, RJ, Brazil
+
+1. ORIGIN & ATTRIBUTION (MANDATORY)
+This software ("Caramello") was originally conceived, architected, and created
+by Marco Valadares (Bananabyte) in Teresópolis, RJ, Brazil, inspired by Titi —
+the creator's own golden-cream vira-lata caramelo.
+
+In accordance with Section 4(d) of the Apache License, Version 2.0, any
+redistribution, fork, or derivative work of the Caramello core must retain
+this NOTICE file and preserve clear attribution to Marco Valadares (Bananabyte)
+as the original author and origin of the project.
+
+2. OPEN CORE, COMMUNITY CONTRIBUTIONS & COMMERCIAL PLUGINS
+- The Caramello core engine and official open-source modules remain free and
+  open-source software under the Apache License 2.0.
+- Community contributions (Pull Requests, bug fixes, translations, and new
+  open-source modules) are warmly welcomed and credited as co-authors in the
+  project history and release notes.
+- Independent developers and organizations are explicitly permitted to develop,
+  distribute, and monetize third-party commercial or proprietary plugins
+  (add-on cards) that interface with Caramello's plugin API and manifest
+  specification, provided the Caramello core attribution and license terms
+  are respected.
+
+3. AI CO-DEVELOPMENT DISCLOSURE
+This project was designed and built through human-AI pair engineering by
+Marco Valadares (Bananabyte) in partnership with Artificial Intelligence
+(Google Gemini).
