@@ -59,3 +59,4 @@ caramello/                          # Main repository (local folder: ~/meu-paine
 * `plugins/cards/fleet-agent/` — Passive LAN discovery (`mDNS` `_caramello._tcp` via `/etc/avahi/services/caramello.service`), SHA-256 TLS fingerprint inspection, and pairing token generation/revocation (`status.sh`, `mdns.sh`, `token.sh`, `revoke.sh`).
 
 * `system/fleet_pair.go` — Handler `POST /api/fleet/pair` for Zero-Trust cryptographic handshake with `caramello-hub`.
+* `plugins/cards/fleet-agent/scripts/telemetry.sh` — JSON collector for CPU load, RAM, root disk, and uptime for `caramello-hub`.

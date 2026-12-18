@@ -5,6 +5,6 @@
   "versao": "1.1.1",
   "icone": "fa-solid fa-satellite-dish",
   "secao": "infra",
-  "scripts": ["status.sh", "mdns.sh", "token.sh", "revoke.sh"],
+  "scripts": ["status.sh", "mdns.sh", "token.sh", "revoke.sh", "telemetry.sh"],
   "timeout_segundos": 15
 }

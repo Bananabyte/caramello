@@ -58,3 +58,4 @@
 
 ### Integração Zero-Trust com `Caramello Hub` (`v1.1.2-dev`)
 * **Endpoint `POST /api/fleet/pair` (`system/fleet_pair.go`):** Valida tokens temporários de 5 minutos gerados pelo `fleet-agent` via `subtle.ConstantTimeCompare`, emite uma `cluster_key` exclusiva por Hub, armazena apenas hashes SHA-256 em `/etc/caramello/fleet-agent.json` (`0600`) e invalida o token imediatamente após o uso.
+* **Telemetria Passiva (`fleet-agent/scripts/telemetry.sh`):** Adicionado script de leitura rápida (`/proc/loadavg`, `/proc/meminfo`, `/proc/uptime` e uso de disco `/`) executado via ponte autenticada para alimentar os indicadores em tempo real do **Caramello Hub**.
