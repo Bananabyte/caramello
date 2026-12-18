@@ -101,6 +101,7 @@ func IniciarServidor(embedUI fs.FS, embedCards fs.FS, registrarNativos RotasExtr
 	// 8. API do Assistente de IA
 	mux.HandleFunc("GET /api/ia/config", handleObterConfigIA)
 	mux.HandleFunc("POST /api/ia/config", handleSalvarConfigIA)
+	RegistrarRotasFleet(mux)
 
 	if registrarNativos != nil {
 		registrarNativos(mux)

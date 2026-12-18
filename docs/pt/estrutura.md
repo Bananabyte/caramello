@@ -65,3 +65,5 @@ caramello/                          # Repositório principal (pasta local: ~/meu
 
 ### Novo Plugin Adicionado (`v1.1.1`)
 * `plugins/cards/fleet-agent/` — Anúncio passivo LAN (`mDNS` `_caramello._tcp` via `/etc/avahi/services/caramello.service`), leitura de fingerprint SHA-256 TLS e geração/revogação de tokens de pareamento (`status.sh`, `mdns.sh`, `token.sh`, `revoke.sh`).
+
+* `system/fleet_pair.go` — Handler `POST /api/fleet/pair` para handshake criptográfico Zero-Trust com o `caramello-hub`.

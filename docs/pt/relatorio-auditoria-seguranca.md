@@ -140,4 +140,11 @@ Para ambientes corporativos ou de maior rigor operacional, recomenda-se aplicar 
 
 ---
 
+## 7. Auditoria do Handshake Multi-Servidor (`system/fleet_pair.go`)
+
+A rota pública `POST /api/fleet/pair` foi adicionada à lista de exceções de sessão (`config/auth.go`) por atuar como endpoint inicial de pareamento Zero-Trust:
+* **Controles Aplicados:** Limite de payload (`4 KB`), entropia de 160 bits (`openssl rand -hex 20`), expiração estrita de 300 segundos, uso único (*one-time token*), comparação em tempo constante (`subtle.ConstantTimeCompare`) e armazenamento exclusivo de hashes SHA-256 (`0600`, `root:root`).
+
+---
+
 **Fim do relatório.**

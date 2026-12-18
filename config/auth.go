@@ -290,6 +290,7 @@ func MiddlewareSeguranca(proximo http.Handler) http.Handler {
 		// 1. Rotas públicas
 		if caminho == "/login" ||
 			caminho == "/api/auth/login" ||
+			caminho == "/api/fleet/pair" ||
 			caminho == "/ui/base.css" ||
 			caminho == "/ui/reset.css" ||
 			caminho == "/ui/login.css" ||

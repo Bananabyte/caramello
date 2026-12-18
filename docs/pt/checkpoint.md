@@ -55,3 +55,6 @@
 * **Inventário Atualizado:** **20 cards totais** (4 nativos + 16 plugins externos empacotáveis via `.zip`).
 * **Padrão de Código:** Todo código novo (variáveis, funções, scripts e arquivos internos) passa a ser escrito em **inglês**, mantendo a interface bilíngue (`pt-BR` / `en-US`).
 * **Separação Arquitetural (Hub & Spoke):** O gerenciamento centralizado de múltiplos servidores será construído em um repositório separado (**`caramello-hub`**), mantendo o **Caramello** enxuto (`~2,8 MB`).
+
+### Integração Zero-Trust com `Caramello Hub` (`v1.1.2-dev`)
+* **Endpoint `POST /api/fleet/pair` (`system/fleet_pair.go`):** Valida tokens temporários de 5 minutos gerados pelo `fleet-agent` via `subtle.ConstantTimeCompare`, emite uma `cluster_key` exclusiva por Hub, armazena apenas hashes SHA-256 em `/etc/caramello/fleet-agent.json` (`0600`) e invalida o token imediatamente após o uso.

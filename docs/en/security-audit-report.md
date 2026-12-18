@@ -62,4 +62,11 @@ For corporate or hardened production environments, applying the **Principle of L
 
 ---
 
+## 5. Multi-Server Handshake Audit (`system/fleet_pair.go`)
+
+The public route `POST /api/fleet/pair` was whitelisted in `config/auth.go` to serve as the initial Zero-Trust pairing endpoint:
+* **Applied Controls:** `4 KB` body size cap, 160-bit token entropy (`openssl rand -hex 20`), strict 300-second TTL, single-use invalidation, constant-time comparison (`subtle.ConstantTimeCompare`), and SHA-256 hash-only storage (`0600`, `root:root`).
+
+---
+
 **End of report.**
