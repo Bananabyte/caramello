@@ -37,3 +37,10 @@ O **Caramello** é um painel leve, seguro e modular de administração e monitor
 ### Fase 7 — Modo Multi-Servidor / Cluster (`v1.2.0` — Planejado — Modelo Open Core)
 * **Licenciamento Open Core:** Núcleo single-server e os 15 plugins oficiais permanecem abertos à comunidade; módulo Multi-Servidor distribuído sob licença comercial / BSL.
 * **Arquitetura Zero-Trust:** Descoberta passiva na LAN via `mDNS` (`_caramello._tcp`), pareamento por token temporário de uso único com *TLS Certificate Pinning*, seletor de nós no cabeçalho superior (sem barra lateral extra) e proxy reverso HTTPS autenticado com propagação de RBAC e auditoria.
+
+---
+
+## 9. Expansão Multi-Servidor (Arquitetura Hub & Spoke)
+
+* **Caramello (Nó Gerenciado — Open Source):** Permanece leve e independente para administração local. A integração com o ambiente multi-servidor é totalmente opcional por meio do plugin **`fleet-agent`** (`mDNS` passivo `_caramello._tcp` + pareamento Zero-Trust por token temporário e *TLS Certificate Pinning*).
+* **Caramello Hub (`caramello-hub` — Projeto Complementar):** Painel centralizador instalado em um único servidor mestre para descoberta automática de nós na rede, monitoramento consolidado e proxy reverso HTTPS autenticado.

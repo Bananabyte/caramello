@@ -46,3 +46,11 @@ meu-plugin/
   ```javascript
   const tr = (chave, fallback) => window.Painel?.t?.(chave, fallback) || fallback;
   ```
+
+---
+
+## 8. Plugin Oficial de Integração: `fleet-agent`
+
+O plugin opcional **`fleet-agent`** prepara qualquer instância do **Caramello** para ser descoberta e pareada ao **`caramello-hub`**:
+1. Instala o serviço estático `/etc/avahi/services/caramello.service` divulgando `_caramello._tcp` na porta `8080` com a versão e o fingerprint SHA-256 do certificado TLS.
+2. Gera tokens criptográficos temporários (validade de 5 minutos) salvos apenas em hash SHA-256 com permissão `0600` em `/etc/caramello/fleet-agent.json`.

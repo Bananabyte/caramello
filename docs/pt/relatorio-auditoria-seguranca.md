@@ -114,4 +114,30 @@ Na tela de configurações (`Settings → Advanced Security`), os seguintes iten
 
 ---
 
+## 6. Hardening de Produção: Conta de Serviço Dedicada (Least Privilege)
+
+Por padrão, o pacote `.deb` configura o serviço `caramello.service` para rodar como `root` (`User=root`), garantindo compatibilidade imediata com os 15 plugins administrativos (particionamento de discos, firewall, gerenciamento de usuários Linux e serviços `systemd`).
+
+Para ambientes corporativos ou de maior rigor operacional, recomenda-se aplicar o **Princípio do Menor Privilégio** no nível do sistema operacional, isolando o processo web em uma conta de serviço dedicada sem shell interativo:
+
+1. **Criar o usuário de sistema dedicado:**
+   ```bash
+   sudo useradd --system --no-create-home --shell /usr/sbin/nologin caramello
+   ```
+2. **Ajustar posse dos diretórios do serviço (mantendo os scripts assinados sob `root`):**
+   ```bash
+   sudo chown -R caramello:caramello /etc/caramello /etc/ssl/caramello /var/lib/caramello
+   sudo chown root:caramello /opt/caramello && sudo chmod 0750 /opt/caramello
+   sudo touch /var/log/meu-painel-audit.log && sudo chown caramello:caramello /var/log/meu-painel-audit.log
+   ```
+3. **Configurar privilégio granular em `/etc/sudoers.d/caramello`:**
+   ```bash
+   echo 'caramello ALL=(root) NOPASSWD: /opt/caramello/plugins/cards/*/scripts/*.sh' | sudo tee /etc/sudoers.d/caramello
+   sudo chmod 0440 /etc/sudoers.d/caramello
+   ```
+4. **Atualizar a unit `/etc/systemd/system/caramello.service`:**
+   Alterar `User=root` e `Group=root` para `User=caramello` e `Group=caramello`, e reiniciar com `sudo systemctl daemon-reload && sudo systemctl restart caramello`.
+
+---
+
 **Fim do relatório.**

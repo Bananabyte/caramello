@@ -1117,5 +1117,20 @@
   "term.tip_limpar": "Limpar saída",
   "term.tip_fechar": "Fechar Terminal",
   "modal.layout.limite_badge": "exibidos na tela atual",
-  "modal.layout.aviso_limite": "Limite máximo de {max} cards na seção Infraestrutura & Serviços atingido para a resolução desta tela."
+  "modal.layout.aviso_limite": "Limite máximo de {max} cards na seção Infraestrutura & Serviços atingido para a resolução desta tela.",
+  "card.fleet-agent.nome": "Agente Multi-Servidor",
+  "fa.mdns_label": "Descoberta LAN (mDNS):",
+  "fa.active": "Ativo",
+  "fa.inactive": "Inativo",
+  "fa.enable_mdns": "Ativar mDNS",
+  "fa.disable_mdns": "Desativar mDNS",
+  "fa.fp_label": "Fingerprint TLS (SHA-256):",
+  "fa.generate_token": "Gerar Token de Pareamento",
+  "fa.token_notice": "Válido por 5 minutos. Cole este token no Caramello Hub:",
+  "fa.copy": "Copiar",
+  "fa.copied": "Copiado!",
+  "fa.hubs_title": "Hubs Pareados",
+  "fa.no_hubs": "Nenhum Caramello Hub pareado neste nó.",
+  "fa.revoke": "Revogar",
+  "fa.install_avahi": "Instalar avahi-daemon"
 }

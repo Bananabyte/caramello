@@ -46,3 +46,12 @@
 2. **Remaining CodeQL Alerts (Terminal Web):** Decide between documented "Won't fix" (authenticated root terminal by design) or allowlist/sandbox for `cwd` and commands (`system/terminal/terminal.go`).
 3. **`--dev` Flag in the Go Binary (`v1.1.x`):** Development mode in `main.go`, `system/integridade.go`, and `system/bridge.go` for local tests between `bananabyte` and `root`.
 4. **Multi-Server / Cluster Mode (`v1.2.0` — Open Core):** Passive LAN discovery via `mDNS` (`_caramello._tcp`), Zero-Trust pairing with temporary token and TLS Certificate Pinning, node selector in the topbar, and authenticated HTTPS reverse proxy.
+
+---
+
+## `v1.1.1` Update — Multi-Server Agent (`fleet-agent`) & Hub Architecture
+
+* **`fleet-agent` Plugin (`v1.1.1`):** Created and validated on both development (`debian13-dev`) and production (`bbyte-srv02`). Enables/disables passive LAN discovery via `mDNS` (`_caramello._tcp` using `avahi-daemon`), displays the node's SHA-256 TLS certificate fingerprint, and generates 5-minute pairing tokens stored as SHA-256 hashes in `/etc/caramello/fleet-agent.json`.
+* **Updated Inventory:** **20 total cards** (4 built-in + 16 external `.zip` plugins).
+* **Code Standard:** All new code (variables, functions, scripts, and internal modules) is written in **English**, while keeping the bilingual UI (`pt-BR` / `en-US`).
+* **Architectural Separation (Hub & Spoke):** Centralized multi-server orchestration will live in a separate repository (**`caramello-hub`**), keeping **Caramello** lightweight (`~2.8 MB`).

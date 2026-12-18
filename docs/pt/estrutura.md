@@ -60,3 +60,8 @@ caramello/                          # Repositório principal (pasta local: ~/meu
         ├── plugin-guide.md         # Official plugin development specification
         ├── interface-map.md        # Schematic map of UI buttons and modals
         └── security-audit-report.md # SAST/SCA audit report (CodeQL + Dependabot)
+
+---
+
+### Novo Plugin Adicionado (`v1.1.1`)
+* `plugins/cards/fleet-agent/` — Anúncio passivo LAN (`mDNS` `_caramello._tcp` via `/etc/avahi/services/caramello.service`), leitura de fingerprint SHA-256 TLS e geração/revogação de tokens de pareamento (`status.sh`, `mdns.sh`, `token.sh`, `revoke.sh`).

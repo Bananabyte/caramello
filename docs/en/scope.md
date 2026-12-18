@@ -37,3 +37,10 @@
 ### Phase 7 — Multi-Server / Cluster Mode (`v1.2.0` — Planned — Open Core Model)
 * **Open Core Licensing:** Single-server core and the 15 official plugins remain open to the community; the Multi-Server module is distributed under a commercial / BSL license.
 * **Zero-Trust Architecture:** Passive LAN discovery via `mDNS` (`_caramello._tcp`), single-use temporary token pairing with TLS Certificate Pinning, node selector in the topbar (no extra sidebar), and authenticated HTTPS reverse proxy with RBAC and audit propagation.
+
+---
+
+## 9. Multi-Server Expansion (Hub & Spoke Architecture)
+
+* **Caramello (Managed Node — Open Source):** Remains lightweight and standalone for single-server administration. Multi-server integration is strictly opt-in via the **`fleet-agent`** plugin (passive `mDNS` `_caramello._tcp` + Zero-Trust pairing token and *TLS Certificate Pinning*).
+* **Caramello Hub (`caramello-hub` — Companion Project):** Central management server deployed on a single master host for automatic LAN discovery, consolidated fleet monitoring, and authenticated HTTPS reverse proxying.
