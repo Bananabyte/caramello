@@ -16,13 +16,13 @@
 </p>
 
 <p align="center">
-  <sup><a href="docs/en/checkpoint.md">English Docs (EN)</a> •
-  <a href="docs/pt/checkpoint.md">Documentação (PT-BR)</a> •
-  <a href="https://github.com/Bananabyte/caramello/releases">Download Releases</a> •
-  <a href="https://github.com/Bananabyte/caramello/blob/main/README.md#updatescolorgraytextatualiza%C3%A7%C3%B5es">Updates (info)</a> •
-  <a href="https://github.com/Bananabyte/caramello#license--creditscolorgraytextlicen%C3%A7a-e-cr%C3%A9ditos">License & Credits</a> •
-  <a href="https://github.com/Bananabyte/caramello/blob/main/README.md#sponsors--hall-of-fame-colorgraytextpatrocinadores--hall-da-fama-">Sponsors</a> •
-  <a href="https://github.com/Bananabyte/caramello/blob/main/docs/en/about-caramello.md">Why Caramello?</a></sup>
+  <sup><a href="docs/en/checkpoint.md">[English Docs (EN)]</a>] •
+  <a href="docs/pt/checkpoint.md">[Documentação (PT-BR)</a>] •
+  <a href="https://github.com/Bananabyte/caramello/releases">[Download Releases</a>] •
+  <a href="https://github.com/Bananabyte/caramello/blob/main/README.md#updatescolorgraytextatualiza%C3%A7%C3%B5es">[Updates (info)</a>] •
+  <a href="https://github.com/Bananabyte/caramello#license--creditscolorgraytextlicen%C3%A7a-e-cr%C3%A9ditos">[License & Credits</a>] •
+  <a href="https://github.com/Bananabyte/caramello/blob/main/README.md#sponsors--hall-of-fame-colorgraytextpatrocinadores--hall-da-fama-">[Sponsors</a>] •
+  <a href="https://github.com/Bananabyte/caramello/blob/main/docs/en/about-caramello.md">[Why Caramello?]</a></sup>
 </p>
 
 <p align="center">
